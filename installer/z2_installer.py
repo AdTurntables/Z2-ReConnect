@@ -40,7 +40,10 @@ BRIDGE_SHA256 = "1cbeedc0109f79aac3d5887b28b9ed7e28a71164de027971d23336527c28254
 BRIDGE_HEAD_SHA256 = "e1ef9de0f68a8c9066b835e99ec931d62181438f3cf7d5561fad767cfb24e80d"   # its first UPLOAD block
 BRIDGE_BCD = 0x0001
 FACTORY_BCD_OK = {0x001E: 30}          # Werks-Firmware 30: der Weg ist an einem Geraet erprobt
-FACTORY_BCD_TESTER = {0x0033: 51}      # Werks-Firmware 51: unerprobt, nur mit eigenem Bestaetigungswort
+FACTORY_BCD_TESTER = {}                # (unerprobte Versionen mit eigenem Bestaetigungswort - derzeit keine)
+# GESPERRT nach einem fehlgeschlagenen Tester-Bericht (28.11.2026): ein 51-Geraet blieb nach dem Zwischenschritt
+# haengen (alle LEDs an, kein Rueckweg). Bis die Ursache geklaert ist, wird auf diesen Versionen nichts geschrieben.
+FACTORY_BCD_BLOCKED = {0x0033: 51}
 TRIAL_QUERY = 0xC7A0                   # UPLOAD-Block: Probestart-Bericht der Bridge ("Z2PB", nichts aendert sich)
 BRIDGE_LOG = "Z2-ReConnect-Bridge-Protokoll.txt"
 
@@ -222,6 +225,10 @@ T = {
                         "You would be one of the first testers. Please send the file '%s' from the backup folder afterwards.\n"
                         "Type %s to continue (anything else cancels): "),
     "tester_word": ("TESTEN", "TEST"),
+    "bridge_blocked": ("\nDer Zwischenschritt ist für Werks-Firmware %d GESPERRT: Bei einem Tester blieb so ein Gerät danach "
+                       "hängen. Bis die Ursache geklärt ist, schreibt der Installer auf diesen Geräten nichts.",
+                       "\nThe intermediate step is BLOCKED for factory firmware %d: on a tester's unit it hung afterwards. "
+                       "Until the cause is found, the installer writes nothing on these units."),
     "bridge_written": ("\nBridge geschrieben und geprüft. Probestart aktiv (Start %d von %d).",
                        "\nBridge written and verified. Trial start active (start %d of %d)."),
     "bridge_handoff": ("\nJETZT:\n  1. Den Z2 NICHT aus- und einschalten. Diesen Installer schließen.\n"
@@ -678,6 +685,10 @@ class Installer:
         self.connect()
         if self.bcd == BRIDGE_BCD:
             return self._check_bridge()
+        if self.bcd in FACTORY_BCD_BLOCKED and self.bridge_image() is not None:
+            self._log("check: factory firmware %d (bcdDevice 0x%04x) - intermediate step BLOCKED for this version"
+                      % (FACTORY_BCD_BLOCKED[self.bcd], self.bcd))
+            say("bridge_blocked", FACTORY_BCD_BLOCKED[self.bcd])
         eligible = self.bridge_image() is not None and (self.bcd in FACTORY_BCD_OK or self.bcd in FACTORY_BCD_TESTER)
         img = self.read_firmware(allow_empty=eligible)
         if not img:

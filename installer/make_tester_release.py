@@ -45,7 +45,8 @@ Was passiert:
 
 Stand der Tests:
 - Werks-Firmware 30: der ganze Weg ist an einem Gerät erprobt.
-- Werks-Firmware 51: NOCH NICHT erprobt. Der Installer verlangt dafür ein eigenes Bestätigungswort.
+- Werks-Firmware 51: GESPERRT. Bei einem Tester blieb ein 51-Gerät hängen: Es hat einen anderen Flash-Chip
+  (Macronix MX25L8006E), den die Bridge nicht unterstützt. Der Installer schreibt auf 51-Geräten nichts.
 - Andere Versionen: werden abgelehnt.
 
 Rückweg, falls etwas nicht klappt:
@@ -82,7 +83,8 @@ What happens:
 
 Test status:
 - Factory firmware 30: the whole path is proven on one unit.
-- Factory firmware 51: NOT tested yet. The installer asks for a separate confirmation word.
+- Factory firmware 51: BLOCKED. A tester's firmware-51 unit got stuck: it has a different flash chip
+  (Macronix MX25L8006E) which the bridge does not support. The installer writes nothing on 51 units.
 - Other versions: refused.
 
 Way back if something fails:

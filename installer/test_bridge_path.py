@@ -148,11 +148,11 @@ for ans, what in ((["no"], "disclaimer"), (["I UNDERSTAND", "nein"], "final JA")
     run("install: declined at %s -> nothing written" % what, World(), ["install"], ans, 1,
         lambda w, d: w.writes == 0 and w.slot is None)
 
-# 5. factory 51 (untested): needs the tester word
-run("factory 51: without tester word -> cancelled", World(0x0033), ["install"], ["I UNDERSTAND", "JA", "JA"], 1,
+# 5. factory 51: BLOCKED since the failed tester report (28.11.2026) - never written, with or without the word
+run("factory 51: blocked -> refused (1)", World(0x0033), ["install"], ["I UNDERSTAND", "JA", "JA"], 1,
     lambda w, d: w.writes == 0)
-run("factory 51: with tester word -> bridge written", World(0x0033), ["install"], ["I UNDERSTAND", "TESTEN", "JA"], 0,
-    lambda w, d: w.slot == BRIDGE and log_ok(d))
+run("factory 51: blocked -> refused even with the tester word", World(0x0033), ["install"], ["I UNDERSTAND", "TESTEN", "JA"], 1,
+    lambda w, d: w.writes == 0 and w.slot is None and "BLOCKED" in open(os.path.join(d, zi.BRIDGE_LOG), encoding="utf-8").read())
 
 # 6. other factory version with an empty slot: refused, diagnosis file
 run("factory 0x40 empty -> refused, nothing written", World(0x0040), ["install"], ["I UNDERSTAND", "TESTEN", "JA"], 1,
@@ -256,10 +256,14 @@ res.append(ok); print("=== GUI ask routing by key:", ok, "\n")
 # and the GUI ask drives a real install: tester word only if the user agreed in the dialog
 w = World(0x0033); h.gui_answers = {"disclaimer": True, "confirm": True, "tester": False}
 inst = zi.Installer(w, tempfile.mkdtemp(), z2_gui.make_gui_ask(zi, h))
-res.append(inst.install(expect_kind="factory_empty") is False and w.writes == 0)
+try: r51a = inst.install(expect_kind="factory_empty")
+except zi.Z2Error: r51a = False
+res.append(r51a is False and w.writes == 0)
 w = World(0x0033); h.gui_answers = {"disclaimer": True, "confirm": True, "tester": True}
 inst = zi.Installer(w, tempfile.mkdtemp(), z2_gui.make_gui_ask(zi, h))
-res.append(inst.install(expect_kind="factory_empty") is True and w.slot == BRIDGE and inst.bridge_result["state"] == 1)
+try: r51 = inst.install(expect_kind="factory_empty")
+except zi.Z2Error: r51 = False
+res.append(r51 is False and w.writes == 0)                     # 51 blocked: refused even with the tester OK
 print("=== GUI-driven install (51): refused without / done with the tester OK:", res[-2], res[-1], "\n")
 
 # 20. English texts exist for every new key

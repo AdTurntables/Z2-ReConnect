@@ -24,10 +24,13 @@ For example with djay Pro (4 decks, DVS), with four pad layers per deck, cue col
 > **Private hobby project with no commercial background. Not a product of Native Instruments or Algoriddim.
 > Use at your own risk, without any warranty.** Current version: **0.9.0 Beta 2**, a public test run.
 
+> [!CAUTION]
+> **STOP for factory firmware 51 (28.11.2026):** on a tester's firmware-51 unit the bridge got stuck. That unit has a different flash chip (Macronix MX25L8006E) which the bridge does not support, so none of the ways back can work there. The intermediate step is now BLOCKED for firmware 51. Only factory firmware 30 is allowed.
+> Affected? See issue #2.
+
 > [!WARNING]
-> **Known issues:** Z2 units **without firmware 42** (factory firmware, empty update slot, e.g. "firmware 51") need the
-> new **tester version** with an intermediate step (see below); on firmware 51 it is not tested yet. The Mac version of
-> the installer is experimental.
+> **Known issues:** Z2 units **without firmware 42** (factory firmware, empty update slot) can use the **tester version**
+> with an intermediate step only with factory firmware 30 (see below). The Mac version of the installer is experimental.
 
 ## Why this project?
 I'm not a programmer or an IT specialist. I've been a DJ for many years and always loved my DJ gear, and it made me sad
@@ -59,7 +62,7 @@ Alternatively, hold SHIFT + SETTINGS for 5 s while switching on.
 | Factory firmware | Status |
 |---|---|
 | 30 | whole path **proven on one unit** (November 2026) |
-| 51 | **not tested yet**: the installer asks for an extra confirmation word |
+| 51 | **BLOCKED**: different flash chip (Macronix MX25L8006E), the bridge got stuck on a tester's unit |
 | other | refused, nothing is written |
 
 **Remaining risk:** if a unit has a flash chip the bridge does not know, it can hang on the bridge. Then only an SPI
@@ -134,10 +137,13 @@ Zum Beispiel mit djay Pro (4 Decks, DVS), mit vier Pad-Ebenen pro Deck, Cue-Farb
 > **Privates Hobby-Projekt ohne kommerziellen Hintergrund. Kein Produkt von Native Instruments oder Algoriddim.
 > Benutzung auf eigene Gefahr, ohne jede Gewähr.** Aktueller Stand: **0.9.0 Beta 2**, ein öffentlicher Testlauf.
 
+> [!CAUTION]
+> **STOPP für Werks-Firmware 51 (28.11.2026):** Bei einem Tester mit Firmware 51 ist die Bridge hängen geblieben. Sein Gerät hat einen anderen Flash-Chip (Macronix MX25L8006E), den die Bridge nicht unterstützt, deshalb greift dort keiner der Rückwege. Der Zwischenschritt ist für Firmware 51 jetzt GESPERRT. Erlaubt ist nur Werks-Firmware 30.
+> Betroffen? Siehe Issue #2.
+
 > [!WARNING]
-> **Bekannte Probleme:** Z2 **ohne Firmware 42** (Werks-Firmware, leerer Update-Platz, z. B. „Firmware 51“) brauchen
-> die neue **Tester-Version** mit Zwischenschritt (siehe unten); bei Firmware 51 ist sie noch nicht getestet. Die
-> Mac-Version des Installers ist experimentell.
+> **Bekannte Probleme:** Z2 **ohne Firmware 42** (Werks-Firmware, leerer Update-Platz) können die **Tester-Version** mit
+> Zwischenschritt nur mit Werks-Firmware 30 nutzen (siehe unten). Die Mac-Version des Installers ist experimentell.
 
 ## Warum dieses Projekt?
 Ich bin kein Programmierer und kein IT-Spezialist, sondern lege seit vielen Jahren als DJ auf. Meine DJ-Hardware fand ich
@@ -170,7 +176,7 @@ läuft wieder. Alternativ SHIFT + SETTINGS beim Einschalten 5 s halten.
 | Werks-Firmware | Stand |
 |---|---|
 | 30 | ganzer Weg **an einem Gerät erprobt** (November 2026) |
-| 51 | **noch nicht getestet**: der Installer verlangt ein zusätzliches Bestätigungswort |
+| 51 | **GESPERRT**: anderer Flash-Chip (Macronix MX25L8006E), die Bridge blieb bei einem Tester hängen |
 | andere | werden abgelehnt, es wird nichts geschrieben |
 
 **Restrisiko:** Hat ein Gerät einen Flash-Chip, den die Bridge nicht kennt, kann es auf der Bridge hängen bleiben.

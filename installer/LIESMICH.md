@@ -80,7 +80,7 @@ Installer genau wie bisher.
 
 1. **Prüfen:** Werks-Firmware mit leerem Update-Platz wird erkannt.
    - Version 30: erprobt.
-   - Version 51: noch nicht erprobt, braucht das Wort „TESTEN“.
+   - Version 51: GESPERRT (anderer Flash-Chip, bei einem Tester blieb die Bridge hängen).
    - Andere Versionen: abgelehnt.
 2. **Installieren:** Hinweis, Warnung zum Zwischenschritt und Rückfrage. Dann schreibt der Installer die Bridge und
    startet neu. Er prüft, ob sich die Bridge meldet, ob ihr Probestart-Zähler läuft und ob das Zurücklesen
