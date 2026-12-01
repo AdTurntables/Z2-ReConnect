@@ -14,8 +14,8 @@ The simulated device ("World") models what was observed on the owner's Z2 on 25.
   - NI Device Updater (simulated): installs firmware 42 over the bridge;
   - firmware 42 / Beta 2 (bcdDevice 0x002A): like the existing installer tests.
 """
-import hashlib, os, struct, sys, tempfile
-import z2_installer as zi
+import hashlib, os, random, struct, sys, tempfile
+import z2_installer as zi, z2_macronix as zm
 
 BRIDGE, NI42, BETA2 = (open(p, "rb").read() for p in sys.argv[1:4])
 assert hashlib.sha256(BRIDGE).hexdigest() == zi.BRIDGE_SHA256, "wrong bridge file for this installer"
@@ -26,6 +26,12 @@ _orig_find = zi.find_file
 USE_BRIDGE = {"on": True}
 zi.find_file = lambda name: (BRIDGE_PATH if USE_BRIDGE["on"] else None) if name == zi.BRIDGE_FILE else _orig_find(name)
 zi.time.sleep = lambda s: None
+zi.default_updater_places = lambda: []            # tests: no search on this computer, only --updater
+VARIANT = zm.macronix_variant(BETA2)[0]
+assert hashlib.sha256(VARIANT).hexdigest() == zi.VARIANT_SHA256, "variant of this Beta 2 != installer's VARIANT_SHA256"
+UPDATER = os.path.join(TMP, "DeviceUpdater.exe")   # stand-in for the user's own NI file: something + firmware 42 + something
+open(UPDATER, "wb").write(b"MZ" + bytes(5000) + NI42 + bytes(3000))
+NOT_UPDATER = os.path.join(TMP, "other.zip"); open(NOT_UPDATER, "wb").write(b"PK\x05\x06" + bytes(18))
 
 
 class Inst(zi.Installer):
@@ -34,30 +40,62 @@ zi.Installer = Inst
 
 
 class World:
+    """Simulated Z2. Bridge = v2 (bcdDevice 0x0002) with the raw access of rawcmd.h. jedec/size: the flash chip."""
     def __init__(self, factory_bcd=0x001E, slot=None, quirk_twice=False, die_after_reset=False, trial_state=1,
-                 junk=False, busy=False):
+                 junk=False, busy=False, jedec=0x1F4401, size=0x80000, die_on_reset=0, protected=False):
         self.factory_bcd, self.slot = factory_bcd, slot
         self.trial_state, self.junk, self.busy, self.clr_count = trial_state, junk, busy, 0
         self.quirk_twice, self.die = quirk_twice, die_after_reset
+        self.jedec, self.size, self.die_on_reset, self.resets, self.protected = jedec, size, die_on_reset, 0, protected
         self.starts, self.writes, self.present, self.pending, self.fresh = 0, 0, True, None, False
+        self.bank = self.armed = 0
+        self.kills = []
+        rnd = random.Random(11)
+        self.sector0 = bytes(rnd.getrandbits(8) for _ in range(0x1000))
         self.boot()
 
-    # what runs after a (re)start
-    def running(self):
-        if self.slot is None or self.junk: return "factory"
+    def slot_kind(self):
+        """what the boot loader would start"""
+        if self.slot is None or self.junk or self.slot[:4] == bytes(4): return "factory"
         if self.slot == BRIDGE: return "bridge"
         return "ni"
 
+    def running(self): return self.run          # latched at boot: writing the slot does not change what runs
+
     def boot(self):
-        if self.running() == "bridge":
+        if self.slot_kind() == "bridge":
             self.starts += 1
             if self.starts > 3: self.slot, self.starts = None, 0          # trial limit: bridge deletes itself
+        self.run = self.slot_kind()
         self.state = 5 if getattr(self, "busy", False) else 0   # busy: another program is downloading
         self.fresh = False
         self.quirk_seen = 0
+        self.bank = self.armed = 0
 
     def bcd(self):
-        return {"factory": self.factory_bcd, "bridge": 0x0001, "ni": 0x002A}[self.running()]
+        return {"factory": self.factory_bcd, "bridge": 0x0002, "ni": 0x002A}[self.run]
+
+    def flash(self):
+        f = bytearray(self.sector0 + b"\xff" * (self.size - 0x1000))
+        if self.slot: f[0x20000:0x20000 + len(self.slot)] = self.slot
+        return f
+
+    def raw(self, block, n):
+        was, self.armed, res = self.armed, 0, 0
+        if 0xD000 <= block <= 0xDFFF:
+            a = (self.bank * 0x40000 + (block - 0xD000) * 64) % self.size
+            return bytes(self.flash()[a:a + 64])
+        if 0xE000 <= block <= 0xE3FF:
+            a = self.bank * 0x40000 + (block - 0xE000) * 256
+            if not was: res = 3
+            elif a != 0x20000 or self.slot != BRIDGE: res = 4
+            elif self.protected: res = 5
+            else: self.slot = bytes(4) + self.slot[4:]; self.kills.append(a)
+        elif 0xC7C0 <= block <= 0xC7FF: self.bank = block - 0xC7C0
+        elif block == 0xC7B8: self.armed = 1
+        r = bytearray(32); r[0:4] = b"Z2RW"; r[4] = 1; r[5] = 1 if self.jedec == 0x1F4401 else 1; r[6] = res; r[7] = self.armed
+        r[8:12] = struct.pack("<I", self.jedec); r[12] = self.bank; r[21] = 2
+        return bytes(r)
 
     # backend API used by the installer
     def count(self): return 1 if self.present else 0
@@ -70,36 +108,41 @@ class World:
     def clr_status(self):
         self.clr_count += 1
         if self.state == 10: self.state = 2
-        elif self.running() != "bridge": self.state = 10                    # NI: CLRSTATUS elsewhere -> error
+        elif self.run != "bridge": self.state = 10                    # NI: CLRSTATUS elsewhere -> error
     def abort(self): self.state = 2 if self.state != 0 else 0
     def upload(self, block):
-        if self.running() == "bridge" and block == zi.TRIAL_QUERY:
+        if self.run == "bridge" and block == zi.TRIAL_QUERY:
             return b"Z2PB" + bytes([self.trial_state, self.starts, 3, 0, 0x00, 0x01, 0x01]) + bytes(5)
-        if self.running() != "bridge" and self.state == 0:
+        if self.run == "bridge" and (0xC7B0 <= block <= 0xC7FF or 0xD000 <= block <= 0xE3FF):
+            assert self.state in (0, 2), "raw request in state %d" % self.state
+            return self.raw(block, 64)
+        if self.run != "bridge" and self.state == 0:
             self.state = 10; return b""                 # NI: UPLOAD from appIDLE -> 0 bytes + dfuERROR (observed)
-        assert self.state in ((0, 2, 9) if self.running() == "bridge" else (2, 9)), "upload in state %d" % self.state
-        if self.slot is None or self.fresh: return b""
+        assert self.state in ((0, 2, 9) if self.run == "bridge" else (2, 9)), "upload in state %d" % self.state
+        if self.slot is None or (self.fresh and self.run != "bridge"): return b""   # the bridge shows a new image at once
+        if self.slot[:4] == bytes(4) and self.run == "bridge": return b""            # switched off: no image any more
         return self.slot[block * 64:(block + 1) * 64]
     def dnload(self, block, data):
-        if self.running() != "bridge" and self.state == 0:
+        if self.run != "bridge" and self.state == 0:
             self.state = 10; self.quirk_seen += 1; return                   # NI quirk, nothing written
-        if self.running() != "bridge" and block == 0 and self.quirk_twice and self.quirk_seen < 2:
+        if self.run != "bridge" and block == 0 and self.quirk_twice and self.quirk_seen < 2:
             self.quirk_seen += 1; self.state = 10; return                   # quirk again on the retry
-        assert self.state in ((0, 2, 5) if self.running() == "bridge" else (2, 5)), "dnload in state %d" % self.state
+        assert self.state in ((0, 2, 5) if self.run == "bridge" else (2, 5)), "dnload in state %d" % self.state
         if block == 0: self.pending = bytearray(); self.writes += 1
         if not data:
             self.slot, self.pending, self.fresh, self.state = bytes(self.pending), None, True, 2
             self.junk = False
-            if self.running() == "bridge": self.starts = 0
+            if self.run == "bridge": self.starts = 0
             return
         self.pending += data; self.state = 5
     def reset(self):
-        if self.die: self.present = False; return
+        self.resets += 1
+        if self.die or self.resets == self.die_on_reset: self.present = False; return
         self.boot()
 
     def ni_updater(self):
-        """NI Device Updater 1.2.0 (simulated): bridge reports 1 < 42 -> installs firmware 42."""
-        assert self.running() == "bridge"
+        """NI Device Updater 1.2.0 (simulated): bridge reports 2 < 42 -> installs firmware 42."""
+        assert self.run == "bridge"
         self.slot, self.starts = NI42, 0; self.boot()
 
 
@@ -136,7 +179,8 @@ run("check: factory 30 empty -> intermediate step offered", World(), ["check"], 
 # 3. full chain on factory 30: bridge -> hand-off -> NI updater -> Beta 2
 w = World()
 d = run("install: factory 30 -> bridge written (quirk once), verified", w, ["install"], ["I UNDERSTAND", "JA"], 0,
-        lambda w, d: w.slot == BRIDGE and w.writes == 1 and w.running() == "bridge" and w.starts == 1 and log_ok(d))
+        lambda w, d: w.slot == BRIDGE and w.writes == 1 and w.running() == "bridge" and w.starts == 1 and log_ok(d)
+                 and "hand-off to NI Device Updater" in open(os.path.join(d, zi.BRIDGE_LOG), encoding="utf-8").read())
 run("install again while the bridge runs: hand-off only, nothing written", w, ["install"], [], 0,
     lambda w, d: w.writes == 1 and w.slot == BRIDGE)
 w.ni_updater()
@@ -148,11 +192,17 @@ for ans, what in ((["no"], "disclaimer"), (["I UNDERSTAND", "nein"], "final JA")
     run("install: declined at %s -> nothing written" % what, World(), ["install"], ans, 1,
         lambda w, d: w.writes == 0 and w.slot is None)
 
-# 5. factory 51: BLOCKED since the failed tester report (28.11.2026) - never written, with or without the word
-run("factory 51: blocked -> refused (1)", World(0x0033), ["install"], ["I UNDERSTAND", "JA", "JA"], 1,
-    lambda w, d: w.writes == 0)
-run("factory 51: blocked -> refused even with the tester word", World(0x0033), ["install"], ["I UNDERSTAND", "TESTEN", "JA"], 1,
-    lambda w, d: w.writes == 0 and w.slot is None and "BLOCKED" in open(os.path.join(d, zi.BRIDGE_LOG), encoding="utf-8").read())
+# 5. factory 51 (tester version since 01.12.2026): never without the updater file, never without the tester word
+run("factory 51 without the updater file: refused even with the tester word", World(0x0033), ["install"],
+    ["I UNDERSTAND", "TESTEN", "JA"], 1, lambda w, d: w.writes == 0 and w.slot is None)
+run("factory 51 with the updater file, without the tester word: cancelled", World(0x0033), ["install", "--updater", UPDATER],
+    ["I UNDERSTAND", "JA", "JA"], 1, lambda w, d: w.writes == 0)
+# a version on the blocked list is never written (the mechanism stays)
+zi.FACTORY_BCD_BLOCKED, zi.FACTORY_BCD_TESTER = {0x0033: 51}, {}
+run("a blocked factory version: refused even with file and word", World(0x0033), ["install", "--updater", UPDATER],
+    ["I UNDERSTAND", "TESTEN", "JA"], 1,
+    lambda w, d: w.writes == 0 and "BLOCKED" in open(os.path.join(d, zi.BRIDGE_LOG), encoding="utf-8").read())
+zi.FACTORY_BCD_BLOCKED, zi.FACTORY_BCD_TESTER = {}, {0x0033: 51}
 
 # 6. other factory version with an empty slot: refused, diagnosis file
 run("factory 0x40 empty -> refused, nothing written", World(0x0040), ["install"], ["I UNDERSTAND", "TESTEN", "JA"], 1,
@@ -176,7 +226,7 @@ run("bridge 2/3: refresh declined -> hand-off only", w, ["install"], ["nein"], 0
 # 10. another bridge build running (header differs) -> never read further, advice, no write
 other = bytes([BRIDGE[0] ^ 1]) + BRIDGE[1:]
 class WorldOther(World):
-    def running(self): return "bridge" if self.slot is not None else "factory"
+    def slot_kind(self): return "bridge" if self.slot is not None else "factory"
 w = WorldOther(slot=other)
 d = run("other bridge build -> advice (power cycles), nothing written", w, ["install"], ["JA"], 1,
         lambda w, d: w.writes == 0)
@@ -211,8 +261,17 @@ class WorldBadTrial(World):
         if self.running() == "bridge" and block == zi.TRIAL_QUERY:
             return b"Z2PB" + bytes([4, 0, 3, 0, 0, 1, 1]) + bytes(5)
         return super().upload(block)
-run("bridge written but trial counter inactive -> failure reported", WorldBadTrial(), ["install"], ["I UNDERSTAND", "JA"], 1,
-    lambda w, d: w.slot == BRIDGE and "FAILED" in open(os.path.join(d, zi.BRIDGE_LOG), encoding="utf-8").read())
+def logtxt(d): return open(os.path.join(d, zi.BRIDGE_LOG), encoding="utf-8").read()
+w = WorldBadTrial()
+run("bridge written but trial counter inactive -> switched off over USB (v2)", w, ["install"], ["I UNDERSTAND", "JA"], 1,
+    lambda w, d: w.kills == [0x20000] and w.slot[:4] == bytes(4) and w.slot[4:] == BRIDGE[4:] and "switch-off done" in logtxt(d))
+w.reset()
+res.append(w.running() == "factory" and w.bcd() == 0x001E); print("=== after power off/on the factory firmware runs:", res[-1], "\n")
+run("... and the installer offers the intermediate step again (dead bridge = incomplete slot)", w, ["check"], [], 0,
+    lambda w, d: w.writes == 1)
+w = WorldBadTrial(protected=True)
+run("trial inactive and switch-off refused by the chip -> old fallback text, nothing more written", w, ["install"], ["I UNDERSTAND", "JA"], 1,
+    lambda w, d: w.kills == [] and w.slot == BRIDGE and "refused" in logtxt(d))
 
 # 15. another program is downloading (state 5) -> refused, nothing sent (no CLRSTATUS)
 w = World(busy=True)
@@ -263,8 +322,54 @@ w = World(0x0033); h.gui_answers = {"disclaimer": True, "confirm": True, "tester
 inst = zi.Installer(w, tempfile.mkdtemp(), z2_gui.make_gui_ask(zi, h))
 try: r51 = inst.install(expect_kind="factory_empty")
 except zi.Z2Error: r51 = False
-res.append(r51 is False and w.writes == 0)                     # 51 blocked: refused even with the tester OK
+res.append(r51 is False and w.writes == 0)                     # 51 without the updater file: refused even with the tester OK
+w = World(0x0033, jedec=0xC22014, size=0x100000); h.gui_answers = {"disclaimer": True, "confirm": True, "tester": True}
+inst = zi.Installer(w, tempfile.mkdtemp(), z2_gui.make_gui_ask(zi, h)); inst.updater_path = UPDATER
+res.append(inst.install(expect_kind="factory_empty") is True and w.slot == VARIANT and inst.bridge_msg == "variant_done")
+print("=== GUI-driven install (51, Macronix) with updater file and tester OK:", res[-1])
 print("=== GUI-driven install (51): refused without / done with the tester OK:", res[-2], res[-1], "\n")
+
+# 21. NEW WAY (01.12.2026): with the user's Device Updater file the finished firmware goes on through the bridge
+w = World()
+d = run("factory 30 + updater file: bridge, then Re:Connect (Macronix entry) through the bridge", w,
+        ["install", "--updater", UPDATER], ["I UNDERSTAND", "JA"], 0,
+        lambda w, d: w.slot == VARIANT and w.writes == 2 and w.running() == "ni" and "hand-off" not in logtxt(d))
+run("... afterwards: recognised as installed, nothing to do", w, ["install"], [], 0, lambda w, d: w.writes == 2)
+run("a file that is not the updater: treated as missing -> hand-off on the Atmel chip", World(),
+    ["install", "--updater", NOT_UPDATER], ["I UNDERSTAND", "JA"], 0, lambda w, d: w.slot == BRIDGE and w.writes == 1)
+w = World(slot=BRIDGE)
+run("bridge already running + updater file, not confirmed: nothing written", w, ["install", "--updater", UPDATER], [], 1,
+    lambda w, d: w.slot == BRIDGE and w.writes == 0)
+run("bridge already running + updater file, confirmed: firmware written through the bridge", w,
+    ["install", "--updater", UPDATER], ["I UNDERSTAND", "JA"], 0, lambda w, d: w.slot == VARIANT and w.writes == 1)
+w = World(slot=BRIDGE, jedec=0xC22014, size=0x100000)
+d = run("bridge running on a Macronix unit, NO updater file: NI updater forbidden, nothing written", w, ["install"], [], 1,
+        lambda w, d: w.writes == 0 and "must NOT" in logtxt(d))
+w = World(die_on_reset=2)
+run("unit does not come back after the firmware was written -> reported, rc 1", w, ["install", "--updater", UPDATER],
+    ["I UNDERSTAND", "JA"], 1, lambda w, d: w.slot == VARIANT and "did not come back" in logtxt(d))
+
+# 22. factory 51 (Macronix) as a TESTER version: only with the updater file and the tester word
+zi.FACTORY_BCD_BLOCKED, zi.FACTORY_BCD_TESTER = {}, {0x0033: 51}
+M = dict(factory_bcd=0x0033, jedec=0xC22014, size=0x100000)
+run("factory 51 without updater file: refused at the check, nothing written", World(**M), ["install"],
+    ["I UNDERSTAND", "TESTEN", "JA"], 1, lambda w, d: w.writes == 0)
+run("factory 51 + updater file, without the tester word: cancelled", World(**M), ["install", "--updater", UPDATER],
+    ["I UNDERSTAND", "JA", "JA"], 1, lambda w, d: w.writes == 0)
+w = World(**M)
+run("factory 51 + updater file + tester word: bridge v2, then Re:Connect with the Macronix entry", w,
+    ["install", "--updater", UPDATER], ["I UNDERSTAND", "TESTEN", "JA"], 0,
+    lambda w, d: w.slot == VARIANT and w.writes == 2 and w.running() == "ni")
+w = WorldBadTrial(**M)
+run("factory 51: bridge cannot work (trial inactive) -> switched off over USB on the 1 MiB chip", w,
+    ["install", "--updater", UPDATER], ["I UNDERSTAND", "TESTEN", "JA"], 1, lambda w, d: w.kills == [0x20000] and w.writes == 1)
+
+# 23. bridge v1 (bcdDevice 0x0001) still on a unit: recognised as another bridge build, never written
+class WorldV1(WorldOther):
+    def bcd(self): return 0x0001 if self.run == "bridge" else World.bcd(self)
+    def raw(self, block, n): return self.slot[:64]              # v1 answers raw blocks with image bytes
+run("bridge v1 running -> advice, nothing written, not read completely", WorldV1(slot=other), ["install", "--updater", UPDATER],
+    ["JA"], 1, lambda w, d: w.writes == 0)
 
 # 20. English texts exist for every new key
 missing = [k for k, v in zi.T.items() if not (isinstance(v, tuple) and len(v) == 2)]

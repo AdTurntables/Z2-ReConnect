@@ -461,6 +461,7 @@ class App:
             inst = self._installer()
             try:
                 kind = inst.check()[0]
+                self.has_variant = inst.variant_image()[0] is not None
                 self.bcd = getattr(inst, "bcd", None)
                 self.bridge_trial = getattr(inst, "bridge_trial", None)
                 return kind
@@ -533,16 +534,29 @@ class App:
             self.gui_answers["confirm"] = True
         elif self.kind == "bridge":
             q = self.bridge_trial or {"starts": 0, "max": 3}
-            if q["starts"] < 2:
-                self.dialog(zi.t("bridge_handoff").strip(), question=False); return
-            if not self.dialog(zi.t("bridge_refresh_ask", q["starts"], q["max"], zi.t("yes_word")).rsplit("?", 1)[0].strip() + "?"):
-                self.dialog(zi.t("bridge_handoff").strip(), question=False); return
-            self.gui_answers["refresh"] = True
+            if q["starts"] >= 2 and self.dialog(
+                    zi.t("bridge_refresh_ask", q["starts"], q["max"], zi.t("yes_word")).rsplit("?", 1)[0].strip() + "?"):
+                self.gui_answers["refresh"] = True
         elif self.kind in ("source", "older"):
             if not self.dialog(self.g("inst_ask") % self.zi.FW_NAME): return
             self.gui_answers["confirm"] = True
         else:
             return
+        if self.kind in bridge_kinds:
+            # NI's Device Updater file (the user's own download): found automatically or picked here
+            if not getattr(self, "has_variant", False) and self.dialog(zi.t("updater_pick_ask")):
+                path = filedialog.askopenfilename(parent=self.root, title=zi.t("updater_pick_title"),
+                                                  initialdir=os.path.join(os.path.expanduser("~"), "Downloads"))
+                if path:
+                    probe = zi.Installer(None, self.backup_dir, make_gui_ask(zi, self))
+                    probe.updater_path = path
+                    if probe.variant_image()[0] is not None:
+                        self.updater_path, self.has_variant = path, True
+                    else:
+                        self.dialog(zi.t("updater_pick_bad"), question=False); return
+            if self.kind == "bridge" and getattr(self, "has_variant", False):
+                if not self.dialog(self.g("inst_ask") % self.zi.FW_NAME): return
+                self.gui_answers["confirm"] = True
         expect = self.kind
         self.b_next.configure(state="disabled"); self.b_back.configure(state="disabled")
         self.status.configure(text=self.g("running"), fg=MUTE)
@@ -550,6 +564,7 @@ class App:
 
         def work():
             inst = self._installer()
+            if getattr(self, "updater_path", None): inst.updater_path = self.updater_path
             inst.on_progress = lambda pct: self.q.put(("progress", pct))
             self.writing = True
             try:
@@ -561,18 +576,21 @@ class App:
                 inst.b.close()
 
         def done(res, err):
+            if err is None and res[0] and expect in bridge_kinds and res[4] == "variant_done":
+                self.backup_path = res[1]                     # finished firmware written through the bridge
+                self.show(5); return
             if err is None and res[0] and expect in bridge_kinds:
                 q = res[3] or {"starts": 1, "max": 3}
                 self.prog["value"] = 100
                 self.status.configure(text="✓  " + zi.t("bridge_written", q["starts"], q["max"]).strip(), fg=OK)
-                self.dialog(zi.t("bridge_handoff").strip(), question=False)
+                self.dialog(zi.t(res[4] or "bridge_handoff").strip(), question=False)
                 self.b_back.configure(state="normal")
                 self.b_next.configure(state="normal", text=self.g("close"), command=self.quit)
                 return
             if err is None and res[0]:
                 self.backup_path = res[1]
                 self.show(5); return
-            if err is None and expect in bridge_kinds and res[2]:          # writing had started
+            if err is None and expect in bridge_kinds and (res[2] or res[4]):   # writing had started / there is advice
                 self.dialog(zi.t(res[4] or "bridge_fallback").strip(), question=False)
             self.status.configure(text="✗  " + (self.g("inst_fail") if err is not None or res[2] else zi.t("cancel")), fg=BAD)
             self.b_back.configure(state="normal")

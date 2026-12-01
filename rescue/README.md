@@ -23,7 +23,9 @@ off: 4 bytes are cleared, and the boot loader then starts your factory firmware 
   - [flashrom](https://www.flashrom.org/) (Windows build, CH341A driver);
   - Python 3;
   - from this folder `z2_spi_rescue.py`;
-  - `z2rc_bridge.z2bridge` from the tester package (the same file you installed).
+  - the bridge file you installed. For the FIRST tester version (26.11.2026) that is
+    [`z2rc_bridge_tester1.z2bridge`](z2rc_bridge_tester1.z2bridge) in this folder (identical to `z2rc_bridge.z2bridge`
+    of that package; the current tester package contains another, newer bridge).
 
 ## Steps
 1. **Switch the Z2 off and unplug ALL cables** (power supply and USB). Open the case.
@@ -40,7 +42,7 @@ off: 4 bytes are cleared, and the boot loader then starts your factory firmware 
    `-c "MX25L8005/MX25L8006E/MX25L8008E/MX25V8005"`. If no chip is found: re-seat the clip and check pin 1.
 5. **Run the script:**
    ```
-   python z2_spi_rescue.py dump1.bin dump2.bin z2rc_bridge.z2bridge rescued.bin
+   python z2_spi_rescue.py dump1.bin dump2.bin z2rc_bridge_tester1.z2bridge rescued.bin
    ```
    It only continues if both reads are identical and the bridge is found **exactly once**, byte for byte. It writes
    `rescued.bin`, which differs from your dump in exactly 4 bytes. If it says **STOP**, write nothing and post the
@@ -83,7 +85,9 @@ im Update-Bereich: 4 Byte werden gelöscht, dann startet der Lader wieder die We
   - [flashrom](https://www.flashrom.org/) (Windows-Version, CH341A-Treiber);
   - Python 3;
   - aus diesem Ordner `z2_spi_rescue.py`;
-  - `z2rc_bridge.z2bridge` aus dem Tester-Paket (dieselbe Datei, die aufgespielt wurde).
+  - die Bridge-Datei, die aufgespielt wurde. Bei der ERSTEN Tester-Version (26.11.2026) ist das
+    [`z2rc_bridge_tester1.z2bridge`](z2rc_bridge_tester1.z2bridge) in diesem Ordner (identisch mit `z2rc_bridge.z2bridge`
+    aus jenem Paket; das aktuelle Tester-Paket enthält eine andere, neuere Bridge).
 
 ## Schritte
 1. **Z2 ausschalten und ALLE Kabel abziehen** (Netzteil und USB). Gehäuse öffnen.
@@ -100,7 +104,7 @@ im Update-Bereich: 4 Byte werden gelöscht, dann startet der Lader wieder die We
    `-c "MX25L8005/MX25L8006E/MX25L8008E/MX25V8005"`. Wird kein Chip gefunden: Klemme neu aufsetzen, Pin 1 prüfen.
 5. **Das Skript ausführen:**
    ```
-   python z2_spi_rescue.py dump1.bin dump2.bin z2rc_bridge.z2bridge rescued.bin
+   python z2_spi_rescue.py dump1.bin dump2.bin z2rc_bridge_tester1.z2bridge rescued.bin
    ```
    Es macht nur weiter, wenn beide Lesungen gleich sind und die Bridge **genau einmal** byte-genau gefunden wird. Dann
    schreibt es `rescued.bin`, die sich von deinem Dump in genau 4 Byte unterscheidet. Meldet es **STOP**: nichts
