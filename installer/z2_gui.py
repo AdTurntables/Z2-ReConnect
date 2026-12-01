@@ -459,10 +459,14 @@ class App:
 
         def work():
             inst = self._installer()
+            if getattr(self, "updater_path", None): inst.updater_path = self.updater_path
             try:
                 kind = inst.check()[0]
                 self.has_variant = inst.variant_image()[0] is not None
                 self.bcd = getattr(inst, "bcd", None)
+                # an untested factory version is only offered with NI's Device Updater file: let the user pick it
+                self.need_updater = (kind == "unknown" and not self.has_variant and inst.bridge_image() is not None
+                                     and self.bcd in self.zi.FACTORY_BCD_TESTER)
                 self.bridge_trial = getattr(inst, "bridge_trial", None)
                 return kind
             finally:
@@ -499,6 +503,17 @@ class App:
             else:
                 self.status.configure(text="✗  " + self.g("res_no"), fg=BAD)
                 self.b_next.configure(text=self.g("check_again"), state="normal", command=self.run_check)
+                if getattr(self, "need_updater", False) and self.dialog(zi.t("updater_pick_ask")):
+                    path = filedialog.askopenfilename(parent=self.root, title=zi.t("updater_pick_title"),
+                                                      initialdir=os.path.join(os.path.expanduser("~"), "Downloads"))
+                    if path:
+                        probe = zi.Installer(None, self.backup_dir, make_gui_ask(zi, self))
+                        probe.updater_path = path
+                        if probe.variant_image()[0] is not None:
+                            self.updater_path = path
+                            self.root.after(50, self.run_check)        # check again, now with the file
+                        else:
+                            self.dialog(zi.t("updater_pick_bad"), question=False)
 
         self.start(work, done)
 
