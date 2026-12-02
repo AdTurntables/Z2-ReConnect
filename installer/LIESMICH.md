@@ -12,19 +12,19 @@ Vor dem Flashen zeigt der Installer diesen Hinweis auf Englisch; weiter geht es 
 ## Inhalt
 | Datei | Zweck |
 |---|---|
-| `Z2-ReConnect-Installer.exe` (Windows) / `Z2-ReConnect-Installer` (macOS) | der Installer |
-| `djay/Traktor Kontrol Z2.djayMidiMapping` | passendes djay-Mapping (am iPad in djay importieren) |
-| `djay/z2_djay_mapping*.png` | Übersicht der Belegung (deutsch und englisch) |
+| `Z2-ReConnect-Installer.exe` (Windows) / `Z2 ReConnect Installer.app` (macOS) | der Installer |
+| `z2rc_bridge.z2bridge` | nur im Tester-Paket: Bridge-Firmware für den Zwischenschritt (siehe unten) |
+
+Das djay-Mapping ist ein eigener Download (`Z2-ReConnect-djay-Mapping-v8.zip`).
 
 ## Stand
 | Teil | Stand |
 |---|---|
-| Firmware Z2-Re:Connect 0.9.0 Beta 2 (Stand 5b) | auf dem Entwicklungsgerät geflasht und am iPad mit djay getestet |
-| Ablauf (Prüfen, Backup, Schreiben, Kontrolle, Wiederherstellen, Update von 3b) | gegen ein simuliertes Gerät getestet (`test_installer.py`, 15 Prüfungen) |
-| Grafische Oberfläche (Assistent) | alle Seiten in Deutsch und Englisch automatisch geprüft. Am echten Z2 **noch nicht** durchgespielt |
-| Windows-Programm | gebaut (Fensterprogramm ohne Konsole) |
-| macOS | Paket `dist_mac/Z2-ReConnect-0.9.0-beta2-Mac.zip`: eigenständige App `Z2 ReConnect Installer.app` mit eingebautem Python, tkinter und libusb (Apple Silicon + Intel), nichts nachzuladen. Oberfläche mit Mac-tauglichen Knöpfen, automatisch geprüft. Auf einem echten Mac **ungetestet** |
-| Andere Z2 als das Entwicklungsgerät | **ungetestet** |
+| Firmware 0.9.0 Beta 2 (Basis Firmware 42) | am iPad mit djay getestet |
+| Installer Windows (Fenster und Text) | am Entwicklungsgerät benutzt; Ablauf zusätzlich gegen ein simuliertes Gerät getestet (`test_installer.py`) |
+| Installer macOS | eigenständige App (Apple Silicon + Intel), automatisch geprüft, auf einem echten Mac **ungetestet** |
+| Zwischenschritt, Werks-Firmware 30 | an einem Gerät erprobt |
+| Zwischenschritt, Werks-Firmware 51 | am Rechner gebaut und geprüft, **noch auf keinem Gerät gelaufen** |
 
 ## Voraussetzungen
 - Z2 mit **Firmware 42** (letzte Version von Native Instruments) oder einer älteren Z2-Re:Connect-Version.
@@ -63,7 +63,7 @@ Backups liegen in `Dokumente/Z2-Firmware-Backup`.
 2. Die Firmware wird zweimal ausgelesen; beide Durchgänge müssen identisch sein.
 3. Der Aufbau des Abbilds wird geprüft.
 4. Die Prüfsumme (SHA-256) muss **exakt** einer Firmware entsprechen, für die ein Patch gebaut wurde
-   (NI-Firmware 42 oder Z2-Re:Connect 3b).
+   (NI-Firmware 42 oder eine ältere Z2-Re:Connect-Version).
 5. Die neue Firmware wird lokal gebaut; ihre Prüfsumme muss exakt der getesteten Version entsprechen.
 
 Nur wenn alle Punkte stimmen, wird geschrieben. Damit landet auf jedem Gerät Byte für Byte dieselbe Firmware, die auf dem
@@ -117,8 +117,8 @@ sich selbst) oder SHIFT + SETTINGS beim Einschalten 5 s halten.
 - Backups werden nie überschrieben. Der Dateiname enthält den Anfang der Prüfsumme; beschädigte Dateien werden abgelehnt.
 
 ## Rechtliches
-Das Programm enthält **keine** Firmware von Native Instruments. Die Patch-Dateien (`z2reconnect_0.9.0-beta2.z2patch` für NI-Firmware 42, `…_from_beta1`, `…_from_3b` und `…_from_dev5` für Updates,
-je unter 3 KB; die Beta-1-Patches liegen in `alte_patches/`) enthalten nur Kopier-Anweisungen und die neu hinzugekommenen
+Das Programm enthält **keine** Firmware von Native Instruments. Die Patch-Dateien (`z2reconnect_0.9.0-beta2.z2patch` für NI-Firmware 42, `…_fw51.z2p51` für
+Werks-Firmware 51, `…_from_beta1`, `…_from_3b` und `…_from_dev5` für Updates, je unter 3 KB) enthalten nur Kopier-Anweisungen und die neu hinzugekommenen
 Bytes; die Original-Firmware kommt immer aus dem eigenen Gerät.
 Backups (`*.z2backup`) enthalten die Original-Firmware und dürfen **nicht** weitergegeben werden.
 
@@ -135,7 +135,7 @@ Backups (`*.z2backup`) enthalten die Original-Firmware und dürfen **nicht** wei
   `THIRD_PARTY_NOTICES.txt`).
 - `z2_gui.py` ist die Oberfläche (tkinter); die Arbeit macht weiter die Klasse `Installer` in `z2_installer.py`.
 - `intro.frames` ist die Start-Animation: 160 PNG-Bilder (432 × 540, 20 Bilder/s) in einer Datei.
-- `build_windows.ps1`, `build_mac.sh`, `.github/workflows/build.yml` bauen die Programme samt `djay`-Ordner.
+- `build_windows.ps1`, `build_mac.sh`, `.github/workflows/build.yml` bauen die Programme (ohne djay-Mapping).
 - `make_mac_app.py` baut unter Windows das Mac-ZIP mit eigenständiger App (Python-Bausteine aus `mac_vendor/`, per SHA-256 geprüft).
 - `make_mac_package.py` packt die schlanke Alternative `...-Mac-lite.zip` (Startdatei `.command`, braucht Python 3 auf dem Mac).
 

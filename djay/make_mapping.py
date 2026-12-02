@@ -1,7 +1,5 @@
-"""Erzeugt das djay-Mapping fuer den Z2 mit iOS-Firmware.
-Belegung gemessen und abgestimmt in djay/Belegung_pruefen.md (djay mischt, 4 Decks, ohne Bedingungen).
-Pad-Ebenen 1-4 brauchen Firmware Stand 4 (z2midi_stage4_dfu.bin), Cue-Farben Stand 5 (z2midi_stage5_dfu.bin).
-FX-Umschaltung und Loop-Anzeige kommen spaeter.
+"""Erzeugt das djay-Mapping fuer den Z2 mit Z2-Re:Connect.
+Belegung: djay/Belegung.md (djay mischt, 4 Decks, ohne Bedingungen).
 
   python make_mapping.py              -> Traktor Kontrol Z2.djayMidiMapping
   python make_mapping.py --cuepoint   -> farbtest/Traktor Kontrol Z2 (CuePoint).djayMidiMapping: gleiche Belegung,

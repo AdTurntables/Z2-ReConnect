@@ -1,8 +1,7 @@
 # Z2-Belegung in djay (iPad, 4 Decks, djay mischt)
 
-Gemessen am 21.11.2026 Element für Element mit dem HID-Monitor (`tools/z2_live.py`).
-Alle Nummern stimmen mit der Firmware-Tabelle überein. MIDI-Kanal 1, wenn nicht anders angegeben.
-**FW** = braucht das nächste Firmware-Update (nur mit deinem Ja).
+Belegung des djay-Mappings (Version 8), am Gerät Element für Element geprüft. MIDI-Kanal 1, wenn nicht anders
+angegeben. Die Nummern stimmen mit der Tabelle in [`firmware/README.md`](../firmware/README.md) überein.
 
 ## Mixer
 | Bedienelement | sendet | djay-Funktion | mit SHIFT |
@@ -16,7 +15,7 @@ Alle Nummern stimmen mit der Firmware-Tabelle überein. MIDI-Kanal 1, wenn nicht
 | Deck C Vol / Deck D Vol | CC 110 / 111 | Deck 3 / 4: Lautstärke | |
 | Crossfader | CC 114 | Crossfader | |
 | XF-Kurve | CC 115 | Crossfader-Kurve | |
-| XF-Reverse | Note 83 | Hamster-Schalter umschalten (LED: FW) | |
+| XF-Reverse | Note 83 | Hamster-Schalter umschalten | |
 | CUE A / B | Note 46 / 47 | Deck 1 / 2: Vorhören | Deck 3 / 4: Vorhören |
 | Kopfhörer | CC 22 | Monitor-Lautstärke | |
 | Cue Mix | CC 23 | Monitor Cue/Mix | |
@@ -46,7 +45,6 @@ Alle Nummern stimmen mit der Firmware-Tabelle überein. MIDI-Kanal 1, wenn nicht
 | FLUX A / B | Note 66 / 75 | Deck 1 / 2: Slip-Modus | |
 | LOOP A / B drehen | CC 17 / 18 (rel.) | Deck 1 / 2: Loop-Länge | Loop verschieben |
 | LOOP A / B drücken | Note 58 / 81 | Deck 1 / 2: Auto-Loop an/aus | Reloop |
-| Loop-Anzeige (7-Segment) | – | Loop-Größe anzeigen (FW) | |
 
 ## Effekte
 | Bedienelement | sendet | djay-Funktion | mit SHIFT |
@@ -56,7 +54,6 @@ Alle Nummern stimmen mit der Firmware-Tabelle überein. MIDI-Kanal 1, wenn nicht
 | FX Dry/Wet links / rechts | CC 26 / 103 | Deck 1 / 2: FX 1 Wet/Dry | |
 | FX Parameter links / rechts | CC 27 / 104 | Deck 1 / 2: FX 1 Parameter | |
 | FX1 ON / FX2 ON | Note 53 / 76 | Deck 1 / 2: Echo Out | |
-| später (FW) | | FX 1 → 2 → 3 umschalten, Regler folgen | |
 
 ## Pads und Ebenen
 | Bedienelement | sendet | Funktion |
@@ -73,4 +70,4 @@ Alle Nummern stimmen mit der Firmware-Tabelle überein. MIDI-Kanal 1, wenn nicht
 | 3 | aus | an | Neural Mix: Vocals, Melodie, Bass, Drums (Kanal 5) | |
 | 4 | an | an | frei (Kanal 6) | |
 
-Die Ebenen schaltet die Firmware ab Stand 4 (`z2midi_stage4_dfu.bin`, öffentlich Z² Re:Connect 0.9.0 Beta 1). Pad-Farbe je Ebene: 1 blau, 2 lila, 3 gelb, 4 weiß. Mit Firmware 3b gibt es nur Ebene 1.
+Die Ebenen schaltet die Firmware selbst. Pad-Farbe je Ebene: 1 blau, 2 lila, 3 gelb, 4 weiß.

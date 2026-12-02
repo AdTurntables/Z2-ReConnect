@@ -1,0 +1,73 @@
+# Technik: wie Z2-Re:Connect gebaut ist
+
+Adressen sind Kern-1-RAM (Basis 0x10000). Alle Angaben stammen aus der Analyse eigener Geräte; NI-Firmware liegt
+nicht in diesem Repo.
+
+## Aufbau des Firmware-Abbilds
+| Offset | Inhalt |
+|---|---|
+| 0x00 | XMOS-Image-Kopf: Kennung 0x1a551e5, Prüfwörter, Größe, Version |
+| 0x20 | Segmenttabelle: Länge Kern 0, Lage und Länge Kern 1 |
+| 0x34 | Kern 0: Mixer-DSP (EQ, Filter, Crossfader, Limiter, Meter), Bedienfeld, Einstellungen |
+| danach | Kern 1: USB (XUD), Endpoint 0, Audio-Puffer, HID, Netzwerk-Funktion (CDC-ECM „ni-mx2“) |
+
+Gespeichert ist das Abbild bitweise gespiegelt (jedes Byte), nicht verschlüsselt. Gebaut wird mit xTIMEcomposer
+14.4.1 (`build/build_image.sh`, `xflash --upgrade`); mit unveränderten NI-Kernen ist das Ergebnis byte-gleich zum
+Original.
+
+## Flash und Update-Platz
+Der Flash enthält Lader, Werks-Abbild (nie beschrieben) und einen Update-Platz. NIs DFU und der Installer schreiben
+nur in den Update-Platz; ein Abbild mit falscher Prüfsumme startet nicht, dann startet der Lader das Werks-Abbild.
+
+| Platine | Werks-Firmware | Flash-Chip | Update-Platz |
+|---|---|---|---|
+| ältere | 30 | Atmel | 0x20000 |
+| „MX2 REAR REV 8“ | 51 | Macronix MX25L8006E | 0x19000 |
+
+Die Einstellungen (Datensätze mit Kennung 0x11300001) liegen hinter dem Suchfenster des Laders.
+
+## Der Patch
+1. **Descriptor:** Die 55 Byte der Netzwerk-Schnittstelle (CDC-ECM, Interface 5/6) werden durch USB-MIDI 1.0 ersetzt
+   (Bulk EP 0x03 / 0x84, 512 Byte). Die Descriptor-Vorlage wird dafür verlegt; Länge und bNumInterfaces werden
+   angepasst. Ein Sprung in Endpoint 0 sorgt dafür, dass MIDI immer gemeldet wird.
+2. **Baustein:** `stage2/` (`midi_glue.c` + `z2midi/`, Haken aus `gen_hooks.py`) liegt im unbenutzten
+   Netzwerk-Paketpuffer und füllt ihn vollständig. Das Löschen des Speichers beim Start beginnt erst dahinter.
+3. **Haken** im HID-Thread von NI: Start (MIDI-IN-Endpunkt einrichten), jeder HID-Bericht (→ MIDI an EP 0x84),
+   Fertig-Meldungen von EP 0x84 und Empfang auf EP 0x03 (→ LED-Berichte 0x80/0x81, Feature 0xF1).
+4. **Interrupt-Routinen** lesen den Token-Kanal über `sp[6]` statt über `dp`, damit die Haken keine Interrupts sperren
+   müssen (sonst fiel der Z2 gelegentlich vom USB-Bus).
+
+## Adressen (Kern 1)
+| Größe | Firmware 42 | Firmware 51 |
+|---|---|---|
+| dp / cp | 0x189e0 / 0x187a0 | 0x189b0 / 0x18790 |
+| Descriptor-Vorlage (389 Byte) | 0x18dd4 | 0x18e80 |
+| Längen-Variable | 0x1934c | 0x193f8 |
+| Sprung / Ziel in Endpoint 0 | 0x11f70 / 0x11f8e | 0x11f8c / 0x11faa |
+| Speicher-Löschen beim Start | 0x18514 | 0x18594 |
+| Netzwerk-Puffer (8 × 0x1fc) | 0x19f8c..0x1af6c | 0x19ffc..0x1afdc |
+| Baustein | 0x19f90..0x1af6c | 0x19ffc..0x1afd8 |
+| Haken-Stellen | 0x12d5e, 0x12c6c, 0x12e62 | 0x12d6a, 0x12c78, 0x12e6e |
+| Interrupt-Stellen | 0x14dc2, 0x14e00 | 0x14e2e, 0x14e6c |
+
+Die Verschiebungen zwischen 42 und 51 sind nicht einheitlich; keine Adresse pauschal verschieben. In der 51 liegt der
+Baustein am Puffer-Anfang: NIs OUT-Interrupt schreibt bei einem vollen 512-Byte-Paket ein Wort hinter den
+Empfangspuffer, und bei Puffer+4 träfe das eine lebende Variable.
+
+Warum eine eigene Fassung für 51: Firmware 51 wählt die Ablage der Einstellungen nach dem Flash-Hersteller, Firmware
+42 kennt nur die Atmel-Ablage; außerdem gehören Kern 0 und Kern 1 der 51 zusammen (neue Befehle zwischen den Kernen).
+
+## Bekannte Grenzen
+- **Netzwerk-Modus:** Ein gespeichertes Einstellungsbit (Datensatz 0x11300001, Wort 8, Bit 0; per versteckter
+  Tastenkombination setzbar) schaltet NIs Netzwerk-Funktion ein. Dann benutzt NI den Puffer, in dem der Baustein liegt.
+  Im Auslieferungszustand ist das Bit 0; die Tester-Version prüft es vor dem Schreiben.
+- Ein regelwidrig langes OUT-Paket (ab 514 Byte) überschreibt eine Variable dahinter; ein regelkonformer Host sendet
+  das nie.
+- `mg_midi` läuft bei sehr großen MIDI-Paketen bis ~0,1 ms; harmlos, weil der USB-Kern so lange NAKt.
+- NIs PC-Treiber kann die LED-Hoheit über eine eigene Anfrage umstellen; am iPad kommt sie nicht vor.
+
+## Sicherheit
+- Geschrieben wird nur der Update-Platz; das Werks-Abbild bleibt unangetastet.
+- Der Installer schreibt nur Abbilder, deren Prüfsumme exakt einer getesteten Fassung entspricht, und liest danach
+  zurück.
+- Startet ein Abbild, aber USB/DFU ist defekt, hilft nur ein SPI-Programmer (`rescue/`).

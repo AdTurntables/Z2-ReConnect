@@ -1,4 +1,4 @@
-﻿"""Builds the English versions of both graphics from the German HTML files (the firmware one without the LED card)."""
+﻿"""Builds the English versions of the graphics from the German HTML files."""
 import re, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
@@ -10,38 +10,7 @@ def conv(src, dst, R, pre=None):
         s = s.replace(a, b)
     open(dst, "w", encoding="utf-8").write(s)
 
-EN_EXTRA = [('Z² RE:CONNECT · FIRMWARE FÜR TRAKTOR KONTROL Z2', 'Z² RE:CONNECT · FIRMWARE FOR TRAKTOR KONTROL Z2')]
-drop_led = lambda s: re.sub(r'\n <div class="card"><h3><span class="ico c">◉</span>LEDs per MIDI</h3>.*?</div>', '', s, flags=re.S)
-
 LAYERS = [("EBENE 1", "LAYER 1"), ("EBENE 2", "LAYER 2"), ("EBENE 3", "LAYER 3"), ("EBENE 4", "LAYER 4")]
-
-conv("z2_firmware.html", "z2_firmware_en.html", [
-    ('<html lang="de">', '<html lang="en">'),
-    ('<div class="card"><h3><span class="ico">♪</span>USB-MIDI eingebaut</h3>', '<div class="card wide"><h3><span class="ico">♪</span>Built-in USB MIDI</h3>'),
-    ('<p><b>48 Tasten, 26 Regler und Fader, 3 Encoder</b> senden MIDI. Beim Verbinden werden alle Reglerstellungen einmal übertragen.</p>',
-     '<p><b>All 48 buttons, 26 knobs and faders and 3 encoders</b> send MIDI. On connect, every knob and fader position is sent once, so the app starts in sync.</p>'),
-    *EN_EXTRA,
-    ('Der Z2 am <span>iPad</span>.<br>Ohne Treiber.', 'Your Z2 on the <span>iPad</span>.<br>No drivers.'),
-    ('Z² Re:Connect macht den Z2 <b>class-compliant</b>: Audio <b>und</b> MIDI direkt am iPad und iPhone, z.&nbsp;B. mit djay Pro, 4 Decks und DVS.',
-     'Z² Re:Connect makes the Z2 <b>class compliant</b>: audio <b>and</b> MIDI work straight on iPad and iPhone, e.g. with djay Pro, 4 decks and DVS.'),
-    ('4 Pad-Ebenen pro Deck', '4 pad layers per deck'),
-    ('Mit <b>DECK A / C</b> (rechts <b>B / D</b>) schaltest du um. Jede Ebene sendet auf einem eigenen MIDI-Kanal und hat ihre eigene Farbe. Die Firmware merkt sich jede Ebene, die Pads zeigen nach dem Umschalten also sofort den richtigen Stand.',
-     'Switch with <b>DECK A / C</b> (right side <b>B / D</b>). Each layer sends on its own MIDI channel and has its own colour. The firmware remembers every layer, so the pads show the right state the moment you switch.'),
-    *LAYERS,
-    ('<div class="t">Cue 1–4</div>', '<div class="t">Cues 1–4</div>'), ('<div class="t">Cue 5–8</div>', '<div class="t">Cues 5–8</div>'),
-    ('<div class="t">frei belegbar</div>', '<div class="t">free to map</div>'),
-    ('Alles bleibt</h3>', 'Nothing lost</h3>'),
-    ('Audio, eingebauter Mixer, <b>Timecode über die TRAKTOR-Tasten</b> und Traktor am Computer funktionieren wie vorher.',
-     'Audio, the built-in mixer, <b>timecode via the TRAKTOR buttons</b> and Traktor on your computer work just like before.'),
-    ('Stabil und umkehrbar</h3>', 'Stable and reversible</h3>'),
-    ('Im Dauertest ohne USB-Abbruch. <b>Das Werks-Abbild bleibt unangetastet</b>, die Original-Firmware 42 jederzeit zurückspielbar.',
-     'No USB dropouts in long-run tests. <b>The factory image is never touched</b>, and the original firmware 42 can be restored at any time.'),
-    ('Bald</h3>', 'Coming</h3>'),
-    ('<span>FX 1 → 2 → 3 umschalten</span><span>Loop-Größe auf dem 7&#8209;Segment-Display</span><span>XF-Reverse-LED</span>',
-     '<span>Cycle FX 1 → 2 → 3</span><span>Loop size on the 7&#8209;segment display</span><span>XF reverse LED</span>'),
-    ('<b>Inoffizielles Community-Projekt</b>, nicht von Native Instruments.<br>Version 0.9.0 Beta 1 · Basis: NI-Firmware 42 · Benutzung auf eigene Gefahr.',
-     '<b>Unofficial community project</b>, not affiliated with Native Instruments.<br>Version 0.9.0 Beta 1 · based on NI firmware 42 · use at your own risk.'),
-], pre=drop_led)
 
 conv("z2_djay_mapping.html", "z2_djay_mapping_en.html", [
     ('<html lang="de">', '<html lang="en">'),
