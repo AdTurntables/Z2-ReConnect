@@ -46,6 +46,7 @@ Braucht einen Z2 mit der Firmware Z² Re:Connect 0.9.0 Beta 2.
    - Ausgabe: Traktor Kontrol Z2 Kanal 1-2
    - Kopfhörer: Traktor Kontrol Z2 Kanal 3-4
    - DVS-Eingang Deck 1: Traktor Kontrol Z2 Kanal 3-4, Deck 2: Traktor Kontrol Z2 Kanal 5-6
+   Am Mischpult die beiden oberen TRAKTOR-Tasten (A und B) einschalten, sie leuchten dann orange.
    Danach DVS mit REL / INTL einschalten.
 3. Belegung: "Belegung djay.png". Pad-Ebenen: "Anleitung Pad-Ebenen.png".
 Neu in Version 8: Cue-Farben auf den Pads, Pegelanzeigen A/B für Deck 1/2.
@@ -59,6 +60,7 @@ Needs a Z2 running the Z² Re:Connect 0.9.0 Beta 2 firmware.
    - Output: Traktor Kontrol Z2 ch 1-2
    - Headphones: Traktor Kontrol Z2 ch 3-4
    - DVS input deck 1: Traktor Kontrol Z2 ch 3-4, deck 2: Traktor Kontrol Z2 ch 5-6
+   On the mixer, switch on the two TRAKTOR buttons at the top (A and B); they then light orange.
    Then switch DVS on with REL / INTL.
 3. Controls: "Controls djay.png". Pad layers: "Guide pad layers.png".
 New in version 8: cue colours on the pads, level meters A/B for deck 1/2.

@@ -12,7 +12,8 @@ angegeben. Die Nummern stimmen mit der Tabelle in [`firmware/README.md`](../firm
 | DVS-Eingang Deck 1 | Traktor Kontrol Z2 Kanal 3-4 |
 | DVS-Eingang Deck 2 | Traktor Kontrol Z2 Kanal 5-6 |
 
-Danach DVS mit REL / INTL einschalten.
+Am Mischpult müssen die beiden oberen TRAKTOR-Tasten (A und B) eingeschaltet sein und orange leuchten. Danach DVS
+mit REL / INTL einschalten.
 
 ## Mixer
 | Bedienelement | sendet | djay-Funktion | mit SHIFT |

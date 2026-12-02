@@ -64,7 +64,8 @@ by side. How the tester version works (intermediate "bridge" firmware, ways back
 | DVS input deck 1 | Traktor Kontrol Z2 ch 3-4 |
 | DVS input deck 2 | Traktor Kontrol Z2 ch 5-6 |
 
-Then switch DVS on with **REL / INTL**.
+On the mixer, the two **TRAKTOR** buttons at the top (A and B) must be on, lit orange. Then switch DVS on with
+**REL / INTL**.
 
 **Requirements:** Z2 on its power supply, plugged directly into the computer via USB (no hub), Traktor closed. On
 Windows, the NI driver for the Z2 must be installed.
@@ -159,7 +160,8 @@ nebeneinander liegen. Wie die Tester-Version arbeitet (Zwischenschritt mit „Br
 | DVS-Eingang Deck 1 | Traktor Kontrol Z2 Kanal 3-4 |
 | DVS-Eingang Deck 2 | Traktor Kontrol Z2 Kanal 5-6 |
 
-Danach DVS mit **REL / INTL** einschalten.
+Am Mischpult müssen die beiden oberen **TRAKTOR**-Tasten (A und B) eingeschaltet sein und orange leuchten. Danach
+DVS mit **REL / INTL** einschalten.
 
 **Voraussetzungen:** Z2 am Netzteil, per USB direkt am Rechner (kein Hub), Traktor geschlossen. Unter Windows muss der
 NI-Treiber für den Z2 installiert sein.
