@@ -103,6 +103,9 @@ danach aus- und einschalten, und die Werks-Firmware läuft. Ebenso: viermal aus-
 sich selbst) oder SHIFT + SETTINGS beim Einschalten 5 s halten.
 
 - **Läuft die Bridge schon,** fragt der Installer erneut nach Zustimmung, bevor er die Firmware schreibt.
+- **NIs versteckter Netzwerk-Modus** verträgt sich nicht mit Z2-Re:Connect (sein Code benutzt denselben Speicher). Der
+  Installer liest die gespeicherte Einstellung über die Bridge; ist der Modus eingeschaltet, schreibt er nichts weiter
+  und schaltet die Bridge ab.
 - **Bridge Version 1** (erste Tester-Version) wird nur erkannt, nie geschrieben. Hängt ein Gerät darauf: `rescue/`.
 - **Protokoll** jedes Schritts: `Z2-ReConnect-Bridge-Protokoll.txt` im Backup-Ordner, ohne Seriennummer und ohne
   Firmware.

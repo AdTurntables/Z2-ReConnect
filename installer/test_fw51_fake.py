@@ -19,6 +19,9 @@ FACTORY = _image(51, 0x3004, 0)            # like the real one: not a multiple o
 TARGET = _image(52, 0x3400, 2)
 FACTORY_ADDR = 0xb60
 FLASH_HEAD = rev(struct.pack("<4I", 0x2d6, 0x90007327, 0, 0x70000))   # like the dump: loader length, -, search start, limit
+# a settings record as the firmware stores it (plain bytes): magic, then words; word 8 bit 0 = network mode
+def settings_record(net=0):
+    return struct.pack("<9I", 0x11300001, 0x7f, *([0xffffffff] * 6), net) + bytes(range(1, 101))
 SLOT_ADDR = (FACTORY_ADDR + len(FACTORY) + 0xfff) & ~0xfff     # first 4-KiB sector behind the factory image
 
 

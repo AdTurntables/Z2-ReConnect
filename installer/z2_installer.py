@@ -410,6 +410,16 @@ T.update({
 # --- Texte fuer Geraete mit Werks-Firmware 51, Stand 02.12.2026: eigene Portierung, keine Updater-Datei
 T.update({
     "c_fw51": ("Patch-Datei für Werks-Firmware 51 liegt bei", "Patch file for factory firmware 51 is present"),
+    "netmode_on": ("\nIn den gespeicherten Einstellungen dieses Z2 ist NIs versteckter Netzwerk-Modus eingeschaltet (oder war es "
+                   "einmal). Damit verträgt sich %s nicht, deshalb wurde nichts weiter geschrieben. Der Installer hat versucht, "
+                   "die Bridge über USB abzuschalten; bitte den Z2 aus- und wieder einschalten (falls er danach nicht normal "
+                   "startet: viermal aus- und einschalten, jeweils 10 Sekunden warten). Bitte schicke die Datei '%s' aus dem "
+                   "Backup-Ordner, dann schauen wir uns das an." % (FW_NAME, BRIDGE_LOG),
+                   "\nThe stored settings of this Z2 have NI's hidden network mode switched on (or had it once). %s does not go "
+                   "together with it, so nothing else was written. The installer tried to switch the bridge off over USB; "
+                   "please switch the Z2 off and on (if it does not start normally afterwards: switch it off and on four times, "
+                   "waiting 10 seconds each time). Please send the file '%s' from the backup folder and we will look into it."
+                   % (FW_NAME, BRIDGE_LOG)),
     "bridge_warn": ("\nZWISCHENSCHRITT (TESTER-FUNKTION) - bitte lesen:\n"
                     "  - Es wird eine kleine Bridge-Firmware in den Update-Platz geschrieben. Die Werks-Firmware bleibt unberührt.\n"
                     "  - Danach schreibt der Installer sofort %s über die Bridge: bei Werks-Firmware 51 gebaut aus der\n"
@@ -1333,6 +1343,25 @@ class Installer:
         end = here[0] + 0x20000                                  # the install erases the whole slot (0x20000 bytes)
         return [lo + a for a in range(end, len(data), 256) if data[a:a + 4] == tag]
 
+    def network_mode(self):
+        """NIs versteckter Netzwerk-Modus (gespeichertes Einstellungsbit: Datensatz mit Kennung 0x11300001, Wort 8,
+        Bit 0) vertraegt sich nicht mit Z2 Re:Connect: NIs Code ueberschreibt dann den Speicher unseres Bausteins.
+        Liest ueber die Bridge die 64 KiB hinter dem Suchfenster (dort liegen die Einstellungen) und liefert
+        False = aus (kein Datensatz hat das Bit; auch: gar kein Datensatz = Werkszustand), True = in mindestens
+        einem Datensatz gesetzt, None = Lage nicht verstanden. Liest nur."""
+        word = lambda b, i: int.from_bytes(bytes(_REV[x] for x in b[4 * i:4 * i + 4]), "little")
+        self._idle()
+        rep = self.bridge_raw(RAW_INFO)
+        if rep is None or rep["res"] or not rep["kind"]: return None
+        limit = word(self._raw_read(0, XFER), 3)
+        if limit % 256 or not 0x20000 <= limit <= 0x400000: return None
+        data = self._raw_read(limit, 0x10000)
+        magic = (0x11300001).to_bytes(4, "little")              # the settings are stored plain, not bit-reversed
+        recs = [a for a in range(0, len(data), 256) if data[a:a + 4] == magic]
+        on = [limit + a for a in recs if data[a + 32] & 1]
+        self._log("settings records behind 0x%x: %d, network mode bit set in %d" % (limit, len(recs), len(on)))
+        return bool(on)
+
     def fw51_ready(self):
         """True: dieses Geraet geht den 51er-Weg und die Patch-Datei liegt bei (fuer die Oberflaeche)."""
         if find_fw51_patch() is None: return False
@@ -1444,6 +1473,14 @@ class Installer:
             if bimg is not None and self.bridge_switch_off(bimg):
                 self._bsay("bridge_no_fw_off"); return False
             self._bsay("bridge_no_fw"); return False
+        try: net = self.network_mode()
+        except (OSError, Z2Error) as e:
+            self._log("network mode check failed: %s" % e); net = None
+        if net is not False:
+            self._log("network mode %s: nothing written" % ("ON" if net else "not readable"))
+            bimg = self.bridge_image()
+            off = bimg is not None and self.bridge_switch_off(bimg)
+            self._bsay("netmode_on" if net else ("bridge_no_fw_off" if off else "bridge_no_fw")); return False
         if route == "51":
             try: stray = self.stray_images()
             except (OSError, Z2Error) as e:

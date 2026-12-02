@@ -45,7 +45,8 @@ class World:
     """Simulated Z2. Bridge = v2 (bcdDevice 0x0002) with the raw access of rawcmd.h. jedec/size: the flash chip."""
     def __init__(self, factory_bcd=0x001E, slot=None, quirk_twice=False, die_after_reset=False, trial_state=1,
                  junk=False, busy=False, jedec=0x1F4401, size=0x80000, die_on_reset=0, protected=False,
-                 factory_img=None, slot_addr=0x20000):
+                 factory_img=None, slot_addr=0x20000, netmode=None):
+        self.netmode = netmode                        # None: no settings record; 0/1: record with that bit
         # a factory-51 unit carries the (made-up) factory image; its slot is the first 4-KiB sector behind it
         if factory_bcd == 0x0033 and factory_img is None: factory_img, slot_addr = fk.FACTORY, fk.SLOT_ADDR
         self.factory_img, self.slot_addr = factory_img, slot_addr
@@ -83,10 +84,13 @@ class World:
 
     def flash(self):
         f = bytearray(self.sector0 + b"\xff" * (self.size - 0x1000))
+        f[0:16] = fk.FLASH_HEAD                       # loader words as on a real unit (search limit 0x70000)
         if self.factory_img:
-            f[0:16] = fk.FLASH_HEAD
             f[fk.FACTORY_ADDR:fk.FACTORY_ADDR + len(self.factory_img)] = self.factory_img
         if self.slot: f[self.slot_addr:self.slot_addr + len(self.slot)] = self.slot
+        if self.netmode is not None:
+            for i, n in enumerate((0, self.netmode)):  # an older record and the current one
+                rec = fk.settings_record(n); f[0x72000 + 256 * i:0x72000 + 256 * i + len(rec)] = rec
         return f
 
     def raw(self, block, n):
@@ -386,6 +390,17 @@ w = World(factory_img=fk.FACTORY[:-4] + bytes(4), **dict(M, factory_bcd=0x0033))
 d = run("factory 51 whose image is NOT the known one: nothing but the bridge written, bridge switched off", w,
         ["install", "--updater", UPDATER], ["I UNDERSTAND", "TESTEN", "JA"], 1,
         lambda w, d: w.writes == 1 and w.kills == [0x20000] and w.slot[:4] == bytes(4) and "nothing written" in logtxt(d))
+w = World(netmode=1, **M)
+d = run("factory 51 with NI's network mode switched on: only the bridge written, then switched off", w,
+        ["install"], ["I UNDERSTAND", "TESTEN", "JA"], 1,
+        lambda w, d: w.writes == 1 and w.kills == [fk.SLOT_ADDR] and "network mode ON" in logtxt(d))
+w = World(netmode=0, **M)
+run("factory 51 with settings records, network mode off: port written", w, ["install"], ["I UNDERSTAND", "TESTEN", "JA"], 0,
+    lambda w, d: w.slot == fk.TARGET and "network mode bit set in 0" in logtxt(d))
+w = World(netmode=1)
+run("factory 30 + updater file with the network mode on: only the bridge written, then switched off", w,
+    ["install", "--updater", UPDATER], ["I UNDERSTAND", "JA"], 1,
+    lambda w, d: w.writes == 1 and w.kills == [0x20000] and "network mode ON" in logtxt(d))
 w = World(slot=BRIDGE, **M)
 run("bridge already running on a factory-51 unit: asks, then writes the port", w, ["install"], ["I UNDERSTAND", "JA"], 0,
     lambda w, d: w.slot == fk.TARGET and w.writes == 1)
