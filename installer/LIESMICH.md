@@ -24,7 +24,7 @@ Das djay-Mapping ist ein eigener Download (`Z2-ReConnect-djay-Mapping-v8.zip`).
 | Installer Windows (Fenster und Text) | am Entwicklungsgerät benutzt; Ablauf zusätzlich gegen ein simuliertes Gerät getestet (`test_installer.py`) |
 | Installer macOS | eigenständige App (Apple Silicon + Intel), automatisch geprüft, auf einem echten Mac **ungetestet** |
 | Zwischenschritt, Werks-Firmware 30 | an einem Gerät erprobt |
-| Zwischenschritt, Werks-Firmware 51 | am Rechner gebaut und geprüft, **noch auf keinem Gerät gelaufen** |
+| Zwischenschritt, Werks-Firmware 51 | an einem Gerät erprobt (2.12.2026) |
 
 ## Voraussetzungen
 - Z2 mit **Firmware 42** (letzte Version von Native Instruments) oder einer älteren Z2-Re:Connect-Version.
@@ -82,9 +82,9 @@ Installer wie bisher.
    - Version 30 (Flash-Chip Atmel): an einem Gerät erprobt. Braucht die Datei von NIs Device Updater (getestet:
      1.2.0 und 1.7.0) im Ordner Downloads; der Installer liest daraus die Firmware 42, nur auf diesem Rechner
      (`z2_updater_fw.py`). Findet er sie nicht, fragt die Oberfläche danach; in der Textversion `--updater PFAD`.
-   - Version 51 (neuere Platine, Flash-Chip Macronix MX25L8006E): noch auf keinem Gerät gelaufen. Braucht keine
-     Updater-Datei, aber die Patch-Datei `*.z2p51` (im Programm enthalten) und das Wort „TESTEN“. Nur mit einem
-     SPI-Programmer zur Hand.
+   - Version 51 (neuere Platine, Flash-Chip Macronix MX25L8006E): an einem Gerät erprobt. Braucht keine
+     Updater-Datei, aber die Patch-Datei `*.z2p51` (im Programm enthalten) und das Wort „TESTEN“. Ein SPI-Programmer
+     zur Hand ist weiter empfohlen.
    - Andere Versionen: abgelehnt.
 2. **Installieren:** Hinweis, Warnung und Rückfrage. Der Installer schreibt die Bridge, startet neu und prüft, ob sie
    sich meldet, ob ihr Probestart-Zähler läuft und ob das Zurücklesen stimmt.

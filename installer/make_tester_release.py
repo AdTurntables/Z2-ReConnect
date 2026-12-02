@@ -58,10 +58,9 @@ Was passiert:
 
 Stand der Tests:
 - Werks-Firmware 30 (Flash-Chip Atmel): der ganze Weg ist an einem Gerät erprobt.
-- Werks-Firmware 51 (neuere Platine "REV 8", Flash-Chip Macronix): NOCH AUF KEINEM GERÄT GELAUFEN.
-  Die neue Firmware ist am Rechner gebaut und gründlich geprüft (auch gegen das Speicherabbild eines
-  solchen Geräts), aber nie gestartet worden. Der Installer verlangt ein eigenes Bestätigungswort.
-  BITTE NUR TESTEN, WENN DU EINEN SPI-PROGRAMMER HAST (3,3 V, SOIC-8-Klemme) und damit umgehen kannst.
+- Werks-Firmware 51 (neuere Platine "REV 8", Flash-Chip Macronix): an einem Gerät erprobt (2.12.2026).
+  Der Installer verlangt ein eigenes Bestätigungswort. Ein SPI-Programmer (3,3 V, SOIC-8-Klemme) zur
+  Hand ist weiter empfohlen.
 - Andere Versionen: werden abgelehnt.
 
 Rückwege:
@@ -116,10 +115,9 @@ What happens:
 
 Test status:
 - Factory firmware 30 (Atmel flash chip): the whole path is proven on one unit.
-- Factory firmware 51 (later board "REV 8", Macronix flash chip): HAS NOT RUN ON ANY UNIT YET.
-  The new firmware was built and checked thoroughly on the computer (also against the memory image of
-  such a unit), but it has never been started. The installer demands a separate confirmation word.
-  PLEASE TEST ONLY IF YOU HAVE AN SPI PROGRAMMER (3.3 V, SOIC-8 clip) and know how to use it.
+- Factory firmware 51 (later board "REV 8", Macronix flash chip): proven on one unit (2 Dec 2026).
+  The installer demands a separate confirmation word. An SPI programmer (3.3 V, SOIC-8 clip) at hand
+  is still recommended.
 - Other versions: refused.
 
 Ways back:

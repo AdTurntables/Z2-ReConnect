@@ -39,7 +39,7 @@ Open NI's Device Updater and look at *Installed Firmware*:
 |---|---|---|
 | **42** (last NI version) or an older Z2-Re:Connect | `Z2-ReConnect-0.9.0-beta2-Windows.zip` or `…-Mac.zip` | Windows tested, Mac experimental |
 | **30** (factory firmware, update slot empty) | `Z2-ReConnect-0.9.0-beta2-Tester3-Windows.zip` + the file of NI's Device Updater in your Downloads folder | proven on one unit |
-| **51** (later board "REV 8", Macronix flash chip) | `Z2-ReConnect-0.9.0-beta2-Tester3-Windows.zip` | **not run on any unit yet**, only test with an SPI programmer at hand |
+| **51** (later board "REV 8", Macronix flash chip) | `Z2-ReConnect-0.9.0-beta2-Tester3-Windows.zip` | **proven on one unit** (2.12.2026); an SPI programmer at hand is still recommended |
 | other | – | refused, nothing is written |
 
 All files are under **[Releases](../../releases)**. The djay mapping is a separate download:
@@ -121,7 +121,7 @@ NIs Device Updater öffnen und bei *Installed Firmware* nachsehen:
 |---|---|---|
 | **42** (letzte NI-Version) oder ältere Z2-Re:Connect | `Z2-ReConnect-0.9.0-beta2-Windows.zip` oder `…-Mac.zip` | Windows getestet, Mac experimentell |
 | **30** (Werks-Firmware, Update-Platz leer) | `Z2-ReConnect-0.9.0-beta2-Tester3-Windows.zip` + die Datei von NIs Device Updater im Ordner Downloads | an einem Gerät erprobt |
-| **51** (neuere Platine „REV 8“, Flash-Chip Macronix) | `Z2-ReConnect-0.9.0-beta2-Tester3-Windows.zip` | **noch auf keinem Gerät gelaufen**, nur mit SPI-Programmer zur Hand testen |
+| **51** (neuere Platine „REV 8“, Flash-Chip Macronix) | `Z2-ReConnect-0.9.0-beta2-Tester3-Windows.zip` | **an einem Gerät erprobt** (2.12.2026); ein SPI-Programmer zur Hand ist weiter empfohlen |
 | andere | – | wird abgelehnt, es wird nichts geschrieben |
 
 Alle Dateien liegen unter **[Releases](../../releases)**. Das djay-Mapping ist ein eigener Download:
