@@ -3,6 +3,17 @@
 Belegung des djay-Mappings (Version 8), am Gerät Element für Element geprüft. MIDI-Kanal 1, wenn nicht anders
 angegeben. Die Nummern stimmen mit der Tabelle in [`firmware/README.md`](../firmware/README.md) überein.
 
+## Audio-Einstellungen in djay (nötig für DVS)
+| Einstellung | Wert |
+|---|---|
+| Mixer-Modus | Intern |
+| Ausgabe | Traktor Kontrol Z2 Kanal 1-2 |
+| Kopfhörer | Traktor Kontrol Z2 Kanal 3-4 |
+| DVS-Eingang Deck 1 | Traktor Kontrol Z2 Kanal 3-4 |
+| DVS-Eingang Deck 2 | Traktor Kontrol Z2 Kanal 5-6 |
+
+Danach DVS mit REL / INTL einschalten.
+
 ## Mixer
 | Bedienelement | sendet | djay-Funktion | mit SHIFT |
 |---|---|---|---|

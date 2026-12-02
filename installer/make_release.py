@@ -41,8 +41,12 @@ DEUTSCH
 Braucht einen Z2 mit der Firmware Z² Re:Connect 0.9.0 Beta 2.
 1. "Traktor Kontrol Z2.djayMidiMapping" aufs iPad kopieren (z. B. über die Dateien-App) und in djay öffnen bzw.
    unter Einstellungen -> MIDI importieren. Ein älteres Z2-Mapping vorher entfernen.
-2. DVS (Timecode): in den djay-Audioeinstellungen als Eingang wählen: Deck A = Kanal 3/4, Deck B = Kanal 5/6.
-   Danach mit REL / INTL einschalten.
+2. Audio-Einstellungen in djay (nötig, damit DVS funktioniert):
+   - Mixer-Modus: Intern
+   - Ausgabe: Traktor Kontrol Z2 Kanal 1-2
+   - Kopfhörer: Traktor Kontrol Z2 Kanal 3-4
+   - DVS-Eingang Deck 1: Traktor Kontrol Z2 Kanal 3-4, Deck 2: Traktor Kontrol Z2 Kanal 5-6
+   Danach DVS mit REL / INTL einschalten.
 3. Belegung: "Belegung djay.png". Pad-Ebenen: "Anleitung Pad-Ebenen.png".
 Neu in Version 8: Cue-Farben auf den Pads, Pegelanzeigen A/B für Deck 1/2.
 
@@ -50,8 +54,12 @@ ENGLISH
 Needs a Z2 running the Z² Re:Connect 0.9.0 Beta 2 firmware.
 1. Copy "Traktor Kontrol Z2.djayMidiMapping" to the iPad (e.g. with the Files app) and open it in djay or
    import it under Settings -> MIDI. Remove an older Z2 mapping first.
-2. DVS (timecode): in djay's audio settings set the inputs: deck A = channels 3/4, deck B = channels 5/6.
-   Then switch it on with REL / INTL.
+2. Audio settings in djay (needed for DVS to work):
+   - Mixer mode: Internal
+   - Output: Traktor Kontrol Z2 ch 1-2
+   - Headphones: Traktor Kontrol Z2 ch 3-4
+   - DVS input deck 1: Traktor Kontrol Z2 ch 3-4, deck 2: Traktor Kontrol Z2 ch 5-6
+   Then switch DVS on with REL / INTL.
 3. Controls: "Controls djay.png". Pad layers: "Guide pad layers.png".
 New in version 8: cue colours on the pads, level meters A/B for deck 1/2.
 

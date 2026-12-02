@@ -54,6 +54,18 @@ by side. How the tester version works (intermediate "bridge" firmware, ways back
 > - **A unit that hangs on the first tester version** (all LEDs on, shows up as "Z2 Re:Connect Bridge") cannot be
 >   helped over USB: see the SPI rescue in [`rescue/`](rescue/). It brought one firmware-51 unit back so far.
 
+**Audio settings in djay** (needed for DVS to work):
+
+| Setting | Value |
+|---|---|
+| Mixer mode | Internal |
+| Output | Traktor Kontrol Z2 ch 1-2 |
+| Headphones | Traktor Kontrol Z2 ch 3-4 |
+| DVS input deck 1 | Traktor Kontrol Z2 ch 3-4 |
+| DVS input deck 2 | Traktor Kontrol Z2 ch 5-6 |
+
+Then switch DVS on with **REL / INTL**.
+
 **Requirements:** Z2 on its power supply, plugged directly into the computer via USB (no hub), Traktor closed. On
 Windows, the NI driver for the Z2 must be installed.
 
@@ -136,6 +148,18 @@ nebeneinander liegen. Wie die Tester-Version arbeitet (Zwischenschritt mit „Br
 > - **Ein Gerät, das auf der ersten Tester-Version hängt** (alle LEDs an, meldet sich als „Z2 Re:Connect Bridge“), ist
 >   über USB nicht zu retten: siehe die SPI-Rettung in [`rescue/`](rescue/). Sie hat bisher ein 51-Gerät
 >   zurückgeholt.
+
+**Audio-Einstellungen in djay** (nötig, damit DVS funktioniert):
+
+| Einstellung | Wert |
+|---|---|
+| Mixer-Modus | Intern |
+| Ausgabe | Traktor Kontrol Z2 Kanal 1-2 |
+| Kopfhörer | Traktor Kontrol Z2 Kanal 3-4 |
+| DVS-Eingang Deck 1 | Traktor Kontrol Z2 Kanal 3-4 |
+| DVS-Eingang Deck 2 | Traktor Kontrol Z2 Kanal 5-6 |
+
+Danach DVS mit **REL / INTL** einschalten.
 
 **Voraussetzungen:** Z2 am Netzteil, per USB direkt am Rechner (kein Hub), Traktor geschlossen. Unter Windows muss der
 NI-Treiber für den Z2 installiert sein.
