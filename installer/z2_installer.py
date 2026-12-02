@@ -53,6 +53,15 @@ RAW_INFO, RAW_ARM, RAW_CLOSE, RAW_BANK0, RAW_READ0, RAW_KILL0 = 0xC7B0, 0xC7B8, 
 RAW_BANK_SIZE = 0x40000
 CHIP_ATMEL = 0x1F4401                  # AT25DF041A: der Chip der Geraete mit Werks-Firmware 30
 CHIP_SIZE = {0x1F4401: 0x80000, 0xC22014: 0x100000}
+# Werks-Firmware 51 (neuere Platine): eigener Weg seit 02.12.2026. Der Installer liest das Werks-Abbild ueber die
+# Bridge aus dem Geraet selbst und baut daraus mit der Patch-Datei *.z2p51 die neue Firmware (Portierung auf 51).
+# Die 42er-Variante wird auf diesen Geraeten NICHT mehr geschrieben: Firmware 42 kennt die Einstellungs-Ablage des
+# Macronix-Chips nicht (firmware/fw51/PORT_FW51.md).
+FW51_FACTORY_SHA256 = "e07d7c0d4f71835e27bdae760241ffcc7c1fddbc1f8bd4b4481bd15d5418ccbd"
+FW51_FACTORY_SIZE = 96100
+FW51_TARGET_SHA256 = "785967ed99bb12fba088c0b1cab9428fb50e44cc4f03410507b654f720eeded9"
+FW51_PATCH_EXT = ".z2p51"
+FACTORY_BCD_FW51 = (0x0033,)
 FACTORY_BCD_OK = {0x001E: 30}          # Werks-Firmware 30: der Weg ist an einem Geraet erprobt
 # Werks-Firmware 51 (neuere Platine, Flash-Chip Macronix MX25L8006E): seit Tester 2 (01.12.2026) mit eigenem
 # Bestaetigungswort und NUR mit der Device-Updater-Datei erlaubt. Auf einem solchen Geraet noch nie gelaufen.
@@ -398,6 +407,90 @@ T.update({
                         "Type %s to continue (anything else cancels): "),
 })
 
+# --- Texte fuer Geraete mit Werks-Firmware 51, Stand 02.12.2026: eigene Portierung, keine Updater-Datei
+T.update({
+    "c_fw51": ("Patch-Datei für Werks-Firmware 51 liegt bei", "Patch file for factory firmware 51 is present"),
+    "bridge_warn": ("\nZWISCHENSCHRITT (TESTER-FUNKTION) - bitte lesen:\n"
+                    "  - Es wird eine kleine Bridge-Firmware in den Update-Platz geschrieben. Die Werks-Firmware bleibt unberührt.\n"
+                    "  - Danach schreibt der Installer sofort %s über die Bridge: bei Werks-Firmware 51 gebaut aus der\n"
+                    "    Werks-Firmware deines Geräts, bei Werks-Firmware 30 mit der Datei von NIs Device Updater.\n"
+                    "    Nur bei Werks-Firmware 30 ohne diese Datei: Z2 NICHT aus- und einschalten, NIs Device Updater starten,\n"
+                    "    der Firmware 42 aufspielt, dann diesen Installer erneut starten.\n"
+                    "  - Rückwege, solange die Bridge läuft: Der Installer kann sie über USB abschalten; oder den Z2 viermal\n"
+                    "    aus- und einschalten (die Bridge löscht sich selbst); oder SHIFT + SETTINGS beim Einschalten 5 s halten.\n"
+                    "  - Restrisiko: Startet die neue Firmware auf deinem Gerät gar nicht, hilft nur ein SPI-Programmer.\n"
+                    "    Teste nur, wenn du das in Kauf nimmst.\n" % FW_NAME,
+                    "\nINTERMEDIATE STEP (TESTER FUNCTION) - please read:\n"
+                    "  - A small bridge firmware is written into the update slot. The factory firmware stays untouched.\n"
+                    "  - Then the installer writes %s through the bridge at once: on factory firmware 51 built from the\n"
+                    "    factory firmware of your unit, on factory firmware 30 with the file of NI's Device Updater.\n"
+                    "    Only on factory firmware 30 without that file: do NOT switch the Z2 off and on, start NI's Device\n"
+                    "    Updater, which installs firmware 42, then start this installer again.\n"
+                    "  - Ways back while the bridge runs: the installer can switch it off over USB; or switch the Z2 off and on\n"
+                    "    four times (the bridge deletes itself); or hold SHIFT + SETTINGS for 5 s while switching on.\n"
+                    "  - Remaining risk: if the new firmware does not start on your unit at all, only an SPI programmer helps.\n"
+                    "    Only test if you accept that.\n" % FW_NAME),
+    "bridge_warn_gui": ("Zwischenschritt (Tester-Funktion): Es wird eine kleine Bridge-Firmware in den Update-Platz geschrieben, "
+                        "die Werks-Firmware bleibt unberührt. Danach schreibt der Installer sofort %s über die Bridge (bei "
+                        "Werks-Firmware 51 gebaut aus der Werks-Firmware deines Geräts, bei Werks-Firmware 30 mit der Datei von "
+                        "NIs Device Updater). Rückwege, solange die Bridge läuft: Abschalten über USB durch den Installer, "
+                        "viermal aus- und einschalten oder SHIFT + SETTINGS beim Einschalten 5 s halten. Restrisiko: Startet die "
+                        "neue Firmware auf deinem Gerät gar nicht, hilft nur ein SPI-Programmer.\n\nJetzt beginnen?" % FW_NAME,
+                        "Intermediate step (tester function): a small bridge firmware is written into the update slot, the "
+                        "factory firmware stays untouched. Then the installer writes %s through the bridge at once (on factory "
+                        "firmware 51 built from the factory firmware of your unit, on factory firmware 30 with the file of NI's "
+                        "Device Updater). Ways back while the bridge runs: switch-off over USB by the installer, switching off "
+                        "and on four times, or holding SHIFT + SETTINGS for 5 s while switching on. Remaining risk: if the new "
+                        "firmware does not start on your unit at all, only an SPI programmer helps.\n\n"
+                        "Start now?" % FW_NAME),
+    "variant_done": ("\nFertig: %s ist installiert und geprüft. NIs Updater-Programm wird nicht gebraucht." % FW_NAME,
+                     "\nDone: %s is installed and verified. NI's updater program is not needed." % FW_NAME),
+    "verdict_bridge51": ("\nErgebnis: Dieser Z2 hat Werks-Firmware 51 (neuere Platine). Mit dem ZWISCHENSCHRITT (Tester-Funktion) "
+                         "geht es: Der Installer spielt eine kleine Bridge-Firmware auf, liest über sie die Werks-Firmware aus "
+                         "deinem Gerät, baut daraus %s und schreibt sie. NIs Device Updater wird nicht gebraucht "
+                         "(Menüpunkt 3 startet den Zwischenschritt)." % FW_NAME,
+                         "\nResult: this Z2 has factory firmware 51 (later board). The INTERMEDIATE STEP (tester function) works: "
+                         "the installer writes a small bridge firmware, reads the factory firmware from your unit through it, "
+                         "builds %s from it and writes it. NI's Device Updater is not needed (menu item 3 starts the "
+                         "intermediate step)." % FW_NAME),
+    "verdict_need_fw51": ("\nErgebnis: Dieser Z2 hat Werks-Firmware 51. Dafür fehlt die Patch-Datei (*.z2p51) neben dem Programm. "
+                          "Bitte das vollständige Paket entpacken. Es wird nichts geschrieben.",
+                          "\nResult: this Z2 has factory firmware 51. The patch file for it (*.z2p51) is missing next to the "
+                          "program. Please extract the complete package. Nothing is written."),
+    "fw51_read": ("\nLese die Werks-Firmware über die Bridge aus dem Z2 (zweimal, zum Vergleich) ...",
+                  "\nReading the factory firmware from the Z2 through the bridge (twice, to compare) ..."),
+    "bridge_no_fw_off": ("\nFür diesen Z2 gibt es keine passende Firmware: Seine Werks-Firmware ist nicht die bekannte Version 51, "
+                         "oder die Patch-Datei fehlt. Es wurde nichts weiter geschrieben, und die Bridge wurde über USB sauber "
+                         "abgeschaltet. Bitte den Z2 aus- und wieder einschalten: Er startet dann wieder mit der Werks-Firmware. "
+                         "Bitte schicke die Datei '%s' aus dem Backup-Ordner." % BRIDGE_LOG,
+                         "\nThere is no matching firmware for this Z2: its factory firmware is not the known version 51, or the "
+                         "patch file is missing. Nothing else was written, and the bridge was switched off cleanly over USB. "
+                         "Please switch the Z2 off and on: it then starts with the factory firmware again. Please send the "
+                         "file '%s' from the backup folder." % BRIDGE_LOG),
+    "bridge_no_fw": ("\nFür diesen Z2 gibt es keine passende Firmware, und die Bridge ließ sich nicht über USB abschalten. "
+                     "WICHTIG: NICHT NIs Updater-Programm benutzen. Den Z2 viermal aus- und einschalten (jeweils 10 Sekunden "
+                     "warten): Die Bridge löscht sich dann selbst, und die Werks-Firmware startet wieder. Bitte schicke die "
+                     "Datei '%s' aus dem Backup-Ordner." % BRIDGE_LOG,
+                     "\nThere is no matching firmware for this Z2, and the bridge could not be switched off over USB. "
+                     "IMPORTANT: do NOT use NI's updater program. Switch the Z2 off and on four times (wait 10 seconds each "
+                     "time): the bridge then deletes itself and the factory firmware starts again. Please send the file "
+                     "'%s' from the backup folder." % BRIDGE_LOG),
+    "bridge_untested": ("\nACHTUNG: Werks-Firmware %d ist NOCH NICHT an einem Gerät erprobt. Diese Geräte haben eine neuere Platine "
+                        "mit einem anderen Flash-Chip (Macronix). Die neue Firmware wird aus der Werks-Firmware deines eigenen "
+                        "Geräts gebaut und ist am Rechner geprüft, gelaufen ist sie auf einem solchen Gerät aber noch nie. "
+                        "Bitte NUR testen, wenn du einen SPI-Programmer (3,3 V, SOIC-8-Klemme) hast und damit umgehen kannst: "
+                        "Startet die neue Firmware nicht, ist er der einzige Rückweg.\n"
+                        "Bitte schicke danach die Datei '%s' aus dem Backup-Ordner.\n"
+                        "Zum Fortfahren bitte %s eintippen (alles andere bricht ab): ",
+                        "\nWARNING: factory firmware %d has NOT been tested on any unit yet. These units have a newer board with "
+                        "a different flash chip (Macronix). The new firmware is built from the factory firmware of your own "
+                        "unit and has been checked on the computer, but it has never run on such a unit. Please test ONLY if "
+                        "you have an SPI programmer (3.3 V, SOIC-8 clip) and know how to use it: if the new firmware does not "
+                        "start, it is the only way back.\n"
+                        "Please send the file '%s' from the backup folder afterwards.\n"
+                        "Type %s to continue (anything else cancels): "),
+})
+
 LANG = 0
 
 # Shown in English before every installation, whatever language is set. Only "I UNDERSTAND" continues.
@@ -502,6 +595,19 @@ def find_patches():
             if len({h["target_sha256"] for h, _ in pats}) != 1: raise Z2Error("patch files build different targets")
             return pats
     raise Z2Error("patch file (*.z2patch) not found next to the program")
+
+
+def find_fw51_patch():
+    """(Kopf, Rumpf) der Patch-Datei fuer Werks-Firmware 51 oder None. Nur die Datei mit genau den erwarteten Pruefsummen."""
+    for d in _here():
+        if not d: continue
+        for p in sorted(glob.glob(os.path.join(d, "*" + FW51_PATCH_EXT))):
+            try: h, body = load_patch(p)
+            except (OSError, ValueError, Z2Error, zlib.error): continue
+            if (h.get("source_sha256") == FW51_FACTORY_SHA256 and h.get("source_size") == FW51_FACTORY_SIZE
+                    and h.get("target_sha256") == FW51_TARGET_SHA256):
+                return h, body
+    return None
 
 
 def find_file(name):
@@ -809,7 +915,7 @@ class Installer:
     def classify(self, img):
         """target: neue Firmware schon drin · source: NI-Firmware 42 · older: aeltere Z² Re:Connect-Version · unknown"""
         sha = hashlib.sha256(img).hexdigest()
-        if sha in (self.target_sha, VARIANT_SHA256): return "target"     # VARIANT: mit Macronix-Eintrag
+        if sha in (self.target_sha, VARIANT_SHA256, FW51_TARGET_SHA256): return "target"   # VARIANT: mit Macronix-Eintrag; FW51: Portierung
         for h, _ in self.patches:
             if sha == h["source_sha256"]: return "source" if sha == NI42_SHA256 else "older"
         return "unknown"
@@ -1029,6 +1135,18 @@ class Installer:
             ver, self.bcd, "tested version" if self.bcd in FACTORY_BCD_OK else "UNTESTED version (tester confirmation needed)"))
         bimg = self.bridge_image()
         results = [("c_dev", True), ("c_empty_twice", True), ("c_factory_ver", True), ("c_bridge_file", bimg is not None)]
+        if self.bcd in FACTORY_BCD_FW51:
+            # Werks-Firmware 51: die neue Firmware wird aus dem Werks-Abbild des Geraets gebaut, keine Updater-Datei
+            p51 = find_fw51_patch()
+            results.append(("c_fw51", p51 is not None))
+            self._log("check: patch for factory firmware 51: %s" % ("present" if p51 else "MISSING"))
+            for key, good in results: print(t("ok" if good else "bad") + t(key))
+            if bimg is None:
+                say("verdict_bridge_nofile"); return "unknown", b"", None
+            if p51 is None:
+                say("verdict_need_fw51"); return "unknown", b"", None
+            say("verdict_bridge51")
+            return "factory_empty", b"", bimg
         var, why = self.variant_image()
         results.append(("c_updater", var is not None))
         self._log("check: Device Updater file: %s" % ("found, firmware 42 verified" if var is not None else why))
@@ -1075,6 +1193,8 @@ class Installer:
         say("bridge_running", st, q["starts"], q["max"])
         self._log("check: bridge running (%s), trial state %d starts %d/%d" % (kind, q["state"], q["starts"], q["max"]))
         if kind == "bridge_other": self._bsay("bridge_other_advice")
+        elif find_fw51_patch() is not None:
+            self.fw51_target(quiet=True)                     # nur lesen: steht Werks-Firmware 51 im Geraet?
         return kind, img, cur
 
     def _bsay(self, key):
@@ -1155,6 +1275,92 @@ class Installer:
             data += c
         return bytes(data)
 
+    def _raw_read(self, addr, n):
+        """n Bytes ab addr ueber den Roh-Zugriff der Bridge (64-Byte-Einheiten). Nur lesen."""
+        a0 = addr - addr % XFER
+        data, bank = bytearray(), -1
+        for a in range(a0, addr + n, XFER):
+            if a // RAW_BANK_SIZE != bank:
+                bank = a // RAW_BANK_SIZE
+                rep = self.bridge_raw(RAW_BANK0 + bank)
+                if rep is None or rep["res"]: raise Z2Error("raw access: bank %d refused" % bank)
+            c = self.b.upload(RAW_READ0 + (a % RAW_BANK_SIZE) // XFER)
+            if len(c) != XFER: raise Z2Error("raw access: read at 0x%x returned %d bytes" % (a, len(c)))
+            data += c
+        return bytes(data[addr - a0:addr - a0 + n])
+
+    def factory_from_flash(self):
+        """Das Werks-Abbild, ueber die Bridge aus dem Flash gelesen (zweimal, muss gleich sein). None, wenn der
+        Flash-Anfang nicht wie erwartet aussieht. Liest nur."""
+        word = lambda b, i: int.from_bytes(bytes(_REV[x] for x in b[4 * i:4 * i + 4]), "little")
+        self._idle()
+        rep = self.bridge_raw(RAW_INFO)
+        if rep is None or rep["res"] or not rep["kind"]: return None
+        w0 = word(self._raw_read(0, XFER), 0)
+        if w0 >= 0x4000: return None
+        fac = (w0 + 2) * 4
+        head = self._raw_read(fac, XFER)
+        size = word(head, 5)
+        if word(head, 0) != 0x1A551E5 or not 0x1000 <= size <= 0x40000 or size % 4: return None
+        img = self._raw_read(fac, size)
+        if self._raw_read(fac, size) != img: raise Z2Error("factory image: two reads differ")
+        try: self.bridge_raw(RAW_CLOSE)
+        except (OSError, Z2Error): pass
+        return img
+
+    def stray_images(self):
+        """Der Startlader nimmt das LETZTE gueltige Abbild mit hoechster Version. Liegt hinter dem Update-Platz noch
+        eine Abbild-Marke (Rest eines frueheren Versuchs), koennte er die statt der neuen Firmware starten. Liest ueber
+        die Bridge von der Bridge bis zum Ende des Suchfensters und liefert die Adressen solcher Marken (leer = gut),
+        None wenn die Lage nicht verstanden wird. Liest nur."""
+        word = lambda b, i: int.from_bytes(bytes(_REV[x] for x in b[4 * i:4 * i + 4]), "little")
+        bimg = self.bridge_image()
+        if bimg is None: return None
+        self._idle()
+        head = self._raw_read(0, XFER)
+        w0, limit = word(head, 0), word(head, 3)
+        if w0 >= 0x4000 or limit % 256 or not 0x20000 <= limit <= 0x400000: return None
+        fac = (w0 + 2) * 4
+        size = word(self._raw_read(fac, XFER), 5)
+        if not 0x1000 <= size <= 0x40000: return None
+        lo = (fac + size + 255) & ~255
+        data = self._raw_read(lo, limit - lo)
+        tag = bytes(_REV[x] for x in (0x1A551E5).to_bytes(4, "little"))
+        w5 = word(bimg, 5)
+        body = bimg[:w5] if 0 < w5 <= len(bimg) else bimg
+        here = [a for a in range(0, len(data) - len(body) + 1, 256) if data[a:a + len(body)] == body]
+        if len(here) != 1: return None
+        end = here[0] + 0x20000                                  # the install erases the whole slot (0x20000 bytes)
+        return [lo + a for a in range(end, len(data), 256) if data[a:a + 4] == tag]
+
+    def fw51_ready(self):
+        """True: dieses Geraet geht den 51er-Weg und die Patch-Datei liegt bei (fuer die Oberflaeche)."""
+        if find_fw51_patch() is None: return False
+        return getattr(self, "bcd", None) in FACTORY_BCD_FW51 or getattr(self, "factory51", None) is True
+
+    def fw51_target(self, quiet=False):
+        """(Abbild, Text): Z2 Re:Connect fuer Geraete mit Werks-Firmware 51, gebaut aus dem Werks-Abbild DIESES Geraets
+        (ueber die Bridge gelesen) und der Patch-Datei. (None, Grund) sonst. self.factory51: True/False/None(unbekannt).
+        Schreibt nichts."""
+        self.factory51 = None
+        try:
+            if not quiet: say("fw51_read")
+            fac = self.factory_from_flash()
+        except (OSError, Z2Error) as e:
+            self._log("factory image read failed: %s" % e); return None, "read failed"
+        if fac is None:
+            self._log("factory image: flash start not understood"); return None, "flash start not understood"
+        sha = hashlib.sha256(fac).hexdigest()
+        self.factory51 = sha == FW51_FACTORY_SHA256
+        self._log("factory image in the flash: %d bytes, sha256 %s%s" % (len(fac), sha[:16], " = factory firmware 51" if self.factory51 else ""))
+        if not self.factory51: return None, "factory image is not the known firmware 51"
+        p = find_fw51_patch()
+        if p is None: return None, "patch file for firmware 51 missing"
+        img = apply_patch(p[0], p[1], fac)
+        if img is None or hashlib.sha256(img).hexdigest() != FW51_TARGET_SHA256 or image_problems(img):
+            return None, "built image does not match"
+        return img, "built from the unit's factory firmware 51"
+
     def bridge_switch_off(self, bimg):
         """Notbremse: die Bridge loescht die 4 Marken-Bytes ihres eigenen Abbilds, danach startet wieder die
         Werks-Firmware. Liest den ganzen Flash vorher zweimal und nachher einmal; genau 4 Byte duerfen sich aendern.
@@ -1226,7 +1432,29 @@ class Installer:
             self._note("bridge raw info: %s" % e)
         jedec = rep["jedec"] if rep and rep["kind"] and not rep["res"] else None
         self._log("bridge flash report: %s" % ("id %06x kind %d" % (rep["jedec"], rep["kind"]) if rep else "none"))
-        var, why = self.variant_image()
+        route, var = "42", None
+        if find_fw51_patch() is not None or jedec != CHIP_ATMEL:
+            var, why = self.fw51_target()
+            if var is not None: route = "51"
+        if route == "42" and (getattr(self, "factory51", None) is True or jedec != CHIP_ATMEL):
+            # Werks-Firmware 51 oder ein anderer Chip als der Atmel, aber keine passende Firmware: nichts schreiben,
+            # die 42er-Variante gehoert nicht auf diese Geraete. Bridge sauber abschalten.
+            self._log("no firmware for this unit (%s; flash chip %s): nothing written" % (why if var is None else "-", "%06x" % jedec if jedec else "unknown"))
+            bimg = self.bridge_image()
+            if bimg is not None and self.bridge_switch_off(bimg):
+                self._bsay("bridge_no_fw_off"); return False
+            self._bsay("bridge_no_fw"); return False
+        if route == "51":
+            try: stray = self.stray_images()
+            except (OSError, Z2Error) as e:
+                self._log("stray image scan failed: %s" % e); stray = None
+            self._log("image marks behind the update slot: %s" % ("not understood" if stray is None else [hex(a) for a in stray] or "none"))
+            if stray is None or stray:
+                bimg = self.bridge_image()
+                if bimg is not None and self.bridge_switch_off(bimg):
+                    self._bsay("bridge_no_fw_off"); return False
+                self._bsay("bridge_no_fw"); return False
+        if route == "42": var, why = self.variant_image()
         if var is None:
             if jedec == CHIP_ATMEL:
                 self._log("no Device Updater file (%s): hand-off to NI Device Updater" % why)
@@ -1235,7 +1463,8 @@ class Installer:
             self._bsay("bridge_need_updater"); return False
         if not confirmed and not (self.accept_disclaimer() and self.confirm()):
             say("cancel"); self._log("cancelled before writing the firmware through the bridge"); return False
-        self._log("write %s with Macronix entry (%s) through the bridge" % (FW_NAME, VARIANT_SHA256[:16]))
+        self._log("write %s through the bridge: %s" % (FW_NAME, "port to factory firmware 51 (%s)" % FW51_TARGET_SHA256[:16]
+                                                       if route == "51" else "42 with Macronix entry (%s)" % VARIANT_SHA256[:16]))
         say("variant_write")
         self.bridge_write_started = True
         try:

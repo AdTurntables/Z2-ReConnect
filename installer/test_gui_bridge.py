@@ -10,6 +10,8 @@ import hashlib, os, random, struct, sys, tempfile, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import z2_installer as zi, z2_gui, z2_macronix as zm, z2_updater_fw as zu
+import test_fw51_fake as fk
+fk.install(zi)                                    # factory firmware 51: made-up image, real patch mechanism
 
 BRIDGE = open(sys.argv[1], "rb").read()
 assert hashlib.sha256(BRIDGE).hexdigest() == zi.BRIDGE_SHA256
@@ -24,7 +26,7 @@ WRONG = os.path.join(TMP, "wrong.zip"); open(WRONG, "wb").write(b"PK\x05\x06" + 
 
 # the simulated device: class World from test_bridge_path.py (only the class is taken from that script)
 src = open(os.path.join(HERE, "test_bridge_path.py"), encoding="utf-8").read()
-ns = {"zi": zi, "BRIDGE": BRIDGE, "NI42": NI42, "random": random, "struct": struct}
+ns = {"zi": zi, "BRIDGE": BRIDGE, "NI42": NI42, "random": random, "struct": struct, "fk": fk}
 exec(src[src.index("class World:"):src.index("res = []\n")], ns)
 World = ns["World"]
 
@@ -126,23 +128,30 @@ for lang in (0, 1):
              lambda a, w, d: w.slot == BRIDGE and has(d, "bridge_handoff"))
     scenario("%s factory 30, warning declined -> nothing written" % L, World(), lang, [UPDATER], [False], "",
              lambda a, w, d: w.writes == 0)
-    scenario("%s factory 51 (Macronix) + file: tester warning accepted -> finished page" % L, World(**M), lang, [UPDATER], [True, True], "",
-             lambda a, w, d: w.slot == VARIANT and a.page == 5)
-    scenario("%s factory 51 + file: tester warning declined -> nothing written" % L, World(**M), lang, [UPDATER], [True, False], "",
+    scenario("%s factory 51 (Macronix), no updater file: tester warning accepted -> port written, finished page" % L, World(**M), lang, [],
+             [True, True], "", lambda a, w, d: w.slot == fk.TARGET and a.page == 5 and not has(d, "updater_pick_ask"))
+    scenario("%s factory 51 + updater file lying around: still the port, never the 42 variant" % L, World(**M), lang, [UPDATER],
+             [True, True], "", lambda a, w, d: w.slot == fk.TARGET and a.page == 5)
+    scenario("%s factory 51: tester warning declined -> nothing written" % L, World(**M), lang, [], [True, False], "",
              lambda a, w, d: w.writes == 0)
-    scenario("%s factory 51 without the file, pick declined -> not offered, nothing written" % L, World(**M), lang, [], [False], "",
-             lambda a, w, d: w.writes == 0 and a.kind == "unknown" and has(d, "updater_pick_ask"))
-    scenario("%s factory 51 without the file, wrong file picked -> message, nothing written" % L, World(**M), lang, [], [True], WRONG,
-             lambda a, w, d: w.writes == 0 and a.kind == "unknown" and has(d, "updater_pick_bad"))
-    scenario("%s factory 51, file picked at the check -> checked again, then finished page" % L, World(**M), lang, [],
-             [True, True, True], UPDATER, lambda a, w, d: w.slot == VARIANT and a.page == 5)
+    fk.install(zi, present=False)
+    scenario("%s factory 51 without the fw51 patch file -> not offered, nothing written" % L, World(**M), lang, [UPDATER], [True, True, True], "",
+             lambda a, w, d: w.writes == 0 and a.kind == "unknown")
+    fk.install(zi)
+    scenario("%s factory 51 whose factory image is unknown -> only the bridge, switched off, message" % L,
+             World(factory_img=fk.FACTORY[:-4] + bytes(4), **M), lang, [], [True, True], "",
+             lambda a, w, d: w.writes == 1 and w.kills == [0x20000] and has(d, "bridge_no_fw_off"))
+    scenario("%s bridge running on a factory-51 unit: asks, then writes the port -> finished page" % L, World(slot=BRIDGE, **M), lang, [],
+             [True], "", lambda a, w, d: w.slot == fk.TARGET and a.page == 5 and not has(d, "updater_pick_ask"))
+    scenario("%s bridge running on a factory-51 unit: declined -> nothing written" % L, World(slot=BRIDGE, **M), lang, [], [False], "",
+             lambda a, w, d: w.writes == 0)
     scenario("%s bridge running + file: asks, then writes the firmware -> finished page" % L, World(slot=BRIDGE), lang, [UPDATER], [True], "",
              lambda a, w, d: w.slot == VARIANT and a.page == 5)
     scenario("%s bridge running + file: declined -> nothing written" % L, World(slot=BRIDGE), lang, [UPDATER], [False], "",
              lambda a, w, d: w.writes == 0)
-    scenario("%s bridge on a Macronix unit, no file, pick declined -> NI updater forbidden" % L,
-             World(slot=BRIDGE, jedec=0xC22014, size=0x100000), lang, [], [False], "",
-             lambda a, w, d: w.writes == 0 and has(d, "bridge_need_updater") and not has(d, "bridge_handoff"))
+    scenario("%s bridge on a Macronix unit without factory firmware 51 -> nothing written, switched off, no hand-off" % L,
+             World(slot=BRIDGE, jedec=0xC22014, size=0x100000), lang, [UPDATER], [True], "",
+             lambda a, w, d: w.writes == 0 and w.kills == [0x20000] and has(d, "bridge_no_fw_off") and not has(d, "bridge_handoff"))
     scenario("%s bridge does not work after writing -> switched off over USB, message" % L, BadTrial(), lang, [UPDATER], [True], "",
              lambda a, w, d: w.kills == [0x20000] and has(d, "bridge_off_ok"))
     scenario("%s unit gone after the firmware was written -> message" % L, World(die_on_reset=2), lang, [UPDATER], [True], "",

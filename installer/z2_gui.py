@@ -462,11 +462,12 @@ class App:
             if getattr(self, "updater_path", None): inst.updater_path = self.updater_path
             try:
                 kind = inst.check()[0]
-                self.has_variant = inst.variant_image()[0] is not None
+                self.has_variant = inst.fw51_ready() or inst.variant_image()[0] is not None
                 self.bcd = getattr(inst, "bcd", None)
                 # an untested factory version is only offered with NI's Device Updater file: let the user pick it
                 self.need_updater = (kind == "unknown" and not self.has_variant and inst.bridge_image() is not None
-                                     and self.bcd in self.zi.FACTORY_BCD_TESTER)
+                                     and self.bcd in self.zi.FACTORY_BCD_TESTER
+                                     and self.bcd not in self.zi.FACTORY_BCD_FW51)
                 self.bridge_trial = getattr(inst, "bridge_trial", None)
                 return kind
             finally:

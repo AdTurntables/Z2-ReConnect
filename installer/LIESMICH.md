@@ -73,25 +73,29 @@ das Programm ab.
 Grenze der Prüfung: Sie vergleicht die Firmware, nicht die Elektronik. Sollte es Z2 mit gleicher Firmware 42, aber anderer
 Hardware geben, erkennt die Prüfung das nicht.
 
-## Zwischenschritt für Z2 ohne Firmware 42 (Tester-Version 2, nur Windows)
+## Zwischenschritt für Z2 ohne Firmware 42 (Tester-Version 3, nur Windows)
 Nur aktiv, wenn die Datei `z2rc_bridge.z2bridge` (Bridge-Firmware Version 2, eigener Code) neben dem Programm
-liegt. Sie ist nur im Paket `Z2-ReConnect-0.9.0-beta2-Tester2-Windows.zip` enthalten. Ohne diese Datei verhält sich der
+liegt. Sie ist nur im Paket `Z2-ReConnect-0.9.0-beta2-Tester3-Windows.zip` enthalten. Ohne diese Datei verhält sich der
 Installer wie bisher.
 
-1. **Vorbereiten:** NIs Device Updater bei Native Instruments herunterladen (getestet: 1.2.0 und 1.7.0) und die
-   ZIP-Datei im Ordner Downloads lassen. Der Installer liest daraus die Firmware 42, nur auf diesem Rechner
-   (`z2_updater_fw.py`). Findet er die Datei nicht, fragt die Oberfläche danach; in der Textversion `--updater PFAD`.
-2. **Prüfen** erkennt die Werks-Firmware mit leerem (oder unvollständigem) Update-Platz und zeigt, ob die
-   Updater-Datei gefunden wurde.
-   - Version 30 (Flash-Chip Atmel): an einem Gerät erprobt.
-   - Version 51 (neuere Platine, Flash-Chip Macronix MX25L8006E): noch auf keinem Gerät gelaufen. Nur mit
-     Updater-Datei und dem Wort „TESTEN“, und nur mit einem SPI-Programmer zur Hand.
+1. **Prüfen** erkennt die Werks-Firmware mit leerem (oder unvollständigem) Update-Platz und zeigt, welcher Weg gilt.
+   - Version 30 (Flash-Chip Atmel): an einem Gerät erprobt. Braucht die Datei von NIs Device Updater (getestet:
+     1.2.0 und 1.7.0) im Ordner Downloads; der Installer liest daraus die Firmware 42, nur auf diesem Rechner
+     (`z2_updater_fw.py`). Findet er sie nicht, fragt die Oberfläche danach; in der Textversion `--updater PFAD`.
+   - Version 51 (neuere Platine, Flash-Chip Macronix MX25L8006E): noch auf keinem Gerät gelaufen. Braucht keine
+     Updater-Datei, aber die Patch-Datei `*.z2p51` (im Programm enthalten) und das Wort „TESTEN“. Nur mit einem
+     SPI-Programmer zur Hand.
    - Andere Versionen: abgelehnt.
-3. **Installieren:** Hinweis, Warnung und Rückfrage. Der Installer schreibt die Bridge, startet neu und prüft, ob sie
-   sich meldet, ob ihr Probestart-Zähler läuft und ob das Zurücklesen stimmt. Dann schreibt er über die Bridge
-   Z2-Re:Connect mit dem zusätzlichen Macronix-Chip-Eintrag (`z2_macronix.py`), liest vor und nach dem Neustart zurück.
-4. **Ohne Updater-Datei** (nur beim Atmel-Chip): Übergabe an NIs Updater-Programm wie in der ersten Tester-Version.
-   Bei jedem anderen Chip untersagt der Installer das und schreibt nichts weiter.
+2. **Installieren:** Hinweis, Warnung und Rückfrage. Der Installer schreibt die Bridge, startet neu und prüft, ob sie
+   sich meldet, ob ihr Probestart-Zähler läuft und ob das Zurücklesen stimmt.
+3. **Version 51:** Er liest das Werks-Abbild zweimal über die Bridge aus dem Flash und vergleicht die Prüfsumme mit der
+   bekannten Version 51. Er prüft, dass hinter dem Update-Platz kein altes Abbild liegt, baut mit der Patch-Datei die
+   neue Firmware, schreibt sie über die Bridge und liest vor und nach dem Neustart zurück. Passt etwas nicht, schreibt
+   er nichts weiter und schaltet die Bridge ab. Die Fassung auf Basis der Firmware 42 wird auf diesen Geräten nie
+   geschrieben.
+4. **Version 30 mit Updater-Datei:** Er schreibt über die Bridge Z2-Re:Connect mit dem zusätzlichen Macronix-Chip-Eintrag
+   (`z2_macronix.py`) und liest vor und nach dem Neustart zurück. **Ohne Updater-Datei** (nur beim Atmel-Chip):
+   Übergabe an NIs Updater-Programm wie in der ersten Tester-Version.
 
 **Rückwege, solange die Bridge läuft:** Klappt nach dem Schreiben der Bridge etwas nicht, schaltet der Installer sie
 selbst über USB ab (er liest den Flash, lässt die Bridge 4 Byte ihres eigenen Abbilds löschen und liest wieder);
@@ -120,7 +124,10 @@ Backups (`*.z2backup`) enthalten die Original-Firmware und dürfen **nicht** wei
   Ziel-Abbild bauen.
 - `python test_installer.py <nifw42_dump> <neues_abbild> [<z2reconnect_3b>]` prüft den Ablauf ohne Gerät.
 - `python test_bridge_path.py <bridge.bin> <nifw42_dump> <neues_abbild>` prüft den Zwischenschritt gegen ein simuliertes
-  Gerät (Werks-Firmware 30 und 51, Bridge v2, Updater-Datei, Notbremse, NI-Updater, FW 42).
+  Gerät (Werks-Firmware 30 und 51, Bridge v2, Updater-Datei, Notbremse, NI-Updater, FW 42). Die Werks-Firmware 51
+  ist dabei eine Attrappe (`test_fw51_fake.py`), keine NI-Firmware.
+- `z2reconnect_0.9.0-beta2_fw51.z2p51` ist die Patch-Datei für Geräte mit Werks-Firmware 51 (Quelle: das Werks-Abbild
+  aus dem Gerät). Der zugehörige Baustein entsteht mit `Z2_FW=51 firmware/stage2/build_blob.sh`.
 - `python make_tester_release.py` packt das Tester-Paket (feste Dateiliste: EXE, Bridge, `LIESMICH-TESTER.txt`,
   `THIRD_PARTY_NOTICES.txt`).
 - `z2_gui.py` ist die Oberfläche (tkinter); die Arbeit macht weiter die Klasse `Installer` in `z2_installer.py`.

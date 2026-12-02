@@ -16,6 +16,8 @@ The simulated device ("World") models what was observed on the owner's Z2 on 25.
 """
 import hashlib, os, random, struct, sys, tempfile
 import z2_installer as zi, z2_macronix as zm
+import test_fw51_fake as fk
+fk.install(zi)                                    # factory firmware 51: made-up image + real patch mechanism
 
 BRIDGE, NI42, BETA2 = (open(p, "rb").read() for p in sys.argv[1:4])
 assert hashlib.sha256(BRIDGE).hexdigest() == zi.BRIDGE_SHA256, "wrong bridge file for this installer"
@@ -42,7 +44,11 @@ zi.Installer = Inst
 class World:
     """Simulated Z2. Bridge = v2 (bcdDevice 0x0002) with the raw access of rawcmd.h. jedec/size: the flash chip."""
     def __init__(self, factory_bcd=0x001E, slot=None, quirk_twice=False, die_after_reset=False, trial_state=1,
-                 junk=False, busy=False, jedec=0x1F4401, size=0x80000, die_on_reset=0, protected=False):
+                 junk=False, busy=False, jedec=0x1F4401, size=0x80000, die_on_reset=0, protected=False,
+                 factory_img=None, slot_addr=0x20000):
+        # a factory-51 unit carries the (made-up) factory image; its slot is the first 4-KiB sector behind it
+        if factory_bcd == 0x0033 and factory_img is None: factory_img, slot_addr = fk.FACTORY, fk.SLOT_ADDR
+        self.factory_img, self.slot_addr = factory_img, slot_addr
         self.factory_bcd, self.slot = factory_bcd, slot
         self.trial_state, self.junk, self.busy, self.clr_count = trial_state, junk, busy, 0
         self.quirk_twice, self.die = quirk_twice, die_after_reset
@@ -77,7 +83,10 @@ class World:
 
     def flash(self):
         f = bytearray(self.sector0 + b"\xff" * (self.size - 0x1000))
-        if self.slot: f[0x20000:0x20000 + len(self.slot)] = self.slot
+        if self.factory_img:
+            f[0:16] = fk.FLASH_HEAD
+            f[fk.FACTORY_ADDR:fk.FACTORY_ADDR + len(self.factory_img)] = self.factory_img
+        if self.slot: f[self.slot_addr:self.slot_addr + len(self.slot)] = self.slot
         return f
 
     def raw(self, block, n):
@@ -88,7 +97,7 @@ class World:
         if 0xE000 <= block <= 0xE3FF:
             a = self.bank * 0x40000 + (block - 0xE000) * 256
             if not was: res = 3
-            elif a != 0x20000 or self.slot != BRIDGE: res = 4
+            elif a != self.slot_addr or self.slot != BRIDGE: res = 4
             elif self.protected: res = 5
             else: self.slot = bytes(4) + self.slot[4:]; self.kills.append(a)
         elif 0xC7C0 <= block <= 0xC7FF: self.bank = block - 0xC7C0
@@ -192,10 +201,13 @@ for ans, what in ((["no"], "disclaimer"), (["I UNDERSTAND", "nein"], "final JA")
     run("install: declined at %s -> nothing written" % what, World(), ["install"], ans, 1,
         lambda w, d: w.writes == 0 and w.slot is None)
 
-# 5. factory 51 (tester version since 01.12.2026): never without the updater file, never without the tester word
-run("factory 51 without the updater file: refused even with the tester word", World(0x0033), ["install"],
+# 5. factory 51 (own route since 02.12.2026: built from the unit's factory image): never without the patch file,
+#    never without the tester word
+fk.install(zi, present=False)
+run("factory 51 without the fw51 patch file: refused even with the tester word", World(0x0033), ["install", "--updater", UPDATER],
     ["I UNDERSTAND", "TESTEN", "JA"], 1, lambda w, d: w.writes == 0 and w.slot is None)
-run("factory 51 with the updater file, without the tester word: cancelled", World(0x0033), ["install", "--updater", UPDATER],
+fk.install(zi)
+run("factory 51 without the tester word: cancelled", World(0x0033), ["install"],
     ["I UNDERSTAND", "JA", "JA"], 1, lambda w, d: w.writes == 0)
 # a version on the blocked list is never written (the mechanism stays)
 zi.FACTORY_BCD_BLOCKED, zi.FACTORY_BCD_TESTER = {0x0033: 51}, {}
@@ -322,10 +334,10 @@ w = World(0x0033); h.gui_answers = {"disclaimer": True, "confirm": True, "tester
 inst = zi.Installer(w, tempfile.mkdtemp(), z2_gui.make_gui_ask(zi, h))
 try: r51 = inst.install(expect_kind="factory_empty")
 except zi.Z2Error: r51 = False
-res.append(r51 is False and w.writes == 0)                     # 51 without the updater file: refused even with the tester OK
+res.append(r51 is True and w.slot == fk.TARGET)                # 51 with the tester OK: no updater file needed any more
 w = World(0x0033, jedec=0xC22014, size=0x100000); h.gui_answers = {"disclaimer": True, "confirm": True, "tester": True}
 inst = zi.Installer(w, tempfile.mkdtemp(), z2_gui.make_gui_ask(zi, h)); inst.updater_path = UPDATER
-res.append(inst.install(expect_kind="factory_empty") is True and w.slot == VARIANT and inst.bridge_msg == "variant_done")
+res.append(inst.install(expect_kind="factory_empty") is True and w.slot == fk.TARGET and inst.bridge_msg == "variant_done")
 print("=== GUI-driven install (51, Macronix) with updater file and tester OK:", res[-1])
 print("=== GUI-driven install (51): refused without / done with the tester OK:", res[-2], res[-1], "\n")
 
@@ -343,8 +355,9 @@ run("bridge already running + updater file, not confirmed: nothing written", w, 
 run("bridge already running + updater file, confirmed: firmware written through the bridge", w,
     ["install", "--updater", UPDATER], ["I UNDERSTAND", "JA"], 0, lambda w, d: w.slot == VARIANT and w.writes == 1)
 w = World(slot=BRIDGE, jedec=0xC22014, size=0x100000)
-d = run("bridge running on a Macronix unit, NO updater file: NI updater forbidden, nothing written", w, ["install"], [], 1,
-        lambda w, d: w.writes == 0 and "must NOT" in logtxt(d))
+d = run("bridge running on a Macronix unit that has no factory firmware 51: nothing written, bridge switched off", w,
+        ["install", "--updater", UPDATER], ["I UNDERSTAND", "JA"], 1,
+        lambda w, d: w.writes == 0 and w.kills == [0x20000] and "nothing written" in logtxt(d))
 w = World(die_on_reset=2)
 run("unit does not come back after the firmware was written -> reported, rc 1", w, ["install", "--updater", UPDATER],
     ["I UNDERSTAND", "JA"], 1, lambda w, d: w.slot == VARIANT and "did not come back" in logtxt(d))
@@ -352,17 +365,38 @@ run("unit does not come back after the firmware was written -> reported, rc 1", 
 # 22. factory 51 (Macronix) as a TESTER version: only with the updater file and the tester word
 zi.FACTORY_BCD_BLOCKED, zi.FACTORY_BCD_TESTER = {}, {0x0033: 51}
 M = dict(factory_bcd=0x0033, jedec=0xC22014, size=0x100000)
-run("factory 51 without updater file: refused at the check, nothing written", World(**M), ["install"],
+fk.install(zi, present=False)
+run("factory 51 without the fw51 patch file: refused at the check, nothing written", World(**M), ["install", "--updater", UPDATER],
     ["I UNDERSTAND", "TESTEN", "JA"], 1, lambda w, d: w.writes == 0)
-run("factory 51 + updater file, without the tester word: cancelled", World(**M), ["install", "--updater", UPDATER],
+fk.install(zi)
+run("factory 51 without the tester word: cancelled", World(**M), ["install"],
     ["I UNDERSTAND", "JA", "JA"], 1, lambda w, d: w.writes == 0)
 w = World(**M)
-run("factory 51 + updater file + tester word: bridge v2, then Re:Connect with the Macronix entry", w,
-    ["install", "--updater", UPDATER], ["I UNDERSTAND", "TESTEN", "JA"], 0,
-    lambda w, d: w.slot == VARIANT and w.writes == 2 and w.running() == "ni")
+d = run("factory 51 + tester word, NO updater file: bridge v2, factory image read, port written at the unit's slot", w,
+        ["install"], ["I UNDERSTAND", "TESTEN", "JA"], 0,
+        lambda w, d: w.slot == fk.TARGET and w.writes == 2 and w.running() == "ni"
+                 and bytes(w.flash()[fk.SLOT_ADDR:fk.SLOT_ADDR + len(fk.TARGET)]) == fk.TARGET
+                 and bytes(w.flash()[fk.FACTORY_ADDR:fk.FACTORY_ADDR + len(fk.FACTORY)]) == fk.FACTORY
+                 and "= factory firmware 51" in logtxt(d) and "port to factory firmware 51" in logtxt(d))
+w = World(**M)
+run("factory 51 + updater file present as well: still the 51 port, never the 42 variant", w,
+    ["install", "--updater", UPDATER], ["I UNDERSTAND", "TESTEN", "JA"], 0, lambda w, d: w.slot == fk.TARGET)
+run("the 51 port is recognised as installed afterwards", w, ["check"], [], 0, lambda w, d: w.writes == 2)
+w = World(factory_img=fk.FACTORY[:-4] + bytes(4), **dict(M, factory_bcd=0x0033))
+d = run("factory 51 whose image is NOT the known one: nothing but the bridge written, bridge switched off", w,
+        ["install", "--updater", UPDATER], ["I UNDERSTAND", "TESTEN", "JA"], 1,
+        lambda w, d: w.writes == 1 and w.kills == [0x20000] and w.slot[:4] == bytes(4) and "nothing written" in logtxt(d))
+w = World(slot=BRIDGE, **M)
+run("bridge already running on a factory-51 unit: asks, then writes the port", w, ["install"], ["I UNDERSTAND", "JA"], 0,
+    lambda w, d: w.slot == fk.TARGET and w.writes == 1)
+w = World(slot=BRIDGE, **M)
+run("bridge already running on a factory-51 unit, declined: nothing written", w, ["install"], [], 1, lambda w, d: w.writes == 0)
+w = World(die_on_reset=2, **M)
+run("factory 51: unit does not come back after the port was written -> reported", w, ["install"],
+    ["I UNDERSTAND", "TESTEN", "JA"], 1, lambda w, d: w.slot == fk.TARGET and "did not come back" in logtxt(d))
 w = WorldBadTrial(**M)
 run("factory 51: bridge cannot work (trial inactive) -> switched off over USB on the 1 MiB chip", w,
-    ["install", "--updater", UPDATER], ["I UNDERSTAND", "TESTEN", "JA"], 1, lambda w, d: w.kills == [0x20000] and w.writes == 1)
+    ["install"], ["I UNDERSTAND", "TESTEN", "JA"], 1, lambda w, d: w.kills == [fk.SLOT_ADDR] and w.writes == 1)
 
 # 23. bridge v1 (bcdDevice 0x0001) still on a unit: recognised as another bridge build, never written
 class WorldV1(WorldOther):

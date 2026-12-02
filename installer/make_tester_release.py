@@ -20,57 +20,63 @@ if not os.path.isdir(BR):
     BR = os.path.join(HERE, "..", "firmware", "bridge")           # public repository layout
 SRC_BRIDGE = os.path.join(BR, "image", "z2rc_bridge_dfu.bin")
 EXE = os.path.join(HERE, "dist_win", "Z2-ReConnect-Installer.exe")
-OUT = os.path.join(HERE, "release", "Z2-ReConnect-0.9.0-beta2-Tester2-Windows.zip")   # Tester 1: ...-Tester-Windows.zip (Bridge v1)
-DATE = (2026, 12, 1, 0, 0, 0)
+OUT = os.path.join(HERE, "release", "Z2-ReConnect-0.9.0-beta2-Tester3-Windows.zip")   # Tester 1: Bridge v1; Tester 2: 42er-Variante auch fuer 51
+DATE = (2026, 12, 2, 0, 0, 0)
 
-README = """Z² Re:Connect 0.9.0 Beta 2 – TESTER-Version 2 mit Zwischenschritt (Windows)
+README = """Z² Re:Connect 0.9.0 Beta 2 – TESTER-Version 3 mit Zwischenschritt (Windows)
 ============================================================================
 
 DEUTSCH
 Für wen: Z2, bei denen der normale Installer meldet, dass keine Firmware 42 im Speicher ist
 (NIs Device Updater sagt dann "aktuell" und bietet nichts an).
 
-Neu in Tester 2 (01.12.2026):
-- NIs Updater-PROGRAMM wird nicht mehr bedient. Der Installer braucht nur noch die DATEI von NIs
-  Device Updater (kostenloser Download bei Native Instruments, getestet: 1.2.0 und 1.7.0). Er liest
-  daraus die Firmware 42, nur auf deinem Rechner, und baut daraus Z² Re:Connect.
-- Neue Bridge (Version 2): Sie kennt auch den Flash-Chip der neueren Z2-Platinen (Macronix MX25L8006E)
-  und lässt sich vom Installer über USB abschalten.
-- Werks-Firmware 51 ist nicht mehr gesperrt, aber NUR für Tester mit SPI-Programmer (siehe unten).
+Neu in Tester 3 (02.12.2026) – betrifft Geräte mit Werks-Firmware 51:
+- Für diese Geräte gibt es jetzt eine eigene Fassung von Z² Re:Connect, die auf ihrer Werks-Firmware 51
+  aufbaut statt auf der Firmware 42. Grund: Die Firmware 42 passt nicht zur neueren Platine (sie kennt
+  die Ablage der Einstellungen auf deren Flash-Chip nicht). Tester 2 bitte auf diesen Geräten NICHT
+  mehr benutzen.
+- Der Installer liest die Werks-Firmware über die Bridge aus DEINEM Gerät, baut daraus die neue Firmware
+  und schreibt sie. NIs Device Updater wird bei diesen Geräten gar nicht mehr gebraucht.
+- Für Geräte mit Werks-Firmware 30 ändert sich nichts gegenüber Tester 2.
 
 Vorbereitung:
 1. Diese ZIP-Datei in einen Ordner ENTPACKEN. "Z2-ReConnect-Installer.exe" und "z2rc_bridge.z2bridge"
    müssen nebeneinander liegen.
-2. Bei Native Instruments "Device Updater" herunterladen und die ZIP-Datei im Ordner Downloads lassen
-   (nicht starten, nicht entpacken nötig). Findet der Installer sie nicht, fragt er nach der Datei.
+2. Nur bei Werks-Firmware 30: bei Native Instruments "Device Updater" herunterladen (getestet: 1.2.0
+   und 1.7.0) und die ZIP-Datei im Ordner Downloads lassen. Der Installer liest daraus die Firmware 42,
+   nur auf deinem Rechner. Findet er die Datei nicht, fragt er danach.
 3. NIs Device Updater und Traktor geschlossen lassen.
 
 Was passiert:
-1. Der Installer prüft den Z2 (nur lesend) und zeigt, ob er die Updater-Datei gefunden hat.
+1. Der Installer prüft den Z2 (nur lesend) und zeigt, welcher Weg für dein Gerät gilt.
 2. Er schreibt eine kleine Bridge-Firmware (eigener Code, ohne Audio/MIDI) in den Update-Platz.
    Die Werks-Firmware wird dabei nie beschrieben.
-3. Er schreibt über die Bridge Z² Re:Connect, startet den Z2 neu und liest zur Kontrolle zurück.
+3. Werks-Firmware 51: Er liest die Werks-Firmware zweimal über die Bridge und vergleicht sie mit der
+   bekannten Version 51. Passt sie nicht, schreibt er nichts weiter und schaltet die Bridge wieder ab.
+4. Er schreibt über die Bridge Z² Re:Connect, startet den Z2 neu und liest zur Kontrolle zurück.
    Den Z2 währenddessen eingeschaltet und angeschlossen lassen.
 
 Stand der Tests:
 - Werks-Firmware 30 (Flash-Chip Atmel): der ganze Weg ist an einem Gerät erprobt.
 - Werks-Firmware 51 (neuere Platine "REV 8", Flash-Chip Macronix): NOCH AUF KEINEM GERÄT GELAUFEN.
-  Der Installer verlangt die Updater-Datei und ein eigenes Bestätigungswort.
+  Die neue Firmware ist am Rechner gebaut und gründlich geprüft (auch gegen das Speicherabbild eines
+  solchen Geräts), aber nie gestartet worden. Der Installer verlangt ein eigenes Bestätigungswort.
   BITTE NUR TESTEN, WENN DU EINEN SPI-PROGRAMMER HAST (3,3 V, SOIC-8-Klemme) und damit umgehen kannst.
-  Unbekannt ist vor allem, ob die Firmware 42 auf der neueren Platine überhaupt startet.
 - Andere Versionen: werden abgelehnt.
 
 Rückwege:
 - Solange die Bridge läuft: Der Installer schaltet sie bei einem Fehler selbst über USB ab; danach den Z2
   aus- und einschalten, und die Werks-Firmware startet wieder. Ebenso: den Z2 viermal aus- und einschalten
   (die Bridge löscht sich selbst) oder SHIFT + SETTINGS beim Einschalten 5 Sekunden halten.
-- Wenn Z² Re:Connect läuft: wie beim normalen Installer (Backup zurückspielen ist hier nicht nötig, die
-  Werks-Firmware bleibt immer im Gerät).
+- Wenn Z² Re:Connect läuft: wie beim normalen Installer (die Werks-Firmware bleibt immer im Gerät).
 - Startet die neue Firmware gar nicht (Gerät meldet sich nicht mehr am USB): nur mit SPI-Programmer.
   Anleitung und Skript: https://github.com/AdTurntables/Z2-ReConnect/tree/main/rescue
 
-WICHTIG bei Geräten mit Werks-Firmware 51: NIE NIs Updater-Programm benutzen, während die Bridge läuft.
-Seine Firmware 42 kennt den Flash-Chip dieser Geräte nicht; danach gäbe es über USB keinen Rückweg.
+WICHTIG bei Geräten mit Werks-Firmware 51: NIE NIs Updater-Programm benutzen, weder während die Bridge
+läuft noch danach. Seine Firmware 42 gehört nicht auf diese Geräte.
+
+Bekannte Einschränkung (alle Fassungen): NIs versteckter Netzwerk-Modus des Z2 verträgt sich nicht mit
+Z² Re:Connect. Im Auslieferungszustand ist er aus. Wer ihn je eingeschaltet hat, bitte nicht installieren.
 
 Wer noch die erste Tester-Version auf einem 51-Gerät hängen hat (alle LEDs an): Dieses Paket hilft dort
 NICHT über USB. Erst die Rettung mit dem SPI-Programmer (Link oben), dann dieser Installer.
@@ -83,34 +89,37 @@ ENGLISH
 Who it is for: Z2 units where the normal installer reports that no firmware 42 is in memory
 (NI's Device Updater then says "up to date" and offers nothing).
 
-New in tester 2 (1 Dec 2026):
-- You no longer operate NI's updater PROGRAM. The installer only needs the FILE of NI's Device Updater
-  (free download from Native Instruments, tested: 1.2.0 and 1.7.0). It reads firmware 42 from it, on
-  your computer only, and builds Z² Re:Connect from it.
-- New bridge (version 2): it also knows the flash chip of the later Z2 boards (Macronix MX25L8006E)
-  and can be switched off by the installer over USB.
-- Factory firmware 51 is no longer blocked, but ONLY for testers with an SPI programmer (see below).
+New in tester 3 (2 Dec 2026) – concerns units with factory firmware 51:
+- These units now get their own build of Z² Re:Connect, based on their factory firmware 51 instead of
+  firmware 42. Reason: firmware 42 does not fit the later board (it does not know where the settings
+  are stored on its flash chip). Please do NOT use tester 2 on these units any more.
+- The installer reads the factory firmware from YOUR unit through the bridge, builds the new firmware
+  from it and writes it. NI's Device Updater is not needed at all on these units.
+- Nothing changes for units with factory firmware 30 compared with tester 2.
 
 Preparation:
 1. EXTRACT this ZIP file into a folder. "Z2-ReConnect-Installer.exe" and "z2rc_bridge.z2bridge" must be
    side by side.
-2. Download "Device Updater" from Native Instruments and leave the ZIP file in your Downloads folder
-   (no need to start or extract it). If the installer does not find it, it asks for the file.
+2. Factory firmware 30 only: download "Device Updater" from Native Instruments (tested: 1.2.0 and 1.7.0)
+   and leave the ZIP file in your Downloads folder. The installer reads firmware 42 from it, on your
+   computer only. If it does not find the file, it asks for it.
 3. Keep NI's Device Updater and Traktor closed.
 
 What happens:
-1. The installer checks the Z2 (read only) and shows whether it found the updater file.
+1. The installer checks the Z2 (read only) and shows which path applies to your unit.
 2. It writes a small bridge firmware (own code, no audio/MIDI) into the update slot.
    The factory firmware is never written.
-3. Through the bridge it writes Z² Re:Connect, restarts the Z2 and reads back to verify.
+3. Factory firmware 51: it reads the factory firmware twice through the bridge and compares it with the
+   known version 51. If it does not match, nothing else is written and the bridge is switched off again.
+4. Through the bridge it writes Z² Re:Connect, restarts the Z2 and reads back to verify.
    Leave the Z2 switched on and connected meanwhile.
 
 Test status:
 - Factory firmware 30 (Atmel flash chip): the whole path is proven on one unit.
 - Factory firmware 51 (later board "REV 8", Macronix flash chip): HAS NOT RUN ON ANY UNIT YET.
-  The installer demands the updater file and a separate confirmation word.
+  The new firmware was built and checked thoroughly on the computer (also against the memory image of
+  such a unit), but it has never been started. The installer demands a separate confirmation word.
   PLEASE TEST ONLY IF YOU HAVE AN SPI PROGRAMMER (3.3 V, SOIC-8 clip) and know how to use it.
-  The main unknown is whether firmware 42 starts on the later board at all.
 - Other versions: refused.
 
 Ways back:
@@ -121,8 +130,11 @@ Ways back:
 - If the new firmware does not start at all (unit no longer shows up on USB): SPI programmer only.
   Guide and script: https://github.com/AdTurntables/Z2-ReConnect/tree/main/rescue
 
-IMPORTANT on units with factory firmware 51: NEVER use NI's updater program while the bridge is running.
-Its firmware 42 does not know the flash chip of these units; afterwards there would be no way back over USB.
+IMPORTANT on units with factory firmware 51: NEVER use NI's updater program, neither while the bridge is
+running nor afterwards. Its firmware 42 does not belong on these units.
+
+Known limitation (all builds): NI's hidden network mode of the Z2 does not go together with
+Z² Re:Connect. It is off as delivered. If you ever switched it on, please do not install.
 
 If a 51 unit still hangs on the FIRST tester version (all LEDs on): this package does NOT help there over
 USB. First the rescue with the SPI programmer (link above), then this installer.
@@ -151,6 +163,8 @@ def main():
     bridge = open(SRC_BRIDGE, "rb").read()
     if hashlib.sha256(bridge).hexdigest() != zi.BRIDGE_SHA256:
         problems.append("bridge image sha256 != BRIDGE_SHA256 (%s)" % hashlib.sha256(bridge).hexdigest())
+    if zi.find_fw51_patch() is None:
+        problems.append("patch file for factory firmware 51 (*.z2p51) missing or not matching the installer")
     if not os.path.isfile(EXE):
         problems.append("missing %s - run build_windows.ps1 first" % EXE)
     elif os.path.getmtime(EXE) < os.path.getmtime(os.path.join(HERE, "z2_installer.py")):

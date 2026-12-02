@@ -63,7 +63,7 @@ def loader_view(d):
     w0, s, l = word(d, 0), word(d, 8), word(d, 12)
     fac = (w0 + 2) * 4 if w0 is not None and w0 < 0x4000 else None
     fv = loader_valid(d, fac) if fac is not None else None
-    if fac is None or not s or not l or s % 256 or l % 256 or not s < l:
+    if fac is None or s is None or not l or s % 256 or l % 256 or not s < l:      # s == 0: REV 8 boards (dump 2.12.2026)
         return "loader config words not understood by our model (other loader?)", False
     pick, best, valid = (fac if fv is not None else None), (fv or 0), []
     for a in range(s, min(l, len(d)), 256):
