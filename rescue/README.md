@@ -58,6 +58,21 @@ off: 4 bytes are cleared, and the boot loader then starts your factory firmware 
 
 **Keep `dump1.bin` safely and privately.** It is the complete backup of your flash.
 
+## If the programmer cannot read the chip (board "MX2 REAR REV 8", factory firmware 51)
+On this board the programmer's 3.3 V pin feeds not only the flash chip but the whole 3.3 V rail of the board. That
+draws too much current: the programmer drops out and finds no chip, or reads garbage. One tester solved it like this
+(it worked on one unit, so far it is the only known way short of desoldering the chip):
+1. **Disconnect the VCC wire of the clip** (chip pin 8, 3.3 V) so the programmer no longer supplies power: cut it,
+   or bend away / remove that pin at the adapter. Check with a multimeter (continuity) which wire goes to pin 8
+   before you cut anything. All other wires stay connected.
+2. **Power the board from its own power supply** instead. The mixer's ribbon cable and power cable are short: put
+   the board on something raised, right next to the open case, so that both still reach.
+3. **Connect ground**: a wire from the programmer's GND to the grounding point of the case (where the board is
+   normally screwed to the case). Without a common ground the programmer reads nothing useful.
+4. Switch the Z2 on and continue with step 4 above (read twice, script, write, wait for "VERIFIED"). The script only
+   continues if both reads are identical, which also catches a read that was disturbed while the board was running.
+5. Switch off, remove the clip, put everything back together.
+
 ---
 
 <a id="deutsch"></a>
@@ -120,3 +135,19 @@ im Update-Bereich: 4 Byte werden gelöscht, dann startet der Lader wieder die We
 8. Bitte das Ergebnis in Issue #2 melden. Jede Rückmeldung hilft, diese Geräte richtig zu unterstützen.
 
 **`dump1.bin` sicher und privat aufbewahren.** Das ist die vollständige Sicherung deines Flashs.
+
+## Wenn der Programmer den Chip nicht lesen kann (Platine „MX2 REAR REV 8“, Werks-Firmware 51)
+Auf dieser Platine versorgt der 3,3-V-Anschluss des Programmers nicht nur den Flash-Chip, sondern die ganze
+3,3-V-Leitung der Platine. Das zieht zu viel Strom: Der Programmer bricht ab und findet keinen Chip oder liest Unsinn.
+Ein Tester hat es so gelöst (an einem Gerät erprobt; bisher der einzige bekannte Weg ohne Auslöten des Chips):
+1. **Die VCC-Ader der Klemme trennen** (Chip-Pin 8, 3,3 V), damit der Programmer keinen Strom mehr liefert:
+   durchschneiden oder den Pin am Adapter wegbiegen/entfernen. Vorher mit dem Multimeter (Durchgang) prüfen, welche
+   Ader zu Pin 8 führt. Alle anderen Adern bleiben verbunden.
+2. **Die Platine stattdessen über ihr eigenes Netzteil versorgen.** Flachbandkabel und Netzkabel im Mischpult sind
+   kurz: Die Platine erhöht direkt neben das offene Gehäuse legen, damit beide noch reichen.
+3. **Masse verbinden:** ein Draht vom GND des Programmers zum Massepunkt des Gehäuses (dort, wo die Platine sonst am
+   Gehäuse verschraubt ist). Ohne gemeinsame Masse liest der Programmer nichts Brauchbares.
+4. Den Z2 einschalten und mit Schritt 4 oben weitermachen (zweimal lesen, Skript, schreiben, auf „VERIFIED“ warten).
+   Das Skript macht nur weiter, wenn beide Lesungen gleich sind; das fängt auch eine Lesung ab, die bei laufender
+   Platine gestört wurde.
+5. Ausschalten, Klemme abnehmen, alles wieder zusammenbauen.
