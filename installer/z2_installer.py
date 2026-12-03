@@ -20,7 +20,7 @@ import glob, hashlib, json, locale, os, struct, sys, time, zlib
 
 import z2_updater_fw, z2_macronix
 
-VERSION = "0.9.0 Beta 2"               # zweiter oeffentlicher Testlauf
+VERSION = "0.9.0 Beta 2 (3.12.2026)"   # zweiter oeffentlicher Testlauf; seit 3.12. mit Bridge-Weg fuer 30/51
 PRODUCT = "Z² Re:Connect"
 FW_VERSION = "0.9.0 Beta 2"            # = interner Entwicklungsstand 5b (Neuverbinden, Cue-Farben, Pegel)
 FW_NAME = PRODUCT + " " + FW_VERSION   # Name der Firmware, die dieser Installer bringt
@@ -31,7 +31,7 @@ MAX_IMAGE = 2 * 1024 * 1024
 STATE_IDLE, STATE_DNLOAD_IDLE, STATE_ERROR = 2, 5, 10
 
 # --- Zwischenschritt "Bridge" (Tester-Funktion, 26.11.2026). Nur aktiv, wenn die Bridge-Datei neben dem
-# Programm liegt (sie kommt nur ins Tester-Paket). Fuer Z2 mit Werks-Firmware und LEEREM Update-Platz:
+# Programm liegt (seit 03.12.2026 ins Windows-Programm eingebaut; vorher nur im Tester-Paket). Fuer Z2 mit Werks-Firmware und LEEREM Update-Platz:
 # die Bridge meldet Version 1, NIs Device Updater spielt dann Firmware 42 auf, danach laeuft der normale Weg.
 # Eigener Code (firmware/newfw/bridge, BRIDGE_STATUS.md), kein NI-Code, keine NI-Daten.
 BRIDGE_FILE = "z2rc_bridge.z2bridge"
@@ -62,10 +62,10 @@ FW51_FACTORY_SIZE = 96100
 FW51_TARGET_SHA256 = "785967ed99bb12fba088c0b1cab9428fb50e44cc4f03410507b654f720eeded9"
 FW51_PATCH_EXT = ".z2p51"
 FACTORY_BCD_FW51 = (0x0033,)
-FACTORY_BCD_OK = {0x001E: 30}          # Werks-Firmware 30: der Weg ist an einem Geraet erprobt
+FACTORY_BCD_OK = {0x001E: 30, 0x0033: 51}   # Werks-Firmware 30 und 51: an Geraeten erprobt (51 seit 2./3.12.2026)
 # Werks-Firmware 51 (neuere Platine, Flash-Chip Macronix MX25L8006E): seit Tester 2 (01.12.2026) mit eigenem
 # Bestaetigungswort und NUR mit der Device-Updater-Datei erlaubt. Auf einem solchen Geraet noch nie gelaufen.
-FACTORY_BCD_TESTER = {0x0033: 51}
+FACTORY_BCD_TESTER = {}                # (bis 2.12.2026: 51 nur mit Tester-Bestaetigungswort)
 # GESPERRT nach einem fehlgeschlagenen Tester-Bericht (28.11.2026): ein 51-Geraet blieb nach dem Zwischenschritt
 # haengen (alle LEDs an, kein Rueckweg). Bis die Ursache geklaert ist, wird auf diesen Versionen nichts geschrieben.
 FACTORY_BCD_BLOCKED = {}               # (28.11.-01.12.2026 war hier 51 gesperrt: Bridge v1 kannte den Chip nicht)
@@ -182,9 +182,9 @@ T = {
     "fw_factory_junk": ("Werks-Firmware %d, im Update-Platz liegt ein unvollständiges Abbild (z. B. nach Stromausfall beim Aufspielen)",
                         "factory firmware %d, the update slot holds an incomplete image (e.g. after a power loss while writing)"),
     "verdict_bridge_junk": ("\nErgebnis: Im Update-Platz liegt kein startbares Abbild (es ist gesichert). Der Zwischenschritt kann "
-                            "den Platz neu beschreiben (Tester-Funktion, Menüpunkt 3).",
+                            "den Platz neu beschreiben (Menüpunkt 3).",
                             "\nResult: the update slot holds no bootable image (it has been backed up). The intermediate step can "
-                            "write the slot again (tester function, menu item 3)."),
+                            "write the slot again (menu item 3)."),
     "junk_confirm": ("\nDer Update-Platz wird dabei gelöscht und neu beschrieben (das unvollständige Abbild ist gesichert).\n"
                      "Zum Fortfahren bitte %s eintippen (alles andere bricht ab): ",
                      "\nThe update slot will be erased and written again (the incomplete image has been backed up).\n"
@@ -211,10 +211,10 @@ T = {
     "c_bridge_file": ("Bridge-Datei vorhanden, Prüfsumme stimmt", "Bridge file present, checksum matches"),
     "c_empty_twice": ("Update-Platz zweimal leer gelesen", "Update slot read empty twice"),
     "c_factory_ver": ("Werks-Firmware-Version ist für den Zwischenschritt freigegeben", "Factory firmware version is approved for the intermediate step"),
-    "verdict_bridge": ("\nErgebnis: Dieser Z2 hat keine Firmware 42 im Speicher. Mit dem ZWISCHENSCHRITT (Tester-Funktion) "
+    "verdict_bridge": ("\nErgebnis: Dieser Z2 hat keine Firmware 42 im Speicher. Mit dem ZWISCHENSCHRITT "
                        "geht es trotzdem: Der Installer spielt eine kleine Bridge-Firmware auf, danach installiert NIs "
                        "Device Updater die Firmware 42, und dann läuft der normale Weg (Menüpunkt 3 startet den Zwischenschritt).",
-                       "\nResult: this Z2 has no firmware 42 in memory. The INTERMEDIATE STEP (tester function) still works: "
+                       "\nResult: this Z2 has no firmware 42 in memory. The INTERMEDIATE STEP still works: "
                        "the installer writes a small bridge firmware, then NI's Device Updater installs firmware 42, and then "
                        "the normal path follows (menu item 3 starts the intermediate step)."),
     "verdict_bridge_nofile": ("\nErgebnis: Dieser Z2 hat keine Firmware 42 im Speicher. Dafür gibt es den Zwischenschritt nur in der "
@@ -227,29 +227,29 @@ T = {
                       "Grenze erreicht", "veraltet - bitte Z2 neu starten"),
                      ("off", "active", "confirmed", "inactive (foreign page)", "inactive (check problem)", "erased",
                       "limit reached", "stale - please restart the Z2")),
-    "bridge_warn": ("\nZWISCHENSCHRITT (TESTER-FUNKTION) - bitte lesen:\n"
+    "bridge_warn": ("\nZWISCHENSCHRITT - bitte lesen:\n"
                     "  - Es wird eine kleine Bridge-Firmware in den LEEREN Update-Platz geschrieben. Die Werks-Firmware bleibt unberührt.\n"
                     "  - Danach: Z2 NICHT aus- und einschalten, sondern NIs Device Updater starten (getestet: 1.2.0).\n"
                     "    Er zeigt 'Installed 1 / Newest 42' und spielt Firmware 42 auf. Dann diesen Installer erneut starten.\n"
                     "  - Rückweg, falls etwas nicht klappt: den Z2 dreimal aus- und einschalten (die Bridge löscht sich dann\n"
                     "    selbst, die Werks-Firmware startet wieder) oder SHIFT + SETTINGS beim Einschalten 5 s halten.\n"
                     "  - Restrisiko: Hat dein Z2 einen anderen Flash-Chip als die erprobten Geräte, kann er auf der Bridge\n"
-                    "    hängen bleiben; dann hilft nur ein SPI-Programmer. Teste nur, wenn du das in Kauf nimmst.\n",
-                    "\nINTERMEDIATE STEP (TESTER FUNCTION) - please read:\n"
+                    "    hängen bleiben; dann hilft nur ein SPI-Programmer. Installiere nur, wenn du das in Kauf nimmst.\n",
+                    "\nINTERMEDIATE STEP - please read:\n"
                     "  - A small bridge firmware is written into the EMPTY update slot. The factory firmware stays untouched.\n"
                     "  - Afterwards: do NOT switch the Z2 off and on; start NI's Device Updater instead (tested: 1.2.0).\n"
                     "    It shows 'Installed 1 / Newest 42' and installs firmware 42. Then start this installer again.\n"
                     "  - Way back if something fails: switch the Z2 off and on three times (the bridge then deletes itself,\n"
                     "    the factory firmware starts again) or hold SHIFT + SETTINGS for 5 s while switching on.\n"
                     "  - Remaining risk: if your Z2 has a different flash chip than the tested units, it can hang on the\n"
-                    "    bridge; then only an SPI programmer helps. Only test if you accept that.\n"),
+                    "    bridge; then only an SPI programmer helps. Only install if you accept that.\n"),
     "bridge_untested": ("\nACHTUNG: Werks-Firmware %d ist für den Zwischenschritt NOCH NICHT an einem Gerät erprobt.\n"
                         "Du wärst einer der ersten Tester. Bitte schicke danach die Datei '%s' aus dem Backup-Ordner.\n"
                         "Zum Fortfahren bitte %s eintippen (alles andere bricht ab): ",
                         "\nWARNING: factory firmware %d has NOT been tested with the intermediate step on any unit yet.\n"
                         "You would be one of the first testers. Please send the file '%s' from the backup folder afterwards.\n"
                         "Type %s to continue (anything else cancels): "),
-    "tester_word": ("TESTEN", "TEST"),
+    "tester_word": ("WEITER", "CONTINUE"),
     "bridge_blocked": ("\nDer Zwischenschritt ist für Werks-Firmware %d GESPERRT: Bei einem Tester blieb so ein Gerät danach "
                        "hängen. Bis die Ursache geklärt ist, schreibt der Installer auf diesen Geräten nichts.",
                        "\nThe intermediate step is BLOCKED for factory firmware %d: on a tester's unit it hung afterwards. "
@@ -330,13 +330,13 @@ T = {
                        "     If it looks idle afterwards it is usually done anyway: just close it.\n"
                        "  3. Close the updater and start this installer again: it detects firmware 42 and\n"
                        "     installs %s.\n" % FW_NAME),
-    "bridge_warn_gui": ("Zwischenschritt (Tester-Funktion): Es wird eine kleine Bridge-Firmware in den Update-Platz geschrieben, "
+    "bridge_warn_gui": ("Zwischenschritt: Es wird eine kleine Bridge-Firmware in den Update-Platz geschrieben, "
                         "die Werks-Firmware bleibt unberührt. Danach den Z2 nicht aus- und einschalten, sondern NIs Device Updater "
                         "starten (getestet: 1.2.0), der dann Firmware 42 aufspielt. Rückweg, falls etwas nicht klappt: den Z2 bis zu "
                         "viermal aus- und einschalten oder SHIFT + SETTINGS beim Einschalten 5 s halten. Restrisiko: Bei einem "
                         "unbekannten Flash-Chip kann der Z2 auf der Bridge hängen bleiben, dann hilft nur ein SPI-Programmer.\n\n"
                         "Bridge jetzt schreiben?",
-                        "Intermediate step (tester function): a small bridge firmware is written into the update slot, the factory "
+                        "Intermediate step: a small bridge firmware is written into the update slot, the factory "
                         "firmware stays untouched. Afterwards do not switch the Z2 off and on but start NI's Device Updater "
                         "(tested: 1.2.0), which then installs firmware 42. Way back if something fails: switch the Z2 off and on up "
                         "to four times or hold SHIFT + SETTINGS for 5 s while switching on. Remaining risk: with an unknown flash "
@@ -358,13 +358,13 @@ T = {
 }
 # --- Texte des Zwischenschritts, Stand Tester 2 (01.12.2026): Weg mit der Device-Updater-Datei, Bridge v2
 T.update({
-    "verdict_bridge": ("\nErgebnis: Dieser Z2 hat keine Firmware 42 im Speicher. Mit dem ZWISCHENSCHRITT (Tester-Funktion) geht "
+    "verdict_bridge": ("\nErgebnis: Dieser Z2 hat keine Firmware 42 im Speicher. Mit dem ZWISCHENSCHRITT geht "
                        "es trotzdem: Der Installer spielt eine kleine Bridge-Firmware auf und danach über sie %s. Dafür "
                        "braucht er die Datei von NIs Device Updater (siehe Zeile oben; Menüpunkt 3 startet den Zwischenschritt)." % FW_NAME,
-                       "\nResult: this Z2 has no firmware 42 in memory. The INTERMEDIATE STEP (tester function) still works: the "
+                       "\nResult: this Z2 has no firmware 42 in memory. The INTERMEDIATE STEP still works: the "
                        "installer writes a small bridge firmware and then, through it, %s. For that it needs the file of NI's "
                        "Device Updater (see the line above; menu item 3 starts the intermediate step)." % FW_NAME),
-    "bridge_warn": ("\nZWISCHENSCHRITT (TESTER-FUNKTION) - bitte lesen:\n"
+    "bridge_warn": ("\nZWISCHENSCHRITT - bitte lesen:\n"
                     "  - Es wird eine kleine Bridge-Firmware in den Update-Platz geschrieben. Die Werks-Firmware bleibt unberührt.\n"
                     "  - Mit der Datei von NIs Device Updater schreibt der Installer danach sofort %s über die Bridge.\n"
                     "    Ohne die Datei (nur bei Werks-Firmware 30): Z2 NICHT aus- und einschalten, NIs Device Updater starten,\n"
@@ -372,8 +372,8 @@ T.update({
                     "  - Rückwege, solange die Bridge läuft: Der Installer kann sie über USB abschalten; oder den Z2 viermal\n"
                     "    aus- und einschalten (die Bridge löscht sich selbst); oder SHIFT + SETTINGS beim Einschalten 5 s halten.\n"
                     "  - Restrisiko: Startet die neue Firmware auf deinem Gerät gar nicht, hilft nur ein SPI-Programmer.\n"
-                    "    Teste nur, wenn du das in Kauf nimmst.\n" % FW_NAME,
-                    "\nINTERMEDIATE STEP (TESTER FUNCTION) - please read:\n"
+                    "    Installiere nur, wenn du das in Kauf nimmst.\n" % FW_NAME,
+                    "\nINTERMEDIATE STEP - please read:\n"
                     "  - A small bridge firmware is written into the update slot. The factory firmware stays untouched.\n"
                     "  - With the file of NI's Device Updater the installer then writes %s through the bridge at once.\n"
                     "    Without the file (factory firmware 30 only): do NOT switch the Z2 off and on, start NI's Device Updater,\n"
@@ -381,13 +381,13 @@ T.update({
                     "  - Ways back while the bridge runs: the installer can switch it off over USB; or switch the Z2 off and on\n"
                     "    four times (the bridge deletes itself); or hold SHIFT + SETTINGS for 5 s while switching on.\n"
                     "  - Remaining risk: if the new firmware does not start on your unit at all, only an SPI programmer helps.\n"
-                    "    Only test if you accept that.\n" % FW_NAME),
-    "bridge_warn_gui": ("Zwischenschritt (Tester-Funktion): Es wird eine kleine Bridge-Firmware in den Update-Platz geschrieben, "
+                    "    Only install if you accept that.\n" % FW_NAME),
+    "bridge_warn_gui": ("Zwischenschritt: Es wird eine kleine Bridge-Firmware in den Update-Platz geschrieben, "
                         "die Werks-Firmware bleibt unberührt. Mit der Datei von NIs Device Updater schreibt der Installer danach "
                         "sofort %s über die Bridge. Rückwege, solange die Bridge läuft: Abschalten über USB durch den Installer, "
                         "viermal aus- und einschalten oder SHIFT + SETTINGS beim Einschalten 5 s halten. Restrisiko: Startet die "
                         "neue Firmware auf deinem Gerät gar nicht, hilft nur ein SPI-Programmer.\n\nJetzt beginnen?" % FW_NAME,
-                        "Intermediate step (tester function): a small bridge firmware is written into the update slot, the "
+                        "Intermediate step: a small bridge firmware is written into the update slot, the "
                         "factory firmware stays untouched. With the file of NI's Device Updater the installer then writes %s "
                         "through the bridge at once. Ways back while the bridge runs: switch-off over USB by the installer, "
                         "switching off and on four times, or holding SHIFT + SETTINGS for 5 s while switching on. Remaining "
@@ -407,6 +407,23 @@ T.update({
                         "Type %s to continue (anything else cancels): "),
 })
 
+# --- Normaler Installer seit 03.12.2026: Bridge im Programm, nur unter Windows
+T.update({
+    "verdict_bridge_nofile": (
+        ("\nErgebnis: Dieser Z2 läuft noch mit seiner Werks-Firmware (30 oder 51). Für diese Geräte braucht der Installer "
+         "den Zwischenschritt über die Bridge, und den gibt es bisher nur im Windows-Installer. Bitte den Windows-Installer "
+         "benutzen. Bei Werks-Firmware 51 NIE NIs Updater-Programm benutzen. Es wird nichts geschrieben.")
+        if sys.platform != "win32" else
+        ("\nErgebnis: Dieser Z2 läuft noch mit seiner Werks-Firmware. Die Bridge-Datei im Programm fehlt oder stimmt nicht. "
+         "Bitte das Paket neu herunterladen und vollständig entpacken. Es wird nichts geschrieben."),
+        ("\nResult: this Z2 still runs its factory firmware (30 or 51). For these units the installer needs the "
+         "intermediate step through the bridge, which so far exists only in the Windows installer. Please use the Windows "
+         "installer. On factory firmware 51 NEVER use NI's updater program. Nothing is written.")
+        if sys.platform != "win32" else
+        ("\nResult: this Z2 still runs its factory firmware. The bridge file inside the program is missing or wrong. "
+         "Please download the package again and extract it completely. Nothing is written.")),
+})
+
 # --- Texte fuer Geraete mit Werks-Firmware 51, Stand 02.12.2026: eigene Portierung, keine Updater-Datei
 T.update({
     "c_fw51": ("Patch-Datei für Werks-Firmware 51 liegt bei", "Patch file for factory firmware 51 is present"),
@@ -420,7 +437,7 @@ T.update({
                    "please switch the Z2 off and on (if it does not start normally afterwards: switch it off and on four times, "
                    "waiting 10 seconds each time). Please send the file '%s' from the backup folder and we will look into it."
                    % (FW_NAME, BRIDGE_LOG)),
-    "bridge_warn": ("\nZWISCHENSCHRITT (TESTER-FUNKTION) - bitte lesen:\n"
+    "bridge_warn": ("\nZWISCHENSCHRITT - bitte lesen:\n"
                     "  - Es wird eine kleine Bridge-Firmware in den Update-Platz geschrieben. Die Werks-Firmware bleibt unberührt.\n"
                     "  - Danach schreibt der Installer sofort %s über die Bridge: bei Werks-Firmware 51 gebaut aus der\n"
                     "    Werks-Firmware deines Geräts, bei Werks-Firmware 30 mit der Datei von NIs Device Updater.\n"
@@ -429,8 +446,8 @@ T.update({
                     "  - Rückwege, solange die Bridge läuft: Der Installer kann sie über USB abschalten; oder den Z2 viermal\n"
                     "    aus- und einschalten (die Bridge löscht sich selbst); oder SHIFT + SETTINGS beim Einschalten 5 s halten.\n"
                     "  - Restrisiko: Startet die neue Firmware auf deinem Gerät gar nicht, hilft nur ein SPI-Programmer.\n"
-                    "    Teste nur, wenn du das in Kauf nimmst.\n" % FW_NAME,
-                    "\nINTERMEDIATE STEP (TESTER FUNCTION) - please read:\n"
+                    "    Installiere nur, wenn du das in Kauf nimmst.\n" % FW_NAME,
+                    "\nINTERMEDIATE STEP - please read:\n"
                     "  - A small bridge firmware is written into the update slot. The factory firmware stays untouched.\n"
                     "  - Then the installer writes %s through the bridge at once: on factory firmware 51 built from the\n"
                     "    factory firmware of your unit, on factory firmware 30 with the file of NI's Device Updater.\n"
@@ -439,14 +456,14 @@ T.update({
                     "  - Ways back while the bridge runs: the installer can switch it off over USB; or switch the Z2 off and on\n"
                     "    four times (the bridge deletes itself); or hold SHIFT + SETTINGS for 5 s while switching on.\n"
                     "  - Remaining risk: if the new firmware does not start on your unit at all, only an SPI programmer helps.\n"
-                    "    Only test if you accept that.\n" % FW_NAME),
-    "bridge_warn_gui": ("Zwischenschritt (Tester-Funktion): Es wird eine kleine Bridge-Firmware in den Update-Platz geschrieben, "
+                    "    Only install if you accept that.\n" % FW_NAME),
+    "bridge_warn_gui": ("Zwischenschritt: Es wird eine kleine Bridge-Firmware in den Update-Platz geschrieben, "
                         "die Werks-Firmware bleibt unberührt. Danach schreibt der Installer sofort %s über die Bridge (bei "
                         "Werks-Firmware 51 gebaut aus der Werks-Firmware deines Geräts, bei Werks-Firmware 30 mit der Datei von "
                         "NIs Device Updater). Rückwege, solange die Bridge läuft: Abschalten über USB durch den Installer, "
                         "viermal aus- und einschalten oder SHIFT + SETTINGS beim Einschalten 5 s halten. Restrisiko: Startet die "
                         "neue Firmware auf deinem Gerät gar nicht, hilft nur ein SPI-Programmer.\n\nJetzt beginnen?" % FW_NAME,
-                        "Intermediate step (tester function): a small bridge firmware is written into the update slot, the "
+                        "Intermediate step: a small bridge firmware is written into the update slot, the "
                         "factory firmware stays untouched. Then the installer writes %s through the bridge at once (on factory "
                         "firmware 51 built from the factory firmware of your unit, on factory firmware 30 with the file of NI's "
                         "Device Updater). Ways back while the bridge runs: switch-off over USB by the installer, switching off "
@@ -455,11 +472,11 @@ T.update({
                         "Start now?" % FW_NAME),
     "variant_done": ("\nFertig: %s ist installiert und geprüft. NIs Updater-Programm wird nicht gebraucht." % FW_NAME,
                      "\nDone: %s is installed and verified. NI's updater program is not needed." % FW_NAME),
-    "verdict_bridge51": ("\nErgebnis: Dieser Z2 hat Werks-Firmware 51 (neuere Platine). Mit dem ZWISCHENSCHRITT (Tester-Funktion) "
+    "verdict_bridge51": ("\nErgebnis: Dieser Z2 hat Werks-Firmware 51 (neuere Platine). Mit dem ZWISCHENSCHRITT "
                          "geht es: Der Installer spielt eine kleine Bridge-Firmware auf, liest über sie die Werks-Firmware aus "
                          "deinem Gerät, baut daraus %s und schreibt sie. NIs Device Updater wird nicht gebraucht "
                          "(Menüpunkt 3 startet den Zwischenschritt)." % FW_NAME,
-                         "\nResult: this Z2 has factory firmware 51 (later board). The INTERMEDIATE STEP (tester function) works: "
+                         "\nResult: this Z2 has factory firmware 51 (later board). The INTERMEDIATE STEP works: "
                          "the installer writes a small bridge firmware, reads the factory firmware from your unit through it, "
                          "builds %s from it and writes it. NI's Device Updater is not needed (menu item 3 starts the "
                          "intermediate step)." % FW_NAME),
@@ -917,6 +934,7 @@ class Installer:
                 if allow_empty and st is not None and st[0] == 0:
                     got.append(b""); continue
                 bcd = getattr(self, "bcd", 42)
+                if bcd in FACTORY_BCD_OK: raise Z2Error(t("verdict_bridge_nofile").strip())
                 raise Z2Error(t("read_empty") if bcd == 42 else t("read_empty_ver", bcd))
             got.append(data)
         if any(g != got[0] for g in got): raise Z2Error(t("read_diff"))
@@ -948,7 +966,8 @@ class Installer:
             self._log("check: factory firmware %d (bcdDevice 0x%04x) - intermediate step BLOCKED for this version"
                       % (FACTORY_BCD_BLOCKED[self.bcd], self.bcd))
             say("bridge_blocked", FACTORY_BCD_BLOCKED[self.bcd])
-        eligible = self.bridge_image() is not None and (self.bcd in FACTORY_BCD_OK or self.bcd in FACTORY_BCD_TESTER)
+        eligible = (self.bridge_image() is not None and self.bcd not in FACTORY_BCD_BLOCKED
+                    and (self.bcd in FACTORY_BCD_OK or self.bcd in FACTORY_BCD_TESTER))
         img = self.read_firmware(allow_empty=eligible)
         if not img:
             return self._check_factory_empty()
@@ -1102,7 +1121,7 @@ class Installer:
         say("restore_bad", backup_path)
         return False
 
-    # --- Zwischenschritt "Bridge" (Tester-Funktion)
+    # --- Zwischenschritt "Bridge"
     def bridge_image(self):
         """Die Bridge-Datei neben dem Programm, nur wenn ihre Pruefsumme genau stimmt (sonst None).
         Nur unter Windows (NIs Treiber): der Weg mit libusb (macOS/Linux) ist noch nicht am Geraet erprobt."""
@@ -1219,6 +1238,8 @@ class Installer:
         self.bridge_write_started, self.bridge_result = False, None
         if bimg is None or hashlib.sha256(bimg).hexdigest() != BRIDGE_SHA256:
             raise Z2Error("bridge file missing or wrong - nothing written")
+        if getattr(self, "bcd", None) in FACTORY_BCD_BLOCKED:
+            raise Z2Error("factory firmware %d is blocked for the intermediate step - nothing written" % FACTORY_BCD_BLOCKED[self.bcd])
         if not self.accept_disclaimer():
             say("cancel"); return False
         print(t("bridge_warn"))

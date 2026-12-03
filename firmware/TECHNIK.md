@@ -60,7 +60,7 @@ Warum eine eigene Fassung für 51: Firmware 51 wählt die Ablage der Einstellung
 ## Bekannte Grenzen
 - **Netzwerk-Modus:** Ein gespeichertes Einstellungsbit (Datensatz 0x11300001, Wort 8, Bit 0; per versteckter
   Tastenkombination setzbar) schaltet NIs Netzwerk-Funktion ein. Dann benutzt NI den Puffer, in dem der Baustein liegt.
-  Im Auslieferungszustand ist das Bit 0; die Tester-Version prüft es vor dem Schreiben.
+  Im Auslieferungszustand ist das Bit 0; der Installer prüft es vor dem Schreiben.
 - Ein regelwidrig langes OUT-Paket (ab 514 Byte) überschreibt eine Variable dahinter; ein regelkonformer Host sendet
   das nie.
 - `mg_midi` läuft bei sehr großen MIDI-Paketen bis ~0,1 ms; harmlos, weil der USB-Kern so lange NAKt.

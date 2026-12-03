@@ -13,7 +13,7 @@ Vor dem Flashen zeigt der Installer diesen Hinweis auf Englisch; weiter geht es 
 | Datei | Zweck |
 |---|---|
 | `Z2-ReConnect-Installer.exe` (Windows) / `Z2 ReConnect Installer.app` (macOS) | der Installer |
-| `z2rc_bridge.z2bridge` | nur im Tester-Paket: Bridge-Firmware für den Zwischenschritt (siehe unten) |
+| `THIRD_PARTY_NOTICES.txt` (Windows) | Lizenzen der XMOS-Bibliotheken in der Bridge-Firmware |
 
 Das djay-Mapping ist ein eigener Download (`Z2-ReConnect-djay-Mapping-v8.zip`).
 
@@ -23,11 +23,12 @@ Das djay-Mapping ist ein eigener Download (`Z2-ReConnect-djay-Mapping-v8.zip`).
 | Firmware 0.9.0 Beta 2 (Basis Firmware 42) | am iPad mit djay getestet |
 | Installer Windows (Fenster und Text) | am Entwicklungsgerät benutzt; Ablauf zusätzlich gegen ein simuliertes Gerät getestet (`test_installer.py`) |
 | Installer macOS | eigenständige App (Apple Silicon + Intel), automatisch geprüft, auf einem echten Mac **ungetestet** |
-| Zwischenschritt, Werks-Firmware 30 | an einem Gerät erprobt |
-| Zwischenschritt, Werks-Firmware 51 | an einem Gerät erprobt (2.12.2026) |
+| Zwischenschritt, Werks-Firmware 51 (nur Windows) | an mehreren Geräten erprobt (seit 2.12.2026) |
+| Zwischenschritt, Werks-Firmware 30 (nur Windows) | erprobt |
 
 ## Voraussetzungen
-- Z2 mit **Firmware 42** (letzte Version von Native Instruments) oder einer älteren Z2-Re:Connect-Version.
+- Z2 mit **Firmware 42** (letzte Version von Native Instruments) oder einer älteren Z2-Re:Connect-Version, oder (nur
+  Windows) mit **Werks-Firmware 51 oder 30**, siehe „Zwischenschritt“ unten.
 - Z2 am Netzteil, per USB direkt am Rechner (kein Hub).
 - Windows: der Z2-Treiber von Native Instruments muss installiert sein. Traktor muss geschlossen sein.
 - macOS: kein Treiber nötig.
@@ -73,18 +74,16 @@ das Programm ab.
 Grenze der Prüfung: Sie vergleicht die Firmware, nicht die Elektronik. Sollte es Z2 mit gleicher Firmware 42, aber anderer
 Hardware geben, erkennt die Prüfung das nicht.
 
-## Zwischenschritt für Z2 ohne Firmware 42 (Tester-Version 3, nur Windows)
-Nur aktiv, wenn die Datei `z2rc_bridge.z2bridge` (Bridge-Firmware Version 2, eigener Code) neben dem Programm
-liegt. Sie ist nur im Paket `Z2-ReConnect-0.9.0-beta2-Tester3-Windows.zip` enthalten. Ohne diese Datei verhält sich der
-Installer wie bisher.
+## Zwischenschritt für Z2 mit Werks-Firmware 51 oder 30 (nur Windows)
+Diese Geräte haben keine Firmware 42 im Update-Platz. Der Windows-Installer enthält dafür die Bridge-Firmware
+(`z2rc_bridge.z2bridge`, Version 2, eigener Code). Die Mac-App lehnt diese Geräte ab und verweist auf Windows.
 
 1. **Prüfen** erkennt die Werks-Firmware mit leerem (oder unvollständigem) Update-Platz und zeigt, welcher Weg gilt.
-   - Version 30 (Flash-Chip Atmel): an einem Gerät erprobt. Braucht die Datei von NIs Device Updater (getestet:
-     1.2.0 und 1.7.0) im Ordner Downloads; der Installer liest daraus die Firmware 42, nur auf diesem Rechner
-     (`z2_updater_fw.py`). Findet er sie nicht, fragt die Oberfläche danach; in der Textversion `--updater PFAD`.
-   - Version 51 (neuere Platine, Flash-Chip Macronix MX25L8006E): an einem Gerät erprobt. Braucht keine
-     Updater-Datei, aber die Patch-Datei `*.z2p51` (im Programm enthalten) und das Wort „TESTEN“. Ein SPI-Programmer
-     zur Hand ist weiter empfohlen.
+   - Version 51 (neuere Platine „REV 8“, Flash-Chip Macronix MX25L8006E): an mehreren Geräten erprobt. Braucht keine
+     Updater-Datei; die Patch-Datei `*.z2p51` ist im Programm enthalten.
+   - Version 30 (Flash-Chip Atmel): erprobt. Braucht die Datei von NIs Device Updater (getestet: 1.2.0 und 1.7.0) im
+     Ordner Downloads; der Installer liest daraus die Firmware 42, nur auf diesem Rechner (`z2_updater_fw.py`). Findet
+     er sie nicht, fragt die Oberfläche danach; in der Textversion `--updater PFAD`.
    - Andere Versionen: abgelehnt.
 2. **Installieren:** Hinweis, Warnung und Rückfrage. Der Installer schreibt die Bridge, startet neu und prüft, ob sie
    sich meldet, ob ihr Probestart-Zähler läuft und ob das Zurücklesen stimmt.
@@ -93,9 +92,9 @@ Installer wie bisher.
    neue Firmware, schreibt sie über die Bridge und liest vor und nach dem Neustart zurück. Passt etwas nicht, schreibt
    er nichts weiter und schaltet die Bridge ab. Die Fassung auf Basis der Firmware 42 wird auf diesen Geräten nie
    geschrieben.
-4. **Version 30 mit Updater-Datei:** Er schreibt über die Bridge Z2-Re:Connect mit dem zusätzlichen Macronix-Chip-Eintrag
-   (`z2_macronix.py`) und liest vor und nach dem Neustart zurück. **Ohne Updater-Datei** (nur beim Atmel-Chip):
-   Übergabe an NIs Updater-Programm wie in der ersten Tester-Version.
+4. **Version 30:** Er schreibt über die Bridge Z2-Re:Connect mit dem zusätzlichen Macronix-Chip-Eintrag
+   (`z2_macronix.py`) und liest vor und nach dem Neustart zurück. Ohne Updater-Datei: Übergabe an NIs
+   Updater-Programm (nur beim Atmel-Chip).
 
 **Rückwege, solange die Bridge läuft:** Klappt nach dem Schreiben der Bridge etwas nicht, schaltet der Installer sie
 selbst über USB ab (er liest den Flash, lässt die Bridge 4 Byte ihres eigenen Abbilds löschen und liest wieder);
@@ -106,7 +105,8 @@ sich selbst) oder SHIFT + SETTINGS beim Einschalten 5 s halten.
 - **NIs versteckter Netzwerk-Modus** verträgt sich nicht mit Z2-Re:Connect (sein Code benutzt denselben Speicher). Der
   Installer liest die gespeicherte Einstellung über die Bridge; ist der Modus eingeschaltet, schreibt er nichts weiter
   und schaltet die Bridge ab.
-- **Bridge Version 1** (erste Tester-Version) wird nur erkannt, nie geschrieben. Hängt ein Gerät darauf: `rescue/`.
+- **Bridge Version 1** (erste Tester-Version vom 26.11.2026) wird nur erkannt, nie geschrieben. Hängt ein Gerät
+  darauf: `rescue/`.
 - **Protokoll** jedes Schritts: `Z2-ReConnect-Bridge-Protokoll.txt` im Backup-Ordner, ohne Seriennummer und ohne
   Firmware.
 
@@ -131,13 +131,13 @@ Backups (`*.z2backup`) enthalten die Original-Firmware und dürfen **nicht** wei
   ist dabei eine Attrappe (`test_fw51_fake.py`), keine NI-Firmware.
 - `z2reconnect_0.9.0-beta2_fw51.z2p51` ist die Patch-Datei für Geräte mit Werks-Firmware 51 (Quelle: das Werks-Abbild
   aus dem Gerät). Der zugehörige Baustein entsteht mit `Z2_FW=51 firmware/stage2/build_blob.sh`.
-- `python make_tester_release.py` packt das Tester-Paket (feste Dateiliste: EXE, Bridge, `LIESMICH-TESTER.txt`,
-  `THIRD_PARTY_NOTICES.txt`).
+- `z2rc_bridge.z2bridge` ist die Bridge-Firmware (eigener Code, Quelle nicht in diesem Repo); `build_windows.ps1`
+  prüft ihre Prüfsumme und packt sie ins Programm.
+- `python make_release.py` packt die Veröffentlichung (Windows-ZIP, Mac-ZIP, djay-Mapping).
 - `z2_gui.py` ist die Oberfläche (tkinter); die Arbeit macht weiter die Klasse `Installer` in `z2_installer.py`.
 - `intro.frames` ist die Start-Animation: 160 PNG-Bilder (432 × 540, 20 Bilder/s) in einer Datei.
 - `build_windows.ps1`, `build_mac.sh`, `.github/workflows/build.yml` bauen die Programme (ohne djay-Mapping).
 - `make_mac_app.py` baut unter Windows das Mac-ZIP mit eigenständiger App (Python-Bausteine aus `mac_vendor/`, per SHA-256 geprüft).
-- `make_mac_package.py` packt die schlanke Alternative `...-Mac-lite.zip` (Startdatei `.command`, braucht Python 3 auf dem Mac).
 
 ## Veröffentlichung (Beta 2)
 `build_windows.ps1` → `dist_win/`, `python make_mac_app.py` → `dist_mac/`, dann `python make_release.py` → `release/`:

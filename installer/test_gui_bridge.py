@@ -132,7 +132,7 @@ for lang in (0, 1):
              [True, True], "", lambda a, w, d: w.slot == fk.TARGET and a.page == 5 and not has(d, "updater_pick_ask"))
     scenario("%s factory 51 + updater file lying around: still the port, never the 42 variant" % L, World(**M), lang, [UPDATER],
              [True, True], "", lambda a, w, d: w.slot == fk.TARGET and a.page == 5)
-    scenario("%s factory 51: tester warning declined -> nothing written" % L, World(**M), lang, [], [True, False], "",
+    scenario("%s factory 51: bridge warning declined -> nothing written" % L, World(**M), lang, [], [False], "",
              lambda a, w, d: w.writes == 0)
     fk.install(zi, present=False)
     scenario("%s factory 51 without the fw51 patch file -> not offered, nothing written" % L, World(**M), lang, [UPDATER], [True, True, True], "",

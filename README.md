@@ -32,27 +32,28 @@ it ends up in the bin.
 That's how the idea for the **Re:Connect project** came about: breathing new life into old DJ and music hardware.
 The Traktor Kontrol Z2 is the first device.
 
-## Which download do I need?
-Open NI's Device Updater and look at *Installed Firmware*:
+## Download
+Under **[Releases](../../releases)**: `Z2-ReConnect-0.9.0-beta2-Windows.zip` or `…-Mac.zip`, plus the djay mapping
+`Z2-ReConnect-djay-Mapping-v8.zip`. The installer finds out by itself which firmware your Z2 has (its check writes
+nothing):
 
-| Installed firmware | Download | Status |
+| Firmware in the Z2 | Windows | Mac |
 |---|---|---|
-| **42** (last NI version) or an older Z2-Re:Connect | `Z2-ReConnect-0.9.0-beta2-Windows.zip` or `…-Mac.zip` | Windows tested, Mac experimental |
-| **30** (factory firmware, update slot empty) | `Z2-ReConnect-0.9.0-beta2-Tester3-Windows.zip` + the file of NI's Device Updater in your Downloads folder | proven on one unit |
-| **51** (later board "REV 8", Macronix flash chip) | `Z2-ReConnect-0.9.0-beta2-Tester3-Windows.zip` | **proven on one unit** (2.12.2026); an SPI programmer at hand is still recommended |
-| other | – | refused, nothing is written |
+| **42** (last NI version) or an older Z2-Re:Connect | tested | experimental |
+| **51** (factory firmware of the later board "REV 8") | proven on several units | not possible, please use Windows |
+| **30** (factory firmware of early units) | proven; needs the file of NI's Device Updater (1.2.0 or 1.7.0) in your Downloads folder | not possible, please use Windows |
+| other | refused, nothing is written | refused |
 
-All files are under **[Releases](../../releases)**. The djay mapping is a separate download:
-`Z2-ReConnect-djay-Mapping-v8.zip`. Extract the tester package first: the EXE and `z2rc_bridge.z2bridge` must be side
-by side. How the tester version works (intermediate "bridge" firmware, ways back) is described in
-[`installer/LIESMICH.md`](installer/LIESMICH.md) and in the package itself.
+On factory firmware 51 and 30 the installer first writes a small **bridge firmware** (own code) into the update slot and
+then Z2-Re:Connect through it. The factory firmware is never touched. On 51 it builds Z2-Re:Connect from the factory
+firmware of your own unit; NI's Device Updater is not needed. Details: [`installer/LIESMICH.md`](installer/LIESMICH.md).
 
 > [!IMPORTANT]
 > - **Never use NI's updater program on a firmware-51 unit:** its firmware 42 does not fit the later board.
-> - **NI's hidden network mode** does not go together with Z2-Re:Connect. It is off as delivered; the tester version
->   checks it.
-> - **A unit that hangs on the first tester version** (all LEDs on, shows up as "Z2 Re:Connect Bridge") cannot be
->   helped over USB: see the SPI rescue in [`rescue/`](rescue/). It brought one firmware-51 unit back so far.
+> - **NI's hidden network mode** does not go together with Z2-Re:Connect. It is off as delivered; the installer checks
+>   it before writing.
+> - **If a unit hangs on the bridge** (all LEDs on, shows up as "Z2 Re:Connect Bridge"): switch it off and on four
+>   times. If that does not help, see the SPI programmer rescue in [`rescue/`](rescue/).
 
 **Audio settings in djay** (needed for DVS to work):
 
@@ -75,7 +76,7 @@ the expected version exactly. With the backup you can go back to the original fi
 `--lang en` or pick English on the first page.
 
 Please report every test, also a successful one, as an **[issue](../../issues)**: operating system, device
-(iPad/iPhone/Android …), app, what happened. After a tester run please attach `Z2-ReConnect-Bridge-Protokoll.txt` and
+(iPad/iPhone/Android …), app, what happened. After an install through the bridge please attach `Z2-ReConnect-Bridge-Protokoll.txt` and
 `Z2-ReConnect-Diagnose.txt` from `Documents\Z2-Firmware-Backup` (no serial number, no firmware inside).
 
 ## What's inside?
@@ -85,7 +86,7 @@ Please report every test, also a successful one, as an **[issue](../../issues)**
 | `firmware/` | Source code of the new firmware parts, MIDI assignment ([`firmware/README.md`](firmware/README.md)) and technical notes ([`firmware/TECHNIK.md`](firmware/TECHNIK.md)), both in German |
 | `djay/` | djay mapping, the script that generates it, and the control list |
 | `grafik/` | Control overview images (German and English) |
-| `rescue/` | SPI programmer rescue for units hanging on the first tester version |
+| `rescue/` | SPI programmer rescue for units hanging on the bridge |
 
 ## Legal: no NI firmware in this repository
 This repository contains **no firmware from Native Instruments**. The patch files (`*.z2patch`, `*.z2p51`, each under
@@ -127,28 +128,29 @@ sehr schade, guten Geräten beim Verstauben zuzusehen, bis sie am Ende auf dem M
 So ist die Idee zum **Re:Connect-Projekt** entstanden: alter DJ- und Musik-Hardware neues Leben einhauchen.
 Der Traktor Kontrol Z2 ist das erste Gerät.
 
-## Welchen Download brauche ich?
-NIs Device Updater öffnen und bei *Installed Firmware* nachsehen:
+## Download
+Unter **[Releases](../../releases)**: `Z2-ReConnect-0.9.0-beta2-Windows.zip` oder `…-Mac.zip`, dazu das djay-Mapping
+`Z2-ReConnect-djay-Mapping-v8.zip`. Welche Firmware dein Z2 hat, erkennt der Installer selbst (seine Prüfung schreibt
+nichts):
 
-| Installierte Firmware | Download | Stand |
+| Firmware im Z2 | Windows | Mac |
 |---|---|---|
-| **42** (letzte NI-Version) oder ältere Z2-Re:Connect | `Z2-ReConnect-0.9.0-beta2-Windows.zip` oder `…-Mac.zip` | Windows getestet, Mac experimentell |
-| **30** (Werks-Firmware, Update-Platz leer) | `Z2-ReConnect-0.9.0-beta2-Tester3-Windows.zip` + die Datei von NIs Device Updater im Ordner Downloads | an einem Gerät erprobt |
-| **51** (neuere Platine „REV 8“, Flash-Chip Macronix) | `Z2-ReConnect-0.9.0-beta2-Tester3-Windows.zip` | **an einem Gerät erprobt** (2.12.2026); ein SPI-Programmer zur Hand ist weiter empfohlen |
-| andere | – | wird abgelehnt, es wird nichts geschrieben |
+| **42** (letzte NI-Version) oder ältere Z2-Re:Connect | getestet | experimentell |
+| **51** (Werks-Firmware der neueren Platine „REV 8“) | an mehreren Geräten erprobt | nicht möglich, bitte Windows benutzen |
+| **30** (Werks-Firmware früher Geräte) | erprobt; braucht die Datei von NIs Device Updater (1.2.0 oder 1.7.0) im Ordner Downloads | nicht möglich, bitte Windows benutzen |
+| andere | wird abgelehnt, es wird nichts geschrieben | wird abgelehnt |
 
-Alle Dateien liegen unter **[Releases](../../releases)**. Das djay-Mapping ist ein eigener Download:
-`Z2-ReConnect-djay-Mapping-v8.zip`. Das Tester-Paket zuerst entpacken: Die EXE und `z2rc_bridge.z2bridge` müssen
-nebeneinander liegen. Wie die Tester-Version arbeitet (Zwischenschritt mit „Bridge“-Firmware, Rückwege), steht in
-[`installer/LIESMICH.md`](installer/LIESMICH.md) und im Paket selbst.
+Bei Werks-Firmware 51 und 30 schreibt der Installer zuerst eine kleine **Bridge-Firmware** (eigener Code) in den
+Update-Platz und darüber dann Z2-Re:Connect. Die Werks-Firmware wird nie angefasst. Bei 51 baut er Z2-Re:Connect aus
+der Werks-Firmware deines eigenen Geräts; NIs Device Updater wird nicht gebraucht. Einzelheiten:
+[`installer/LIESMICH.md`](installer/LIESMICH.md).
 
 > [!IMPORTANT]
 > - **Auf einem 51-Gerät nie NIs Updater-Programm benutzen:** Seine Firmware 42 passt nicht zur neueren Platine.
-> - **NIs versteckter Netzwerk-Modus** verträgt sich nicht mit Z2-Re:Connect. Im Auslieferungszustand ist er aus; die
->   Tester-Version prüft das.
-> - **Ein Gerät, das auf der ersten Tester-Version hängt** (alle LEDs an, meldet sich als „Z2 Re:Connect Bridge“), ist
->   über USB nicht zu retten: siehe die SPI-Rettung in [`rescue/`](rescue/). Sie hat bisher ein 51-Gerät
->   zurückgeholt.
+> - **NIs versteckter Netzwerk-Modus** verträgt sich nicht mit Z2-Re:Connect. Im Auslieferungszustand ist er aus; der
+>   Installer prüft das vor dem Schreiben.
+> - **Hängt ein Gerät auf der Bridge** (alle LEDs an, meldet sich als „Z2 Re:Connect Bridge“): viermal aus- und
+>   einschalten. Hilft das nicht, siehe die Rettung mit SPI-Programmer in [`rescue/`](rescue/).
 
 **Audio-Einstellungen in djay** (nötig, damit DVS funktioniert):
 
@@ -170,7 +172,7 @@ Der Installer liest zuerst die Firmware aus deinem Z2, **legt immer ein Backup a
 Firmware exakt der erwarteten Version entspricht. Mit dem Backup kommst du jederzeit zur Original-Firmware zurück.
 
 Bitte melde jeden Test, auch einen erfolgreichen, als **[Issue](../../issues)**: Betriebssystem, Gerät
-(iPad/iPhone/Android …), App, was passiert ist. Nach einem Tester-Lauf bitte `Z2-ReConnect-Bridge-Protokoll.txt` und
+(iPad/iPhone/Android …), App, was passiert ist. Nach einer Installation über die Bridge bitte `Z2-ReConnect-Bridge-Protokoll.txt` und
 `Z2-ReConnect-Diagnose.txt` aus `Dokumente\Z2-Firmware-Backup` anhängen (ohne Seriennummer, ohne Firmware).
 
 ## Was ist drin?
@@ -180,7 +182,7 @@ Bitte melde jeden Test, auch einen erfolgreichen, als **[Issue](../../issues)**:
 | `firmware/` | Quelltext der neuen Firmware-Teile, MIDI-Belegung ([`firmware/README.md`](firmware/README.md)) und Technik ([`firmware/TECHNIK.md`](firmware/TECHNIK.md)) |
 | `djay/` | djay-Mapping, das Skript, das es erzeugt, und die Belegungsliste |
 | `grafik/` | Belegungsbilder (deutsch und englisch) |
-| `rescue/` | Rettung mit SPI-Programmer für Geräte, die auf der ersten Tester-Version hängen |
+| `rescue/` | Rettung mit SPI-Programmer für Geräte, die auf der Bridge hängen |
 
 ## Rechtliches: keine NI-Firmware in diesem Repo
 Dieses Repository enthält **keine Firmware von Native Instruments**. Die Patch-Dateien (`*.z2patch`, `*.z2p51`, je unter

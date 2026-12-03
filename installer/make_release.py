@@ -1,6 +1,6 @@
 """Packt die Veroeffentlichung 0.9.0 Beta 2 nach release/ (vorher build_windows.ps1 und make_mac_app.py ausfuehren):
 
-  Z2-ReConnect-0.9.0-beta2-Windows.zip   Installer-EXE, Anleitung Pad-Ebenen (DE/EN), Kurzanleitung
+  Z2-ReConnect-0.9.0-beta2-Windows.zip   Installer-EXE (mit Bridge), Anleitung Pad-Ebenen (DE/EN), Kurzanleitung, Lizenzen
   Z2-ReConnect-0.9.0-beta2-Mac.zip       Kopie aus dist_mac/ (App, Anleitung Pad-Ebenen, Kurzanleitung)
   Z2-ReConnect-djay-Mapping-v8.zip       djay-Mapping, Belegungsbild (DE/EN), Anleitung Pad-Ebenen (DE/EN), Kurzanleitung
 """
@@ -9,29 +9,49 @@ import os, shutil, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
 G = "../grafik/"
-DATE = (2026, 11, 23, 0, 0, 0)
+DATE = (2026, 12, 3, 0, 0, 0)
 OUT = "release"
 
-WIN_README = """Z² Re:Connect 0.9.0 Beta 2 – Windows
-======================================
+WIN_README = """Z² Re:Connect 0.9.0 Beta 2 – Windows (Stand 3.12.2026)
+=======================================================
 
 DEUTSCH
 1. Z2 mit Netzteil per USB anschließen und einschalten. Der NI-Treiber für den Z2 muss installiert sein.
+   NIs Device Updater und Traktor geschlossen lassen.
 2. "Z2-ReConnect-Installer.exe" starten und den Schritten folgen. Vor dem Schreiben wird automatisch ein Backup
    der aktuellen Firmware im Ordner Dokumente\\Z2-Firmware-Backup gespeichert.
+   Der Installer erkennt selbst, welche Firmware im Z2 ist:
+   - Firmware 42: direkter Weg.
+   - Werks-Firmware 51 (neuere Platine "REV 8"): Zwischenschritt über eine kleine Bridge-Firmware. Der Installer
+     liest die Werks-Firmware aus deinem Gerät und baut daraus Z² Re:Connect. NIs Updater wird nicht gebraucht.
+     Auf diesen Geräten NIE NIs Updater-Programm benutzen.
+   - Werks-Firmware 30: ebenfalls über die Bridge. Dafür bei Native Instruments den "Device Updater" (1.2.0 oder
+     1.7.0) herunterladen und die ZIP-Datei im Ordner Downloads lassen; der Installer liest daraus nur auf deinem
+     Rechner die Firmware 42.
+   Den Z2 während des Schreibens eingeschaltet und angeschlossen lassen.
 3. Das passende djay-Mapping (Version 8) gibt es als eigenes Paket "Z2-ReConnect-djay-Mapping".
 4. Wie die Pad-Ebenen funktionieren, zeigt "Anleitung Pad-Ebenen.png".
-Neu in Beta 2: Cue-Farben aus djay auf den Pads, Pegelanzeigen A/B, LEDs funktionieren nach dem USB-Neuverbinden.
+Falls etwas schiefgeht: https://github.com/AdTurntables/Z2-ReConnect (Rettung im Ordner rescue).
 
 ENGLISH
 1. Connect the Z2 (with power supply) via USB and switch it on. The NI driver for the Z2 must be installed.
+   Keep NI's Device Updater and Traktor closed.
 2. Start "Z2-ReConnect-Installer.exe" and follow the steps. Before anything is written, a backup of the current
    firmware is saved automatically in Documents\\Z2-Firmware-Backup.
+   The installer detects which firmware the Z2 has:
+   - Firmware 42: direct path.
+   - Factory firmware 51 (later board "REV 8"): intermediate step through a small bridge firmware. The installer
+     reads the factory firmware from your unit and builds Z² Re:Connect from it. NI's updater is not needed.
+     NEVER use NI's updater program on these units.
+   - Factory firmware 30: also through the bridge. For this, download NI's "Device Updater" (1.2.0 or 1.7.0) and
+     leave the ZIP file in your Downloads folder; the installer reads firmware 42 from it, on your computer only.
+   Keep the Z2 switched on and connected while writing.
 3. The matching djay mapping (version 8) comes as a separate package, "Z2-ReConnect-djay-Mapping".
 4. "Guide pad layers.png" shows how the pad layers work.
-New in Beta 2: cue colours from djay on the pads, level meters A/B, LEDs work again after re-plugging USB.
+If something goes wrong: https://github.com/AdTurntables/Z2-ReConnect (rescue folder).
 
 Private hobby project, not affiliated with Native Instruments or Algoriddim, no warranty. Use at your own risk.
+THIRD_PARTY_NOTICES.txt: licences of the XMOS libraries inside the bridge firmware.
 """
 
 DJAY_README = """Z² Re:Connect – djay Pro Mapping Version 8
@@ -89,7 +109,9 @@ os.makedirs(OUT, exist_ok=True)
 GUIDES = [(G + "z2_ebenen.png", "Anleitung Pad-Ebenen.png"), (G + "z2_ebenen_en.png", "Guide pad layers.png")]
 pack("Z2-ReConnect-0.9.0-beta2-Windows",
      [("dist_win/Z2-ReConnect-Installer.exe", "Z2-ReConnect-Installer.exe")] + GUIDES +
-     [(WIN_README.replace("\n", "\r\n").encode("utf-8-sig"), "LIES MICH - READ ME.txt")])
+     [(WIN_README.replace("\n", "\r\n").encode("utf-8-sig"), "LIES MICH - READ ME.txt"),
+      ("../rescue/THIRD_PARTY_NOTICES.txt" if os.path.isfile("../rescue/THIRD_PARTY_NOTICES.txt")
+       else "../Z2-ReConnect-GitHub/rescue/THIRD_PARTY_NOTICES.txt", "THIRD_PARTY_NOTICES.txt")])
 shutil.copyfile("dist_mac/Z2-ReConnect-0.9.0-beta2-Mac.zip", os.path.join(OUT, "Z2-ReConnect-0.9.0-beta2-Mac.zip"))
 print(os.path.join(OUT, "Z2-ReConnect-0.9.0-beta2-Mac.zip"), "kopiert")
 pack("Z2-ReConnect-djay-Mapping-v8",

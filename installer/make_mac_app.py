@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
 NAME = "Z2-ReConnect-0.9.0-beta2-Mac"
 APP = NAME + "/Z2 ReConnect Installer.app/Contents"
-DATE = (2026, 11, 22, 0, 0, 0)
+DATE = (2026, 12, 3, 0, 0, 0)
 PBS = "https://github.com/astral-sh/python-build-standalone/releases/download/20261110/"
 PYPI = "https://files.pythonhosted.org/packages/py3/"
 VENDOR = {
@@ -36,7 +36,7 @@ VENDOR = {
 ARCHS = {"arm64": ("py-aarch64.tar.gz", "libusb_package-1.0.30.1-py3-none-macosx_11_0_arm64.whl"),
          "x86_64": ("py-x86_64.tar.gz", "libusb_package-1.0.30.1-py3-none-macosx_10_9_x86_64.whl")}
 GUIDES = [("../grafik/z2_ebenen.png", "Anleitung Pad-Ebenen.png"), ("../grafik/z2_ebenen_en.png", "Guide pad layers.png")]
-APP_FILES = ["z2_installer.py", "z2_gui.py", "intro.frames"]
+APP_FILES = ["z2_installer.py", "z2_gui.py", "z2_updater_fw.py", "z2_macronix.py", "intro.frames"]
 
 # Teile der Python-Distribution, die der Installer nicht braucht
 DROP_PREFIX = ("python/include/", "python/share/", "python/lib/pkgconfig/", "python/lib/libpython3.12.dylib",
@@ -86,6 +86,8 @@ Alles ist enthalten – es muss nichts zusätzlich installiert oder heruntergela
 4. Fragt macOS nach Zugriff auf den Ordner "Dokumente": erlauben (dort landet das Backup).
 Das passende djay-Mapping (Version 8) gibt es als eigenes Paket "Z2-ReConnect-djay-Mapping".
 Die macOS-Version ist experimentell und noch ungetestet. Wenn möglich, bitte unter Windows installieren.
+Z2 mit Werks-Firmware 30 oder 51 (noch nie mit Firmware 42 aktualisiert): bitte den Windows-Installer
+benutzen, die Mac-App schreibt auf diesen Geräten nichts. Bei Werks-Firmware 51 NIE NIs Updater-Programm benutzen.
 Bei Problemen hilft die Protokolldatei: ~/Library/Logs/Z2-ReConnect-Installer.log
 
 ENGLISH
@@ -100,6 +102,8 @@ Everything is included – nothing else needs to be installed or downloaded.
 4. If macOS asks for access to your "Documents" folder: allow it (the backup is saved there).
 The matching djay mapping (version 8) comes as a separate package, "Z2-ReConnect-djay-Mapping".
 The macOS version is experimental and not tested yet. If possible, install on Windows.
+Z2 with factory firmware 30 or 51 (never updated to firmware 42): please use the Windows installer;
+the Mac app writes nothing on these units. On factory firmware 51 NEVER use NI's updater program.
 If something goes wrong, see the log file: ~/Library/Logs/Z2-ReConnect-Installer.log
 
 Private hobby project, not affiliated with Native Instruments, no warranty. Use at your own risk.
