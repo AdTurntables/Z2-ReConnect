@@ -86,7 +86,7 @@ Please report every test, also a successful one, as an **[issue](../../issues)**
 |---|---|
 | `installer/` | Installer (Python, window and text version), patch files, tests, build scripts |
 | `firmware/` | Source code of the new firmware parts, MIDI assignment ([`firmware/README.md`](firmware/README.md)) and technical notes ([`firmware/TECHNIK.md`](firmware/TECHNIK.md)), both in German |
-| `djay/` | djay mapping, the script that generates it, and the control list |
+| `djay/` | djay mapping, the script that generates it, and the control list; `controller-editor/`: template against LED conflicts when NI's software is installed next to djay |
 | `grafik/` | Control overview images (German and English) |
 | `rescue/` | SPI programmer rescue for units hanging on the bridge |
 
@@ -184,7 +184,7 @@ Bitte melde jeden Test, auch einen erfolgreichen, als **[Issue](../../issues)**:
 |---|---|
 | `installer/` | Installer (Python, Fenster- und Textversion), Patch-Dateien, Tests, Build-Skripte |
 | `firmware/` | Quelltext der neuen Firmware-Teile, MIDI-Belegung ([`firmware/README.md`](firmware/README.md)) und Technik ([`firmware/TECHNIK.md`](firmware/TECHNIK.md)) |
-| `djay/` | djay-Mapping, das Skript, das es erzeugt, und die Belegungsliste |
+| `djay/` | djay-Mapping, das Skript, das es erzeugt, und die Belegungsliste; `controller-editor/`: Vorlage gegen LED-Konflikte, wenn neben djay NIs Software installiert ist |
 | `grafik/` | Belegungsbilder (deutsch und englisch) |
 | `rescue/` | Rettung mit SPI-Programmer für Geräte, die auf der Bridge hängen |
 

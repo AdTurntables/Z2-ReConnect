@@ -76,6 +76,8 @@ Braucht einen Z2 mit der Firmware Z² Re:Connect 0.9.0 Beta 2 oder neuer.
    Danach DVS mit REL / INTL einschalten.
 3. Belegung: "Belegung djay.png". Pad-Ebenen: "Anleitung Pad-Ebenen.png".
 Neu in Version 8: Cue-Farben auf den Pads, Pegelanzeigen A/B für Deck 1/2.
+Nur wenn am Computer neben djay NIs Z2-Software (Controller Editor) installiert ist und die Pads orange blinken:
+"DJ Pro Clean Off.nckz2" im Controller Editor importieren (File -> Import...) und für den Z2 auswählen.
 
 ENGLISH
 Needs a Z2 running the Z² Re:Connect firmware 0.9.0 Beta 2 or newer.
@@ -90,6 +92,8 @@ Needs a Z2 running the Z² Re:Connect firmware 0.9.0 Beta 2 or newer.
    Then switch DVS on with REL / INTL.
 3. Controls: "Controls djay.png". Pad layers: "Guide pad layers.png".
 New in version 8: cue colours on the pads, level meters A/B for deck 1/2.
+Only if NI's Z2 software (Controller Editor) is installed on the computer next to djay and the pads flash orange:
+import "DJ Pro Clean Off.nckz2" in the Controller Editor (File -> Import...) and select it for the Z2.
 
 Unofficial community project, not affiliated with Native Instruments or Algoriddim, no warranty.
 """
@@ -122,5 +126,6 @@ shutil.copyfile("dist_mac/Z2-ReConnect-0.9.0-beta3-Mac.zip", os.path.join(OUT, "
 print(os.path.join(OUT, "Z2-ReConnect-0.9.0-beta3-Mac.zip"), "kopiert")
 pack("Z2-ReConnect-djay-Mapping-v8",
      [("../djay/Traktor Kontrol Z2.djayMidiMapping", "Traktor Kontrol Z2.djayMidiMapping"),
+      ("../djay/controller-editor/DJ Pro Clean Off.nckz2", "DJ Pro Clean Off.nckz2"),
       (G + "z2_djay_mapping.png", "Belegung djay.png"), (G + "z2_djay_mapping_en.png", "Controls djay.png")] + GUIDES +
      [(DJAY_README.replace("\n", "\r\n").encode("utf-8-sig"), "LIES MICH - READ ME.txt")])

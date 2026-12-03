@@ -1,0 +1,1507 @@
+<?xml version="1.0"?>
+<ni-controller-midi-map version="1">
+  <midi-map type="TraktorKontrolZ2" name="DJ Pro Clean Off" port="internal">
+    <shiftmode>0</shiftmode>
+    <wrapmode>0</wrapmode>
+    <controls />
+    <pages>
+      <current_index>0</current_index>
+      <page name="Basic">
+        <wheel version="1" id="Browse">
+          <disabled />
+          <controller>24</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </wheel>
+        <button version="1" id="BrowsePush">
+          <controller>107</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior>gate</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <knob version="1" id="DeckC">
+          <disabled />
+          <controller>3</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <knob version="1" id="DeckD">
+          <disabled />
+          <controller>43</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <knob version="1" id="DwAC">
+          <disabled />
+          <controller>0</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <knob version="1" id="DwBD">
+          <disabled />
+          <controller>40</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <button version="1" id="FX1AC">
+          <disabled />
+          <controller>17</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="FX1BD">
+          <disabled />
+          <controller>37</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="FX2AC">
+          <disabled />
+          <controller>18</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="FX2BD">
+          <disabled />
+          <controller>38</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <knob version="1" id="FaderAC">
+          <disabled />
+          <controller>20</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <knob version="1" id="FaderBD">
+          <disabled />
+          <controller>39</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <knob version="1" id="FilterAC">
+          <disabled />
+          <controller>16</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <knob version="1" id="FilterBD">
+          <disabled />
+          <controller>36</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <button version="1" id="FocusA">
+          <disabled />
+          <controller>6</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="FocusB">
+          <disabled />
+          <controller>46</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="FocusC">
+          <disabled />
+          <controller>5</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="FocusD">
+          <disabled />
+          <controller>47</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <knob version="1" id="FxAC">
+          <disabled />
+          <controller>1</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <knob version="1" id="FxBD">
+          <disabled />
+          <controller>41</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <knob version="1" id="GainAC">
+          <disabled />
+          <controller>12</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <knob version="1" id="GainBD">
+          <disabled />
+          <controller>32</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <knob version="1" id="HiAC">
+          <disabled />
+          <controller>13</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <knob version="1" id="HiBD">
+          <disabled />
+          <controller>33</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <button version="1" id="LoadA">
+          <disabled />
+          <note>25</note>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="LoadB">
+          <disabled />
+          <controller>26</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <wheel version="1" id="LoopAC">
+          <disabled />
+          <controller>4</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </wheel>
+        <wheel version="1" id="LoopBD">
+          <disabled />
+          <controller>45</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </wheel>
+        <button version="1" id="LoopPushAC">
+          <controller>105</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior>gate</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="LoopPushBD">
+          <controller>109</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior>gate</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <knob version="1" id="LowAC">
+          <disabled />
+          <controller>15</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <knob version="1" id="LowBD">
+          <disabled />
+          <controller>35</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <button version="1" id="MacroAC">
+          <disabled />
+          <controller>11</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="MacroBD">
+          <disabled />
+          <controller>52</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <knob version="1" id="MidAC">
+          <disabled />
+          <controller>14</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <knob version="1" id="MidBD">
+          <disabled />
+          <controller>34</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <button version="1" id="Pad1AC">
+          <disabled />
+          <controller>7</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <led version="1" id="Pad1ACB">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>7</controller>
+          <channel>2</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad1ACH">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>7</controller>
+          <channel>0</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad1ACS">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>7</controller>
+          <channel>1</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <button version="1" id="Pad1BD">
+          <disabled />
+          <controller>48</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <led version="1" id="Pad1BDB">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>48</controller>
+          <channel>2</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad1BDH">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>48</controller>
+          <channel>0</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad1BDS">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>48</controller>
+          <channel>1</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <button version="1" id="Pad2AC">
+          <disabled />
+          <controller>8</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <led version="1" id="Pad2ACB">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>8</controller>
+          <channel>2</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad2ACH">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>8</controller>
+          <channel>0</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad2ACS">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>8</controller>
+          <channel>1</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <button version="1" id="Pad2BD">
+          <disabled />
+          <controller>49</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <led version="1" id="Pad2BDB">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>49</controller>
+          <channel>2</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad2BDH">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>49</controller>
+          <channel>0</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad2BDS">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>49</controller>
+          <channel>1</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <button version="1" id="Pad3AC">
+          <disabled />
+          <controller>9</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <led version="1" id="Pad3ACB">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>9</controller>
+          <channel>2</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad3ACH">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>9</controller>
+          <channel>0</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad3ACS">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>9</controller>
+          <channel>1</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <button version="1" id="Pad3BD">
+          <disabled />
+          <controller>50</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <led version="1" id="Pad3BDB">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>50</controller>
+          <channel>2</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad3BDH">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>50</controller>
+          <channel>0</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad3BDS">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>50</controller>
+          <channel>1</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <button version="1" id="Pad4AC">
+          <disabled />
+          <controller>10</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <led version="1" id="Pad4ACB">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>10</controller>
+          <channel>2</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad4ACH">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>10</controller>
+          <channel>0</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad4ACS">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>10</controller>
+          <channel>1</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <button version="1" id="Pad4BD">
+          <disabled />
+          <controller>51</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <led version="1" id="Pad4BDB">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>51</controller>
+          <channel>2</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad4BDH">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>51</controller>
+          <channel>0</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad4BDS">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>51</controller>
+          <channel>1</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <button version="1" id="Quantize">
+          <disabled />
+          <controller>23</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">gate</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="RelA">
+          <disabled />
+          <controller>27</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="RelB">
+          <disabled />
+          <controller>28</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="SelectAC">
+          <disabled />
+          <controller>2</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="SelectBD">
+          <disabled />
+          <controller>42</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="Snap">
+          <disabled />
+          <note>21</note>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="SyncA">
+          <disabled />
+          <controller>29</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="SyncB">
+          <disabled />
+          <controller>30</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <knob version="1" id="XFader">
+          <controller>31</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+      </page>
+      <page name="Shift">
+        <wheel version="1" id="Browse">
+          <disabled />
+          <controller>76</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </wheel>
+        <button version="1" id="BrowsePush">
+          <controller>108</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior>gate</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <knob version="1" id="DeckC">
+          <disabled />
+          <controller>56</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <knob version="1" id="DeckD">
+          <disabled />
+          <controller>95</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <knob version="1" id="DwAC">
+          <disabled />
+          <controller>53</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <knob version="1" id="DwBD">
+          <disabled />
+          <controller>92</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <button version="1" id="FX1AC">
+          <disabled />
+          <controller>70</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="FX1BD">
+          <disabled />
+          <controller>89</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="FX2AC">
+          <disabled />
+          <controller>71</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="FX2BD">
+          <disabled />
+          <controller>90</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <knob version="1" id="FaderAC">
+          <controller>72</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <knob version="1" id="FaderBD">
+          <controller>91</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <knob version="1" id="FilterAC">
+          <disabled />
+          <controller>69</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <knob version="1" id="FilterBD">
+          <disabled />
+          <controller>88</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <button version="1" id="FocusA">
+          <disabled />
+          <controller>59</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="FocusB">
+          <disabled />
+          <controller>98</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="FocusC">
+          <disabled />
+          <controller>58</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="FocusD">
+          <disabled />
+          <controller>99</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <knob version="1" id="FxAC">
+          <disabled />
+          <controller>54</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <knob version="1" id="FxBD">
+          <disabled />
+          <controller>93</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <knob version="1" id="GainAC">
+          <disabled />
+          <controller>65</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <knob version="1" id="GainBD">
+          <disabled />
+          <controller>84</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <knob version="1" id="HiAC">
+          <disabled />
+          <controller>66</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <knob version="1" id="HiBD">
+          <disabled />
+          <controller>85</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <button version="1" id="LoadA">
+          <disabled />
+          <controller>77</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="LoadB">
+          <disabled />
+          <controller>78</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <wheel version="1" id="LoopAC">
+          <controller>57</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </wheel>
+        <wheel version="1" id="LoopBD">
+          <controller>97</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </wheel>
+        <button version="1" id="LoopPushAC">
+          <controller>106</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior>gate</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="LoopPushBD">
+          <controller>110</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior>gate</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <knob version="1" id="LowAC">
+          <disabled />
+          <controller>68</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <knob version="1" id="LowBD">
+          <disabled />
+          <controller>87</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <button version="1" id="MacroAC">
+          <disabled />
+          <controller>64</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="MacroBD">
+          <disabled />
+          <controller>104</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <knob version="1" id="MidAC">
+          <disabled />
+          <controller>67</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <knob version="1" id="MidBD">
+          <disabled />
+          <controller>86</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+        <button version="1" id="Pad1AC">
+          <disabled />
+          <controller>60</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <led version="1" id="Pad1ACB">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>60</controller>
+          <channel>2</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad1ACH">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>60</controller>
+          <channel>0</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad1ACS">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>60</controller>
+          <channel>1</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <button version="1" id="Pad1BD">
+          <disabled />
+          <controller>100</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <led version="1" id="Pad1BDB">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>100</controller>
+          <channel>2</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad1BDH">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>100</controller>
+          <channel>0</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad1BDS">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>100</controller>
+          <channel>1</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <button version="1" id="Pad2AC">
+          <disabled />
+          <controller>61</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <led version="1" id="Pad2ACB">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>61</controller>
+          <channel>2</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad2ACH">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>61</controller>
+          <channel>0</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad2ACS">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>61</controller>
+          <channel>1</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <button version="1" id="Pad2BD">
+          <disabled />
+          <controller>101</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <led version="1" id="Pad2BDB">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>101</controller>
+          <channel>2</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad2BDH">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>101</controller>
+          <channel>0</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad2BDS">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>101</controller>
+          <channel>1</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <button version="1" id="Pad3AC">
+          <disabled />
+          <controller>62</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <led version="1" id="Pad3ACB">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>62</controller>
+          <channel>2</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad3ACH">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>62</controller>
+          <channel>0</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad3ACS">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>62</controller>
+          <channel>1</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <button version="1" id="Pad3BD">
+          <disabled />
+          <controller>102</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <led version="1" id="Pad3BDB">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>102</controller>
+          <channel>2</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad3BDH">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>102</controller>
+          <channel>0</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad3BDS">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>102</controller>
+          <channel>1</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <button version="1" id="Pad4AC">
+          <disabled />
+          <controller>63</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <led version="1" id="Pad4ACB">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>63</controller>
+          <channel>2</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad4ACH">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>63</controller>
+          <channel>0</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad4ACS">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>63</controller>
+          <channel>1</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <button version="1" id="Pad4BD">
+          <disabled />
+          <controller>103</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <led version="1" id="Pad4BDB">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>103</controller>
+          <channel>2</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad4BDH">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>103</controller>
+          <channel>0</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <led version="1" id="Pad4BDS">
+          <display type="0">
+            <unit color-type="1" color-mode="0" color-on-index="2" color-off-index="1" />
+          </display>
+          <controller>103</controller>
+          <channel>1</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+        </led>
+        <button version="1" id="Quantize">
+          <disabled />
+          <controller>75</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="RelA">
+          <disabled />
+          <controller>79</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="RelB">
+          <disabled />
+          <controller>80</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="SelectAC">
+          <disabled />
+          <controller>55</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="SelectBD">
+          <disabled />
+          <controller>94</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="Snap">
+          <disabled />
+          <note>73</note>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="SyncA">
+          <disabled />
+          <controller>81</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <button version="1" id="SyncB">
+          <disabled />
+          <controller>82</controller>
+          <channel>3</channel>
+          <off>0</off>
+          <on>127</on>
+          <behavior onIfDown="on">toggle</behavior>
+          <reaction>ondown</reaction>
+        </button>
+        <knob version="1" id="XFader">
+          <controller>83</controller>
+          <channel>3</channel>
+          <min>0</min>
+          <max>127</max>
+          <default>0</default>
+          <range>360</range>
+          <steps>20</steps>
+          <bipolar>off</bipolar>
+        </knob>
+      </page>
+    </pages>
+  </midi-map>
+</ni-controller-midi-map>
