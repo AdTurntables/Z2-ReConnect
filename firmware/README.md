@@ -5,8 +5,8 @@ Firmware 51). Er ersetzt die nie benutzte Netzwerk-Schnittstelle durch **USB-MID
 der Tasten, Regler und Encoder in MIDI übersetzt und LEDs per MIDI schaltet. Audio, der eingebaute Mixer und HID für
 Traktor am Computer bleiben unverändert.
 
-Stand 0.9.0 Beta 2: USB-MIDI, Pad-Ebenen, Cue-Farben, Pegelanzeigen A/B und Neuverbinden am iPad mit djay getestet
-(auf Basis Firmware 42). Technik, Adressen und bekannte Grenzen: [`TECHNIK.md`](TECHNIK.md).
+Stand 0.9.0 Beta 3: USB-MIDI, Pad-Ebenen, Cue-Farben, Pegelanzeigen A/B und Neuverbinden am iPad mit djay getestet
+(auf Basis Firmware 42). Seit Beta 3 kommen die Regler- und Faderwerte kalibriert aus NIs Bedienfeld (siehe TECHNIK.md). Technik, Adressen und bekannte Grenzen: [`TECHNIK.md`](TECHNIK.md).
 
 ## MIDI-Belegung (MIDI-Kanal 1)
 **Vom Z2 zur App**
@@ -18,7 +18,7 @@ Stand 0.9.0 Beta 2: USB-MIDI, Pad-Ebenen, Cue-Farben, Pegelanzeigen A/B und Neuv
   - 68 SHIFT · 69 DECK B · 70 DECK D · 71–74 Pads B1–B4 · 75 FLUX B
   - 76 FX2 ON · 77 B-FX1 · 78 B-FX2 · 81 LOOP B drücken · 83 Crossfader-Reverse-Schalter
   - Die übrigen Noten (41, 42, 56, 57, 59, 67, 79, 80, 82) liegen auf Bits, deren Bedeutung noch unbekannt ist.
-- **26 Regler/Fader** → CC (0–127, mit Hysterese):
+- **26 Regler/Fader** → CC (0–127, mit Hysterese; Werte mit der Werks-Kalibrierung des Geräts, ab Beta 3):
   - 20 Mic/Aux Vol · 21 Mic/Aux Tone · 22 Kopfhörer · 23 Cue Mix · 24 Master · 25 Booth bzw. XF-Kurve
   - 26 FX1 Dry/Wet · 27 FX1 FX
   - 28 Gain A · 29 Hi A · 30 Mid A · 31 Low A · 102 Filter A

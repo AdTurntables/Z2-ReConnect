@@ -20,9 +20,9 @@ import glob, hashlib, json, locale, os, struct, sys, time, zlib
 
 import z2_updater_fw, z2_macronix
 
-VERSION = "0.9.0 Beta 2 (3.12.2026)"   # zweiter oeffentlicher Testlauf; seit 3.12. mit Bridge-Weg fuer 30/51
+VERSION = "0.9.0 Beta 3"               # dritter oeffentlicher Testlauf
 PRODUCT = "Z² Re:Connect"
-FW_VERSION = "0.9.0 Beta 2"            # = interner Entwicklungsstand 5b (Neuverbinden, Cue-Farben, Pegel)
+FW_VERSION = "0.9.0 Beta 3"            # Beta 2 + kalibrierte Regler- und Faderwerte (NIs Werks-Kalibrierung)
 FW_NAME = PRODUCT + " " + FW_VERSION   # Name der Firmware, die dieser Installer bringt
 NI42_SHA256 = "208c0767c06baa0b99bd0600ced536dbef336b0218af885cd58f71e228198b16"   # NI-Firmware 42 (Pruefsumme, keine Daten)
 VID, PID_RUN, PID_DFU = 0x17CC, 0x1130, 0x1132
@@ -46,7 +46,9 @@ BRIDGE_BCD_OLD = (0x0001,)             # bridge v1: recognised, never written or
 # --- Weg ohne NIs Updater-Programm (01.12.2026): Firmware 42 kommt aus der vom Nutzer selbst geladenen Datei von NIs
 # Device Updater 1.2.0 (z2_updater_fw.py, nur lokal gelesen), daraus entsteht Z2 Re:Connect, und die bekommt den Eintrag fuer den
 # Flash-Chip der spaeteren Platinen (Macronix MX25L8006E, z2_macronix.py). Die Bridge v2 schreibt das Ergebnis.
-VARIANT_SHA256 = "a75fc8a589c21fdef567d17cb109c03e96cc7225aead558332d23aea25172d27"   # am Geraet erprobt 01.12.2026 (Atmel-Chip)
+VARIANT_SHA256 = "74e52eb5b36f8a8b79b1b4378c10f053adb0fb747833b92a493e91fd0ece4e0a"   # Beta 3 mit Macronix-Eintrag
+# fruehere Varianten (Beta 2, am Geraet erprobt 01.12.2026, Atmel-Chip): Update auf die Beta-3-Variante
+OLD_VARIANTS = {"a75fc8a589c21fdef567d17cb109c03e96cc7225aead558332d23aea25172d27"}
 UPDATER_ENV = "Z2_DEVICE_UPDATER"
 # Roh-Zugriff der Bridge v2 (firmware/newfw/bridge/dfu/rawcmd.h): UPLOAD-Bloecke
 RAW_INFO, RAW_ARM, RAW_CLOSE, RAW_BANK0, RAW_READ0, RAW_KILL0 = 0xC7B0, 0xC7B8, 0xC7BF, 0xC7C0, 0xD000, 0xE000
@@ -59,7 +61,9 @@ CHIP_SIZE = {0x1F4401: 0x80000, 0xC22014: 0x100000}
 # Macronix-Chips nicht (firmware/fw51/PORT_FW51.md).
 FW51_FACTORY_SHA256 = "e07d7c0d4f71835e27bdae760241ffcc7c1fddbc1f8bd4b4481bd15d5418ccbd"
 FW51_FACTORY_SIZE = 96100
-FW51_TARGET_SHA256 = "785967ed99bb12fba088c0b1cab9428fb50e44cc4f03410507b654f720eeded9"
+FW51_TARGET_SHA256 = "3caacea3366deb53991552f40be3aca88d731dbad0e81a35e9a2459d2f163169"   # Beta 3 fuer Werks-Firmware 51
+# fruehere Fassungen fuer 51 (Beta 2, am Geraet erprobt 02.12.2026): Update ueber den normalen DFU-Weg mit *.z2p51
+FW51_OLD_TARGETS = {"785967ed99bb12fba088c0b1cab9428fb50e44cc4f03410507b654f720eeded9"}
 FW51_PATCH_EXT = ".z2p51"
 FACTORY_BCD_FW51 = (0x0033,)
 FACTORY_BCD_OK = {0x001E: 30, 0x0033: 51}   # Werks-Firmware 30 und 51: an Geraeten erprobt (51 seit 2./3.12.2026)
@@ -637,6 +641,21 @@ def find_fw51_patch():
     return None
 
 
+def find_fw51_updates():
+    """Patch-Dateien fuer 51-Geraete, auf denen schon eine fruehere Z2-Re:Connect-Fassung fuer 51 laeuft:
+    [(Kopf, Rumpf)], nur mit Quelle in FW51_OLD_TARGETS und Ziel FW51_TARGET_SHA256."""
+    out = []
+    for d in _here():
+        if not d: continue
+        for p in sorted(glob.glob(os.path.join(d, "*" + FW51_PATCH_EXT))):
+            try: h, body = load_patch(p)
+            except (OSError, ValueError, Z2Error, zlib.error): continue
+            if h.get("source_sha256") in FW51_OLD_TARGETS and h.get("target_sha256") == FW51_TARGET_SHA256:
+                out.append((h, body))
+        if out: return out
+    return out
+
+
 def find_file(name):
     for d in _here():
         p = os.path.join(d, name)
@@ -944,14 +963,30 @@ class Installer:
         """target: neue Firmware schon drin · source: NI-Firmware 42 · older: aeltere Z² Re:Connect-Version · unknown"""
         sha = hashlib.sha256(img).hexdigest()
         if sha in (self.target_sha, VARIANT_SHA256, FW51_TARGET_SHA256): return "target"   # VARIANT: mit Macronix-Eintrag; FW51: Portierung
+        if sha in FW51_OLD_TARGETS:                      # 51-Geraet mit frueherer 51er-Fassung: nur mit *.z2p51
+            return "older" if any(h["source_sha256"] == sha for h, _ in find_fw51_updates()) else "unknown"
         for h, _ in self.patches:
             if sha == h["source_sha256"]: return "source" if sha == NI42_SHA256 else "older"
         return "unknown"
 
     def build(self, img):
+        """Neues Abbild fuer das Abbild im Geraet, immer in derselben Familie: 51er-Fassung bleibt 51er-Fassung,
+        Macronix-Variante bleibt Variante, sonst die normale Fassung auf Basis der Firmware 42. None: nicht moeglich."""
         sha = hashlib.sha256(img).hexdigest()
+        if sha in FW51_OLD_TARGETS:
+            for h, body in find_fw51_updates():
+                if sha == h["source_sha256"]:
+                    new = apply_patch(h, body, img)
+                    return new if new is not None and hashlib.sha256(new).hexdigest() == FW51_TARGET_SHA256 else None
+            return None
         for h, body in self.patches:
-            if sha == h["source_sha256"]: return apply_patch(h, body, img)
+            if sha == h["source_sha256"]:
+                new = apply_patch(h, body, img)
+                if sha in OLD_VARIANTS and new is not None:      # Variante: wieder mit Macronix-Eintrag
+                    try: new, _info = z2_macronix.macronix_variant(new)
+                    except ValueError: return None
+                    if hashlib.sha256(new).hexdigest() != VARIANT_SHA256: return None
+                return new
         return None
 
     # --- Pruefung

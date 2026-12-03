@@ -22,7 +22,9 @@ For example with djay Pro (4 decks, DVS), with four pad layers per deck, cue col
 ![Controls in djay](grafik/z2_djay_mapping_en.png)
 
 > **Private hobby project with no commercial background. Not a product of Native Instruments or Algoriddim.
-> Use at your own risk, without any warranty.** Current version: **0.9.0 Beta 2**, a public test run.
+> Use at your own risk, without any warranty.** Current version: **0.9.0 Beta 3**, a public test run.
+> New in Beta 3: faders and knobs use the Z2's factory calibration, so the crossfader reliably reaches its end values
+> on the far left and right. A Z2 running Beta 2 is simply updated with the new installer.
 
 ## Why this project?
 I'm not a programmer or an IT specialist. I've been a DJ for many years and always loved my DJ gear, and it made me sad
@@ -33,7 +35,7 @@ That's how the idea for the **Re:Connect project** came about: breathing new lif
 The Traktor Kontrol Z2 is the first device.
 
 ## Download
-Under **[Releases](../../releases)**: `Z2-ReConnect-0.9.0-beta2-Windows.zip` or `…-Mac.zip`, plus the djay mapping
+Under **[Releases](../../releases)**: `Z2-ReConnect-0.9.0-beta3-Windows.zip` or `…-Mac.zip`, plus the djay mapping
 `Z2-ReConnect-djay-Mapping-v8.zip`. The installer finds out by itself which firmware your Z2 has (its check writes
 nothing):
 
@@ -118,7 +120,9 @@ Zum Beispiel mit djay Pro (4 Decks, DVS), mit vier Pad-Ebenen pro Deck, Cue-Farb
 ![Belegung in djay](grafik/z2_djay_mapping.png)
 
 > **Privates Hobby-Projekt ohne kommerziellen Hintergrund. Kein Produkt von Native Instruments oder Algoriddim.
-> Benutzung auf eigene Gefahr, ohne jede Gewähr.** Aktueller Stand: **0.9.0 Beta 2**, ein öffentlicher Testlauf.
+> Benutzung auf eigene Gefahr, ohne jede Gewähr.** Aktueller Stand: **0.9.0 Beta 3**, ein öffentlicher Testlauf.
+> Neu in Beta 3: Fader und Regler nutzen die Werks-Kalibrierung des Z2, der Crossfader erreicht ganz links und rechts
+> sicher die Endwerte. Ein Z2 mit Beta 2 wird mit dem neuen Installer einfach aktualisiert.
 
 ## Warum dieses Projekt?
 Ich bin kein Programmierer und kein IT-Spezialist, sondern lege seit vielen Jahren als DJ auf. Meine DJ-Hardware fand ich
@@ -129,7 +133,7 @@ So ist die Idee zum **Re:Connect-Projekt** entstanden: alter DJ- und Musik-Hardw
 Der Traktor Kontrol Z2 ist das erste Gerät.
 
 ## Download
-Unter **[Releases](../../releases)**: `Z2-ReConnect-0.9.0-beta2-Windows.zip` oder `…-Mac.zip`, dazu das djay-Mapping
+Unter **[Releases](../../releases)**: `Z2-ReConnect-0.9.0-beta3-Windows.zip` oder `…-Mac.zip`, dazu das djay-Mapping
 `Z2-ReConnect-djay-Mapping-v8.zip`. Welche Firmware dein Z2 hat, erkennt der Installer selbst (seine Prüfung schreibt
 nichts):
 

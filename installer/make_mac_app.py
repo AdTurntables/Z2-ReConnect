@@ -1,6 +1,6 @@
 """Baut die eigenstaendige Mac-App (ohne Python- oder Internet-Voraussetzung) als ZIP – laeuft unter Windows.
 
-Ergebnis: dist_mac/Z2-ReConnect-0.9.0-beta2-Mac.zip mit
+Ergebnis: dist_mac/Z2-ReConnect-0.9.0-beta3-Mac.zip mit
   "Z2 ReConnect Installer.app"   – enthaelt Python 3.12 (Apple Silicon + Intel), tkinter, pyusb und libusb
   Anleitung Pad-Ebenen (DE/EN)   – Bilder; das djay-Mapping ist ein eigenes Paket (make_release.py)
   LIES MICH - READ ME (Mac).txt
@@ -14,7 +14,7 @@ import hashlib, io, os, struct, tarfile, urllib.request, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
-NAME = "Z2-ReConnect-0.9.0-beta2-Mac"
+NAME = "Z2-ReConnect-0.9.0-beta3-Mac"
 APP = NAME + "/Z2 ReConnect Installer.app/Contents"
 DATE = (2026, 12, 3, 0, 0, 0)
 PBS = "https://github.com/astral-sh/python-build-standalone/releases/download/20261110/"
@@ -63,7 +63,7 @@ PLIST = """<?xml version="1.0" encoding="UTF-8"?>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>0.9.0</string>
-  <key>CFBundleVersion</key><string>0.9.0b1</string>
+  <key>CFBundleVersion</key><string>0.9.0b3</string>
   <key>LSMinimumSystemVersion</key><string>10.13</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSDocumentsFolderUsageDescription</key><string>Das Backup der Original-Firmware wird im Ordner Dokumente gespeichert. / The backup of the original firmware is saved in your Documents folder.</string>
@@ -71,10 +71,12 @@ PLIST = """<?xml version="1.0" encoding="UTF-8"?>
 </plist>
 """
 
-README = """Z² Re:Connect 0.9.0 Beta 2 – macOS
-=====================================
+README = """Z² Re:Connect 0.9.0 Beta 3 – macOS
+==================================
 
 DEUTSCH
+Neu in Beta 3: Fader und Regler nutzen die Werks-Kalibrierung des Z2 (Crossfader erreicht wieder sicher die
+Endwerte). Ein Z2 mit Beta 2 wird einfach aktualisiert.
 Alles ist enthalten – es muss nichts zusätzlich installiert oder heruntergeladen werden.
 1. ZIP entpacken, Z2 mit Netzteil per USB anschließen.
 2. "Z2 ReConnect Installer" doppelklicken (am besten vorher in den Ordner "Programme" ziehen).
@@ -91,6 +93,8 @@ benutzen, die Mac-App schreibt auf diesen Geräten nichts. Bei Werks-Firmware 51
 Bei Problemen hilft die Protokolldatei: ~/Library/Logs/Z2-ReConnect-Installer.log
 
 ENGLISH
+New in Beta 3: faders and knobs use the Z2's factory calibration (the crossfader reliably reaches its end
+values again). A Z2 running Beta 2 is simply updated.
 Everything is included – nothing else needs to be installed or downloaded.
 1. Unzip, connect the Z2 (with power supply) via USB.
 2. Double-click "Z2 ReConnect Installer" (ideally move it to "Applications" first).
@@ -179,7 +183,7 @@ def main():
         for f in APP_FILES:
             add(z, APP + "/Resources/" + f, open(f, "rb").read())
         for f in sorted(os.listdir(".")):
-            if f.endswith(".z2patch"):
+            if f.endswith((".z2patch", ".z2p51")):
                 add(z, APP + "/Resources/" + f, open(f, "rb").read())
         count += 5 + len(APP_FILES)
         for arch, (tgz, lwhl) in ARCHS.items():

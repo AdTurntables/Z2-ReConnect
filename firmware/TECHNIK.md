@@ -36,6 +36,11 @@ Die Einstellungen (Datensätze mit Kennung 0x11300001) liegen hinter dem Suchfen
    Fertig-Meldungen von EP 0x84 und Empfang auf EP 0x03 (→ LED-Berichte 0x80/0x81, Feature 0xF1).
 4. **Interrupt-Routinen** lesen den Token-Kanal über `sp[6]` statt über `dp`, damit die Haken keine Interrupts sperren
    müssen (sonst fiel der Z2 gelegentlich vom USB-Bus).
+5. **Kalibrierte Analogwerte (ab Beta 3):** Kern 1 holt die Regler-Werte für den Panel-Bericht 0x02 bei Kern 0 ab. NI
+   fragt dort die Rohwerte an; der Patch stellt an zwei Aufrufstellen den Parameter von 1 auf 0 (`mkmsk r2,1` →
+   `ldc r2,0`, je 2 Byte), dann liefert Kern 0 die Werte mit der Werks-Kalibrierung des Geräts (Minimum..Maximum auf den
+   vollen Bereich, Mittelstellung mit kleiner Totzone). Vorher erreichten Fader, deren Endwerte nicht ganz bis 0 bzw.
+   zum Maximum gehen, nie CC 0 oder 127 (tote Stellen am Crossfader). Der Baustein selbst ist unverändert.
 
 ## Adressen (Kern 1)
 | Größe | Firmware 42 | Firmware 51 |
@@ -49,6 +54,7 @@ Die Einstellungen (Datensätze mit Kennung 0x11300001) liegen hinter dem Suchfen
 | Baustein | 0x19f90..0x1af6c | 0x19ffc..0x1afd8 |
 | Haken-Stellen | 0x12d5e, 0x12c6c, 0x12e62 | 0x12d6a, 0x12c78, 0x12e6e |
 | Interrupt-Stellen | 0x14dc2, 0x14e00 | 0x14e2e, 0x14e6c |
+| Kalibrierte Werte (Aufrufstellen) | 0x12aee, 0x12cd2 | 0x12afa, 0x12cde |
 
 Die Verschiebungen zwischen 42 und 51 sind nicht einheitlich; keine Adresse pauschal verschieben. In der 51 liegt der
 Baustein am Puffer-Anfang: NIs OUT-Interrupt schreibt bei einem vollen 512-Byte-Paket ein Wort hinter den
@@ -65,6 +71,8 @@ Warum eine eigene Fassung für 51: Firmware 51 wählt die Ablage der Einstellung
   das nie.
 - `mg_midi` läuft bei sehr großen MIDI-Paketen bis ~0,1 ms; harmlos, weil der USB-Kern so lange NAKt.
 - NIs PC-Treiber kann die LED-Hoheit über eine eigene Anfrage umstellen; am iPad kommt sie nicht vor.
+- Die Kalibrierung ist die im Gerät gespeicherte (ab Werk bzw. zuletzt mit NIs Treiber gemacht). Neu kalibrieren geht
+  nur mit NIs Firmware und Treiber am Computer, nicht unter Z2-Re:Connect.
 
 ## Sicherheit
 - Geschrieben wird nur der Update-Platz; das Werks-Abbild bleibt unangetastet.
