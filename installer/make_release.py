@@ -76,6 +76,8 @@ Braucht einen Z2 mit der Firmware Z² Re:Connect 0.9.0 Beta 2 oder neuer.
    Danach DVS mit REL / INTL einschalten.
 3. Belegung: "Belegung djay.png". Pad-Ebenen: "Anleitung Pad-Ebenen.png".
 Neu in Version 8: Cue-Farben auf den Pads, Pegelanzeigen A/B für Deck 1/2.
+Am Computer mit installierter NI-Software für den Z2 erscheint der Z2 zweimal als MIDI-Gerät: das Mapping nur beim
+Z2-Re:Connect-Gerät nutzen (dort gehen alle Regler, die Pads zeigen die Cue-Farben), das andere ausschalten.
 Nur wenn am Computer neben djay NIs Z2-Software (Controller Editor) installiert ist und die Pads orange blinken:
 "DJ Pro Clean Off.nckz2" im Controller Editor importieren (File -> Import...) und für den Z2 auswählen.
 
@@ -92,6 +94,8 @@ Needs a Z2 running the Z² Re:Connect firmware 0.9.0 Beta 2 or newer.
    Then switch DVS on with REL / INTL.
 3. Controls: "Controls djay.png". Pad layers: "Guide pad layers.png".
 New in version 8: cue colours on the pads, level meters A/B for deck 1/2.
+On a computer with NI's Z2 software installed, the Z2 shows up twice as a MIDI device: use the mapping only on the
+Z2-Re:Connect device (all knobs work there, the pads show the cue colours) and switch the other one off.
 Only if NI's Z2 software (Controller Editor) is installed on the computer next to djay and the pads flash orange:
 import "DJ Pro Clean Off.nckz2" in the Controller Editor (File -> Import...) and select it for the Z2.
 

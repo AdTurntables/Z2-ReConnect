@@ -90,6 +90,10 @@ Das passende djay-Mapping (Version 8) gibt es als eigenes Paket "Z2-ReConnect-dj
 Die macOS-Version ist experimentell und noch ungetestet. Wenn möglich, bitte unter Windows installieren.
 Z2 mit Werks-Firmware 30 oder 51 (noch nie mit Firmware 42 aktualisiert): bitte den Windows-Installer
 benutzen, die Mac-App schreibt auf diesen Geräten nichts. Bei Werks-Firmware 51 NIE NIs Updater-Programm benutzen.
+djay am Mac mit installierter NI-Software für den Z2 (z. B. für Traktor): Der Z2 erscheint dann zweimal als
+MIDI-Gerät. Das djay-Mapping nur beim Z2-Re:Connect-Gerät nutzen (dort gehen alle Regler, die Pads zeigen die
+Cue-Farben), das andere in djay ausschalten. Blinken die Pads orange: Vorlage "DJ Pro Clean Off.nckz2" aus dem
+Mapping-Paket im Controller Editor importieren.
 Bei Problemen hilft die Protokolldatei: ~/Library/Logs/Z2-ReConnect-Installer.log
 
 ENGLISH
@@ -108,6 +112,10 @@ The matching djay mapping (version 8) comes as a separate package, "Z2-ReConnect
 The macOS version is experimental and not tested yet. If possible, install on Windows.
 Z2 with factory firmware 30 or 51 (never updated to firmware 42): please use the Windows installer;
 the Mac app writes nothing on these units. On factory firmware 51 NEVER use NI's updater program.
+djay on a Mac with NI's Z2 software installed (e.g. for Traktor): the Z2 then shows up twice as a MIDI device.
+Use the djay mapping only on the Z2-Re:Connect device (all knobs work there, the pads show the cue colours) and
+switch the other one off in djay. If the pads flash orange: import the template "DJ Pro Clean Off.nckz2" from
+the mapping package in the Controller Editor.
 If something goes wrong, see the log file: ~/Library/Logs/Z2-ReConnect-Installer.log
 
 Private hobby project, not affiliated with Native Instruments, no warranty. Use at your own risk.

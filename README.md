@@ -13,7 +13,8 @@ For example with djay Pro (4 decks, DVS), with four pad layers per deck, cue col
 | Device | Status |
 |---|---|
 | iPad, iPhone (djay Pro) | **tested** |
-| Android, Mac, Linux | should work: the Z2 then reports itself as a standard USB device (USB Audio Class 2.0 + USB-MIDI). **Not tested yet.** On some Android devices only stereo may reach the apps; the device must support USB host (OTG). Feedback welcome. |
+| Mac (djay Pro) | **works** (reported by a tester). With NI's Z2 software installed, see the Mac notes below. |
+| Android, Linux | should work: the Z2 then reports itself as a standard USB device (USB Audio Class 2.0 + USB-MIDI). **Not tested yet.** On some Android devices only stereo may reach the apps; the device must support USB host (OTG). Feedback welcome. |
 
 *[Deutsche Version weiter unten](#deutsch)*
 
@@ -70,6 +71,15 @@ firmware of your own unit; NI's Device Updater is not needed. Details: [`install
 On the mixer, the two **TRAKTOR** buttons at the top (A and B) must be on, lit orange. Then switch DVS on with
 **REL / INTL**.
 
+**djay on a Mac (or PC) with NI's Z2 software installed**, e.g. because you still use Traktor there:
+- **The Z2 shows up twice as a MIDI device.** One is the USB-MIDI device of Z2-Re:Connect (built into the firmware,
+  MIDI channel 1); the djay mapping belongs to this one. The other comes from NI's driver / Controller Editor on the
+  computer. In djay, use the mapping only on the Z2-Re:Connect device and switch the other one off. The right one: all
+  knobs and EQs work and the pads show the cue colours.
+- **Pads flash orange** when pressed: that is NI's Controller Editor switching the LEDs. Import the template from
+  [`djay/controller-editor/`](djay/controller-editor/), Traktor is not affected.
+- Without NI's Z2 software (or on iPad/iPhone) there is only one device and no LED conflict.
+
 **Requirements:** Z2 on its power supply, plugged directly into the computer via USB (no hub), Traktor closed. On
 Windows, the NI driver for the Z2 must be installed.
 
@@ -113,7 +123,8 @@ Zum Beispiel mit djay Pro (4 Decks, DVS), mit vier Pad-Ebenen pro Deck, Cue-Farb
 | Gerät | Stand |
 |---|---|
 | iPad, iPhone (djay Pro) | **getestet** |
-| Android, Mac, Linux | sollte gehen: Der Z2 meldet sich dann als Standard-USB-Gerät (USB Audio Class 2.0 + USB-MIDI). **Noch nicht getestet.** Bei manchen Android-Geräten kommt eventuell nur Stereo bei den Apps an; das Gerät muss USB-Host (OTG) können. Rückmeldungen erwünscht. |
+| Mac (djay Pro) | **funktioniert** (Rückmeldung eines Testers). Mit installierter NI-Software für den Z2: siehe Mac-Hinweise unten. |
+| Android, Linux | sollte gehen: Der Z2 meldet sich dann als Standard-USB-Gerät (USB Audio Class 2.0 + USB-MIDI). **Noch nicht getestet.** Bei manchen Android-Geräten kommt eventuell nur Stereo bei den Apps an; das Gerät muss USB-Host (OTG) können. Rückmeldungen erwünscht. |
 
 ![Vier Ebenen pro Pad-Reihe](grafik/z2_ebenen.png)
 
@@ -168,6 +179,15 @@ der Werks-Firmware deines eigenen Geräts; NIs Device Updater wird nicht gebrauc
 
 Am Mischpult müssen die beiden oberen **TRAKTOR**-Tasten (A und B) eingeschaltet sein und orange leuchten. Danach
 DVS mit **REL / INTL** einschalten.
+
+**djay am Mac (oder PC) mit installierter NI-Software für den Z2**, z. B. weil dort noch Traktor läuft:
+- **Der Z2 erscheint zweimal als MIDI-Gerät.** Eines ist das USB-MIDI-Gerät von Z2-Re:Connect (in der Firmware,
+  MIDI-Kanal 1); dafür ist das djay-Mapping. Das andere kommt von NIs Treiber / Controller Editor am Computer. In djay
+  das Mapping nur beim Z2-Re:Connect-Gerät nutzen und das andere ausschalten. Am richtigen funktionieren alle Regler
+  und EQs, und die Pads zeigen die Cue-Farben.
+- **Pads blinken beim Drücken orange:** Das ist NIs Controller Editor, der die LEDs schaltet. Die Vorlage aus
+  [`djay/controller-editor/`](djay/controller-editor/) importieren; Traktor ist davon nicht betroffen.
+- Ohne NIs Z2-Software (und am iPad/iPhone) gibt es nur ein Gerät und keinen LED-Konflikt.
 
 **Voraussetzungen:** Z2 am Netzteil, per USB direkt am Rechner (kein Hub), Traktor geschlossen. Unter Windows muss der
 NI-Treiber für den Z2 installiert sein.
