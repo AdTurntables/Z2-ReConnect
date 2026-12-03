@@ -167,13 +167,36 @@ static int buttons_in(z2m_state *s, const uint8_t *r, z2m_pkt *out, int max)
     return n;
 }
 
+/* Fader/crossfader MIDI range calibration.
+ * The Z2's linear faders and crossfader do not drive the 12-bit panel ADC to its rails:
+ * at the mechanical stops the stock HID report 0x02 reads only ~127 (bottom) and ~3968
+ * (top), so a raw v>>5 spans just CC 3..124 and host apps never see 0 or 127 (full kill /
+ * full open). Map the usable window [Z2_ADC_LO, Z2_ADC_HI] onto the full 0..127 with
+ * clamping so the stops reliably reach the ends. Defaults come from the observed 3..124
+ * range: CC 3 => v <= 127, CC 124 => v >= 3968. If a control still falls short of 0/127,
+ * raise Z2_ADC_LO and/or lower Z2_ADC_HI; if one clips too early, do the opposite. Rotary
+ * pots that already reach the rails are unaffected beyond a <1% dead band at each end. */
+#ifndef Z2_ADC_LO
+#define Z2_ADC_LO   127
+#endif
+#ifndef Z2_ADC_HI
+#define Z2_ADC_HI   3968
+#endif
+
+static inline int z2_cc7(int v)
+{
+    if (v <= Z2_ADC_LO) return 0;
+    if (v >= Z2_ADC_HI) return 127;
+    return (v - Z2_ADC_LO) * 127 / (Z2_ADC_HI - Z2_ADC_LO);
+}
+
 static int analog_in(z2m_state *s, const uint8_t *r, z2m_pkt *out, int max)
 {
     int n = 0;
     for (int i = 0; i < Z2M_NUM_ANALOG && n < max; i++) {
         int v = r[1 + 2 * i] | (r[2 + 2 * i] << 8);
         if (v > 4095) v = 4095;
-        int cc = v >> 5;                       /* 0..127 */
+        int cc = z2_cc7(v);                    /* calibrated 0..127 (was v >> 5) */
         int diff = v - s->ana[i];
         if (diff < 0) diff = -diff;
         int extreme = (cc == 0 || cc == 127);
