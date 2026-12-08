@@ -24,9 +24,9 @@ off: 4 bytes are cleared, and the boot loader then starts your factory firmware 
     driver, installed with [Zadig](https://zadig.akeo.ie/);
   - Python 3;
   - from this folder `z2_spi_rescue.py`;
-  - the bridge file you installed. For the FIRST tester version (26.11.2026) that is
-    [`z2rc_bridge_tester1.z2bridge`](z2rc_bridge_tester1.z2bridge) in this folder (identical to `z2rc_bridge.z2bridge`
-    of that package; the current tester package contains another, newer bridge).
+  - the bridge file you installed: for Beta 2 and newer [`installer/z2rc_bridge.z2bridge`](../installer/z2rc_bridge.z2bridge)
+    (bridge v2); for the very first test version (26.11.2026)
+    [`z2rc_bridge_tester1.z2bridge`](z2rc_bridge_tester1.z2bridge) in this folder.
 
 ## Steps
 1. **Switch the Z2 off and unplug ALL cables** (power supply and USB). Open the case.
@@ -108,9 +108,9 @@ im Update-Bereich: 4 Byte werden gelöscht, dann startet der Lader wieder die We
     **WinUSB**-Treiber, installiert mit [Zadig](https://zadig.akeo.ie/);
   - Python 3;
   - aus diesem Ordner `z2_spi_rescue.py`;
-  - die Bridge-Datei, die aufgespielt wurde. Bei der ERSTEN Tester-Version (26.11.2026) ist das
-    [`z2rc_bridge_tester1.z2bridge`](z2rc_bridge_tester1.z2bridge) in diesem Ordner (identisch mit `z2rc_bridge.z2bridge`
-    aus jenem Paket; das aktuelle Tester-Paket enthält eine andere, neuere Bridge).
+  - die Bridge-Datei, die aufgespielt wurde: ab Beta 2 [`installer/z2rc_bridge.z2bridge`](../installer/z2rc_bridge.z2bridge)
+    (Bridge v2); bei der allerersten Testversion (26.11.2026)
+    [`z2rc_bridge_tester1.z2bridge`](z2rc_bridge_tester1.z2bridge) in diesem Ordner.
 
 ## Schritte
 1. **Z2 ausschalten und ALLE Kabel abziehen** (Netzteil und USB). Gehäuse öffnen.

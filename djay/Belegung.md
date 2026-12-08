@@ -1,7 +1,7 @@
 # Z2-Belegung in djay (iPad, 4 Decks, djay mischt)
 
-Belegung des djay-Mappings (Version 8), am Gerät Element für Element geprüft. MIDI-Kanal 1, wenn nicht anders
-angegeben. Die Nummern stimmen mit der Tabelle in [`firmware/README.md`](../firmware/README.md) überein.
+Belegung des djay-Mappings (Version 9). MIDI-Kanal 1, wenn nicht anders angegeben. Version 9 braucht **djay 6**:
+Pre-Trigger, Pre-Align, Abschnitte (TrackSense), Crossfader FX und Filter FX gibt es erst dort. Die Nummern stimmen mit der Tabelle in [`firmware/README.md`](../firmware/README.md) überein.
 
 ## Audio-Einstellungen in djay (nötig für DVS)
 | Einstellung | Wert |
@@ -29,10 +29,10 @@ mit REL / INTL einschalten.
 | XF-Kurve | CC 115 | Crossfader-Kurve | |
 | XF-Reverse | Note 83 | Hamster-Schalter umschalten | |
 | CUE A / B | Note 46 / 47 | Deck 1 / 2: Vorhören | Deck 3 / 4: Vorhören |
-| Kopfhörer | CC 22 | Monitor-Lautstärke | |
-| Cue Mix | CC 23 | Monitor Cue/Mix | |
-| Master | CC 24 | Main Volume | |
-| Booth | CC 25 | Booth Volume | |
+| Kopfhörer | CC 22 | nicht belegt: regelt der Z2 selbst | |
+| Cue Mix | CC 23 | nicht belegt: regelt der Z2 selbst | |
+| Master | CC 24 | nicht belegt: regelt der Z2 selbst | |
+| Booth | CC 25 | nicht belegt: regelt der Z2 selbst | |
 | Mic/Aux Vol | CC 20 | Mikrofon: Lautstärke | |
 | Mic/Aux Tone | CC 21 | Mikrofon: Echo-Dauer | |
 | MIC | Note 52 | Mikrofon an/aus | |
@@ -45,16 +45,16 @@ mit REL / INTL einschalten.
 | BROWSE drehen | CC 16 (rel.) | Titelliste blättern (ohne Richtungsumkehr) | Quellenliste blättern |
 | BROWSE drücken | Note 43 | Quellen ↔ Titel wechseln | zurück |
 | LOAD A / B | Note 44 / 45 | Titel in Deck 1 / 2 laden | in Deck 3 / 4 laden |
-| SNAP | Note 38 | Bibliothek ein/aus | |
-| SETTINGS | Note 39 | Ansicht wechseln | |
-| QUANT | Note 40 | Quantize an/aus | |
+| SNAP | Note 38 | Bibliothek ein/aus | Automix an/aus |
+| SETTINGS | Note 39 | Ansicht wechseln | Crossfader FX: Übergang jetzt (Transition Now) |
+| QUANT | Note 40 | Quantize an/aus | Crossfader FX an/aus |
 
 ## Deck-Steuerung
 | Bedienelement | sendet | djay-Funktion | mit SHIFT |
 |---|---|---|---|
-| REL/INTL A / B | Note 48 / 49 | Deck 1 / 2: DVS an/aus (Steuermodus) | |
+| REL/INTL A / B | Note 48 / 49 | Deck 1 / 2: DVS an/aus (Steuermodus) | nächster Filter FX |
 | SYNC A / B | Note 50 / 51 | Deck 1 / 2: Sync | Sync-Master |
-| FLUX A / B | Note 66 / 75 | Deck 1 / 2: Slip-Modus | |
+| FLUX A / B | Note 66 / 75 | Deck 1 / 2: Pre-Trigger-Ebene an/aus (FLUX leuchtet = an) | Slip-Modus |
 | LOOP A / B drehen | CC 17 / 18 (rel.) | Deck 1 / 2: Loop-Länge | Loop verschieben |
 | LOOP A / B drücken | Note 58 / 81 | Deck 1 / 2: Auto-Loop an/aus | Reloop |
 
@@ -75,11 +75,23 @@ mit REL / INTL einschalten.
 | Pads links | Note 62–65 | |
 | Pads rechts | Note 71–74 | |
 
-| Ebene | DECK A/B | DECK C/D | Pads 1–4 | mit SHIFT |
-|---|---|---|---|---|
-| 1 | aus | aus | Cue-Punkte 1–4 (Kanal 1) | Cue löschen |
-| 2 | an | aus | Cue-Punkte 5–8 (Kanal 4) | Cue löschen |
-| 3 | aus | an | Neural Mix: Vocals, Melodie, Bass, Drums (Kanal 5) | |
-| 4 | an | an | frei (Kanal 6) | |
+| Ebene | DECK A/B | DECK C/D | Pads 1–4 | mit FLUX (leuchtet) | mit SHIFT |
+|---|---|---|---|---|---|
+| 1 | aus | aus | Cue-Punkte 1–4 (Kanal 1) | Pre-Trigger Cue 1–4 | Cue löschen |
+| 2 | an | aus | Cue-Punkte 5–8 (Kanal 4) | Pre-Trigger Cue 5–8 | Cue löschen |
+| 3 | aus | an | Neural Mix an/aus: Vocals, Melodie, Bass, Drums (Kanal 5) | dieselbe Spur per Pre-Trigger | Spur solo |
+| 4 | an | an | Abschnitt zurück, Abschnitt vor, Phrase Sync, Loop über den Abschnitt (Kanal 6) | Pre-Align Cue 1–4 | Beat Jump 1 Phrase zurück / vor, Magic Cue Points an/aus, Play/Pause per Pre-Trigger |
 
 Die Ebenen schaltet die Firmware selbst. Pad-Farbe je Ebene: 1 blau, 2 lila, 3 gelb, 4 weiß.
+
+**FLUX** schaltet für sein Deck eine zweite Belegung der Pads ein (djay-Modifier 4 für Deck 1, 5 für Deck 2). Pre-Trigger
+und Pre-Align führen die Aktion nicht sofort aus, sondern am Ende des laufenden Abschnitts bzw. passend zur Phrase
+(TrackSense in djay 6). Die Pads zeigen dabei weiter die Cue-Farben. SHIFT wirkt unabhängig von FLUX.
+
+**Kopfhörer, Cue Mix, Master und Booth** regelt der Z2 selbst. Bis Version 8 lagen sie zusätzlich auf djays Reglern
+und wurden dadurch doppelt geregelt (bei 12 Uhr stand djay schon auf Maximum). Ab Version 9 sind sie nicht belegt; djays
+eigene Regler bleiben, wo du sie hinstellst.
+
+**LEDs blinken orange oder leuchten alle orange?** Dann schaltet NIs Controller Editor die LEDs mit (nur wenn NIs
+Z2-Software auf demselben Computer installiert ist). Abhilfe: die Vorlage aus [`controller-editor/`](controller-editor/)
+im Controller Editor auswählen. Das Mapping gehört auf das Gerät „Traktor Kontrol Z2“, nicht auf „Traktor Kontrol Z2 MIDI“.

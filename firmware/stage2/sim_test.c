@@ -35,7 +35,7 @@ int main(void)
     CHECK(mask == 7);                                   /* 0x80 + 0x81 dirty + F1 */
     CHECK(mg_buf(0)[0] == 0x80 && mg_buf(0)[0x14] == 100);
     CHECK(mg_buf(1)[0] == 0x81 && mg_buf(1)[5] == 64);
-    CHECK(mg_buf(2)[0] == 0xF1 && mg_buf(2)[1] == 0xB3 && mg_buf(2)[2] == 0);
+    CHECK(mg_buf(2)[0] == 0xF1 && mg_buf(2)[1] == 0xB3 && mg_buf(2)[2] == 0x40);
     CHECK(mg_midi(m, 8) == 0);                          /* same values again: nothing to send */
     mask = mg_midi(m + 8, 8);                           /* ch16 CC126=0x13, CC127=0 -> mask 0x13 */
     CHECK(mask == 4 && mg_buf(2)[1] == 0x13);

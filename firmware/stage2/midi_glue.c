@@ -13,15 +13,19 @@
 
 /* LED ownership (HID feature report 0xF1, byte 1): which LED groups the host drives.
    01 deck A, 02 deck B, 04 master VU, 08 mic, 10 7-segment, 20 USB symbol, 80 browse.
-   Default leaves the master/mic VU meters to the hardware. Byte 2 (audio routing flags) stays 0,
-   the value the Z2 reports without NI software (read from the device 2026-11-20). */
+   Default leaves the master/mic VU meters to the hardware. Byte 2: audio routing flags; bit 0x40 keeps
+   the Mic/AUX input mixed into the main output by the Z2 itself. With 0 the Z2 sends Mic/AUX only to the
+   host (USB IN 1/2) and it is silent on the main output until the next power cycle (proven on the device
+   2026-12-08; reading 0xF1 back does not show this byte). */
 #define OWN_DEFAULT 0xB3
+#define ROUTING_MIX_AUX 0x40
 #define CH_CONFIG   15                /* MIDI channel 16: CC 126 = mask bits 0-6, CC 127 >= 64 = bit 7 */
 
 static z2m_state st;
 static z2m_pkt ring[RING];
 static unsigned head, tail;           /* head: write, tail: read */
-static uint8_t f1[4];                 /* 0xF1, mask, routing (0), pad */
+static union { uint32_t w; uint8_t b[4]; } f1u;   /* 0xF1, mask, routing (0x40), pad; one word store at init */
+#define f1 f1u.b
 static unsigned owned;
 static unsigned tmr, t_f1;            /* own timer (0 = none free), time of the last 0xF1 */
 #define F1_REFRESH 100000000u         /* 1 s at the 100 MHz reference clock */
@@ -31,7 +35,7 @@ __attribute__((used)) void mg_init(void)
     z2m_init(&st);
     st.led_dirty = 0;                 /* nothing is sent until the host sends LED MIDI */
     head = tail = 0;
-    f1[0] = 0xF1; f1[1] = OWN_DEFAULT; f1[2] = 0; f1[3] = 0;
+    f1u.w = 0xF1u | (OWN_DEFAULT << 8) | (ROUTING_MIX_AUX << 16);   /* little endian: F1 B3 40 00 */
     owned = 0;
     asm volatile("getr %0, 1" : "=r"(tmr));   /* timer, condition none: "in" returns the time */
 }

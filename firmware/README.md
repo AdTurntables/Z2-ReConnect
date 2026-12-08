@@ -5,8 +5,8 @@ Firmware 51). Er ersetzt die nie benutzte Netzwerk-Schnittstelle durch **USB-MID
 der Tasten, Regler und Encoder in MIDI übersetzt und LEDs per MIDI schaltet. Audio, der eingebaute Mixer und HID für
 Traktor am Computer bleiben unverändert.
 
-Stand 0.9.0 Beta 3: USB-MIDI, Pad-Ebenen, Cue-Farben, Pegelanzeigen A/B und Neuverbinden am iPad mit djay getestet
-(auf Basis Firmware 42). Seit Beta 3 kommen die Regler- und Faderwerte kalibriert aus NIs Bedienfeld (siehe TECHNIK.md). Technik, Adressen und bekannte Grenzen: [`TECHNIK.md`](TECHNIK.md).
+Stand 0.9.0 Beta 4: USB-MIDI, Pad-Ebenen, Cue-Farben, Pegelanzeigen A/B und Neuverbinden am iPad mit djay getestet
+(auf Basis Firmware 42). Seit Beta 3 kommen die Regler- und Faderwerte kalibriert aus NIs Bedienfeld; seit Beta 4 bleibt Mic/AUX im Master und die Master-Pegelanzeige ist 12 dB später rot (siehe TECHNIK.md). Technik, Adressen und bekannte Grenzen: [`TECHNIK.md`](TECHNIK.md).
 
 ## MIDI-Belegung (MIDI-Kanal 1)
 **Vom Z2 zur App**
@@ -34,7 +34,7 @@ Stand 0.9.0 Beta 3: USB-MIDI, Pad-Ebenen, Cue-Farben, Pegelanzeigen A/B und Neuv
 **Von der App zum Z2 (LEDs)**
 - Note mit gleicher Nummer wie die Taste (Kanal 1) → LED dieser Taste. Die Velocity 0–127 bestimmt die Helligkeit, Note Off = aus.
 - **Pads:** Pad-Note auf Kanal 1, 4, 5 oder 6 → Helligkeit des Pads in Ebene 1–4. Die Firmware merkt sich jede Ebene und zeigt die aktive in ihrer Farbe: 1 blau, 2 lila, 3 gelb, 4 weiß. LED-Noten für DECK A–D von der App werden ignoriert.
-- **Cue-Farben:** Velocity 1–16 = Farbe voll, 17–32 = dieselbe Farbe gedimmt, in jeder Ebene: 1 rot, 2 rotorange, 3 orange, 4 bernstein, 5 gelb, 6 limette, 7 grün, 8 frühlingsgrün, 9 cyan, 10 himmelblau, 11 blau, 12 indigo, 13 violett, 14 magenta, 15 pink, 16 weiß. Andere Werte wie bisher (Helligkeit in der Ebenenfarbe). Das djay-Mapping (Version 8) schickt diese Werte über `userInfo` (`padColorsActive`/`padColorsDimmed`).
+- **Cue-Farben:** Velocity 1–16 = Farbe voll, 17–32 = dieselbe Farbe gedimmt, in jeder Ebene: 1 rot, 2 rotorange, 3 orange, 4 bernstein, 5 gelb, 6 limette, 7 grün, 8 frühlingsgrün, 9 cyan, 10 himmelblau, 11 blau, 12 indigo, 13 violett, 14 magenta, 15 pink, 16 weiß. Andere Werte wie bisher (Helligkeit in der Ebenenfarbe). Das djay-Mapping (ab Version 8) schickt diese Werte über `userInfo` (`padColorsActive`/`padColorsDimmed`).
 - Am Gerät gemessen (20.11.2026): Jede Tasten-Note trifft ihre eigene LED. Rel/Intl A/B haben zwei Farben (0x12/0x13 bzw. 0x1A/0x1B); die Note schaltet die grüne (0x13/0x1B). Deck C/D haben eine zweite LED (0x0B/0x0C).
 - Weitere LEDs ohne Taste: 0x80/0x01 kleines Dreieck oben, 0x80/0x02 Schallplattensymbol (orange), 0x81/0x01, 0x09, 0x11, 0x19 = Buchstaben A, B, C, D der Pegelanzeige, 0x81/0x21 MST, 0x81/0x27 USB-Symbol.
 - **Kanal 2, CC n (1–94)** → LED n des Berichts 0x80, roh. Dazu gehören die Pad-RGB-Kanäle 0x1D–0x34 und die 7-Segment-Anzeigen 0x35–0x5E (Reihenfolge der Segmente g, c, b, a, f, e, d).
@@ -42,7 +42,7 @@ Stand 0.9.0 Beta 3: USB-MIDI, Pad-Ebenen, Cue-Farben, Pegelanzeigen A/B und Neuv
 - **Kanal 3, CC n (1–40)** → LED n des Berichts 0x81, roh: VU-Meter A 0x02–0x08, B 0x0A–0x10, C/Master-L 0x12–0x18, D/Master-R 0x1A–0x20, MST 0x21, MIC 0x22, Cue A/B 0x23/0x24, TRAKTOR A/B 0x25/0x26, USB 0x27, XF-Reverse 0x28.
 - **LED-Hoheit:** Mit dem ersten LED-Befehl übernimmt die App die LED-Gruppen Deck A, Deck B, 7-Segment, USB-Symbol und Browse (Maske 0xB3). Master- und Mic-VU bleiben bei der Hardware.
   Ändern lässt sich die Maske über **Kanal 16**: CC 126 setzt die Bits 0–6 (01 Deck A, 02 Deck B, 04 Master-VU, 08 Mic, 10 7-Segment, 20 USB, 40 unbekannt), CC 127 ≥ 64 setzt Bit 7 (Browse).
-  Die Audio-Bits von 0xF1 bleiben 0, wie ohne NI-Software.
+  Byte 2 von 0xF1 (Audio) ist 0x40: Der Z2 mischt Mic/AUX weiter selbst in den Master (ab Beta 4; mit 0 verstummte AUX bis zum Neustart).
 
 ## Bauen
 - Kern-Code: `z2midi/` (C99). Host-Tests: `gcc -std=c99 -Wall -Wextra -Werror z2midi.c test_z2midi.c`.

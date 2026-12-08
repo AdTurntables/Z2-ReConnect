@@ -1,9 +1,9 @@
-# Z2-Re:Connect 0.9.0 Beta 3 – Installer
+# Z2-Re:Connect 0.9.0 Beta 4 – Installer
 
 Z2-Re:Connect bringt den Native Instruments Traktor Kontrol Z2 ohne Treiber ans iPad und iPhone (als Standard-USB-Gerät
 wahrscheinlich auch an Android, Mac und Linux, dort noch ungetestet): Audio **und** USB-MIDI,
 zum Beispiel mit djay Pro (4 Decks, DVS), dazu vier Pad-Ebenen pro Deck über DECK A/C bzw. B/D.
-**0.9.0 Beta 3 ist der dritte öffentliche Testlauf** (neu: Fader und Regler mit der Werks-Kalibrierung des Geräts, der Crossfader erreicht sicher die Endwerte; seit Beta 2: Cue-Farben, Pegelanzeigen A/B, LEDs nach USB-Neuverbinden). Ein Z2 mit Beta 2 wird einfach aktualisiert, auch die Fassung für Werks-Firmware 51. Rückmeldungen von Testern sind ausdrücklich erwünscht.
+**0.9.0 Beta 4 ist der vierte öffentliche Testlauf** (neu: Mic/AUX bleibt im Master hörbar, wenn djay läuft; Master-Pegelanzeige erst kurz vor der Übersteuerung rot; seit Beta 3: Fader und Regler mit der Werks-Kalibrierung; seit Beta 2: Cue-Farben, Pegelanzeigen A/B, LEDs nach USB-Neuverbinden). Ein Z2 mit Beta 2 oder Beta 3 wird einfach aktualisiert, auch die Fassung für Werks-Firmware 51. Rückmeldungen von Testern sind ausdrücklich erwünscht.
 English: start the program with `--lang en`; all prompts are available in English.
 
 **Privates Hobby-Projekt ohne kommerziellen Hintergrund, um alte, aber gute Technik weiter zu nutzen. Benutzung auf eigene Gefahr, ohne jede Gewähr. Kein Produkt von Native Instruments. Wer nicht weiß, wofür er diese Firmware braucht, sollte sie nicht installieren.**
@@ -15,13 +15,13 @@ Vor dem Flashen zeigt der Installer diesen Hinweis auf Englisch; weiter geht es 
 | `Z2-ReConnect-Installer.exe` (Windows) / `Z2 ReConnect Installer.app` (macOS) | der Installer |
 | `THIRD_PARTY_NOTICES.txt` (Windows) | Lizenzen der XMOS-Bibliotheken in der Bridge-Firmware |
 
-Das djay-Mapping ist ein eigener Download (`Z2-ReConnect-djay-Mapping-v8.zip`).
+Das djay-Mapping ist ein eigener Download (`Z2-ReConnect-djay-Mapping-v9.zip`).
 
 ## Stand
 | Teil | Stand |
 |---|---|
-| Firmware 0.9.0 Beta 3 (Basis Firmware 42) | Funktionen von Beta 2 am iPad mit djay getestet; kalibrierte Werte am Gerät geprüft (alle 25 Regler 0–127, Richtung stimmt) |
-| Update Beta 2 → Beta 3 | Macronix-Variante am Gerät erprobt; alle Wege (42, Variante, 51) gegen ein simuliertes Gerät getestet (`test_beta3_updates.py`) |
+| Firmware 0.9.0 Beta 4 (Basis Firmware 42) | Funktionen wie Beta 3 (am iPad mit djay getestet); Beta-4-Abbild (Macronix-Variante) am Gerät geschrieben, Mic/AUX nach der LED-Übernahme und Master-Pegelanzeige mit Testtönen geprüft |
+| Update Beta 2/3 → Beta 4 | alle Wege (42, Variante, 51) gegen ein simuliertes Gerät getestet (`test_beta4_updates.py`); mit dem Installer am Gerät noch nicht erprobt |
 | Installer Windows (Fenster und Text) | am Entwicklungsgerät benutzt; Ablauf zusätzlich gegen ein simuliertes Gerät getestet (`test_installer.py`) |
 | Installer macOS | eigenständige App (Apple Silicon + Intel), automatisch geprüft, auf einem echten Mac **ungetestet** |
 | Zwischenschritt, Werks-Firmware 51 (nur Windows) | an mehreren Geräten erprobt (seit 2.12.2026) |
@@ -118,8 +118,9 @@ sich selbst) oder SHIFT + SETTINGS beim Einschalten 5 s halten.
 - Backups werden nie überschrieben. Der Dateiname enthält den Anfang der Prüfsumme; beschädigte Dateien werden abgelehnt.
 
 ## Rechtliches
-Das Programm enthält **keine** Firmware von Native Instruments. Die Patch-Dateien (`z2reconnect_0.9.0-beta3.z2patch` für NI-Firmware 42, `…_fw51.z2p51` für
-Werks-Firmware 51, `…_from_beta2`, `…_from_beta2_variant`, `…_fw51_from_beta2`, `…_from_beta1`, `…_from_3b` und `…_from_dev5` für Updates, je unter 3 KB) enthalten nur Kopier-Anweisungen und die neu hinzugekommenen
+Das Programm enthält **keine** Firmware von Native Instruments. Die Patch-Dateien (`z2reconnect_0.9.0-beta4.z2patch` für NI-Firmware 42, `…_fw51.z2p51` für
+Werks-Firmware 51, `…_from_beta3`, `…_from_beta3_variant`, `…_fw51_from_beta3`, `…_from_beta2`, `…_from_beta2_variant`, `…_fw51_from_beta2`,
+`…_from_beta1` sowie `…_from_3b` und `…_from_dev5` (frühe Testfassungen) für Updates, je unter 3 KB) enthalten nur Kopier-Anweisungen und die neu hinzugekommenen
 Bytes; die Original-Firmware kommt immer aus dem eigenen Gerät.
 Backups (`*.z2backup`) enthalten die Original-Firmware und dürfen **nicht** weitergegeben werden.
 
@@ -130,10 +131,10 @@ Backups (`*.z2backup`) enthalten die Original-Firmware und dürfen **nicht** wei
 - `python test_bridge_path.py <bridge.bin> <nifw42_dump> <neues_abbild>` prüft den Zwischenschritt gegen ein simuliertes
   Gerät (Werks-Firmware 30 und 51, Bridge v2, Updater-Datei, Notbremse, NI-Updater, FW 42). Die Werks-Firmware 51
   ist dabei eine Attrappe (`test_fw51_fake.py`), keine NI-Firmware.
-- `z2reconnect_0.9.0-beta3_fw51.z2p51` ist die Patch-Datei für Geräte mit Werks-Firmware 51 (Quelle: das Werks-Abbild
-  aus dem Gerät), `…_fw51_from_beta2.z2p51` das Update der 51er-Fassung von Beta 2 (normaler DFU-Weg, auch am Mac).
-- `python test_beta3_updates.py <b2_42> <b2_variante> <b2_51> <b3_42> <b3_variante> <b3_51>` prüft die Update-Wege
-  von Beta 2: jede Fassung bleibt in ihrer Familie (42, Macronix-Variante, 51). Der zugehörige Baustein entsteht mit `Z2_FW=51 firmware/stage2/build_blob.sh`.
+- `z2reconnect_0.9.0-beta4_fw51.z2p51` ist die Patch-Datei für Geräte mit Werks-Firmware 51 (Quelle: das Werks-Abbild
+  aus dem Gerät), `…_fw51_from_beta2.z2p51` und `…_fw51_from_beta3.z2p51` die Updates der 51er-Fassungen von Beta 2 und 3 (normaler DFU-Weg, auch am Mac).
+- `python test_beta4_updates.py <b2_42> <b2_variante> <b2_51> <b3_42> <b3_variante> <b3_51> <b4_42> <b4_variante> <b4_51>` prüft die Update-Wege
+  von Beta 2 und 3: jede Fassung bleibt in ihrer Familie (42, Macronix-Variante, 51). Der zugehörige Baustein entsteht mit `Z2_FW=51 firmware/stage2/build_blob.sh`.
 - `z2rc_bridge.z2bridge` ist die Bridge-Firmware (eigener Code, Quelle nicht in diesem Repo); `build_windows.ps1`
   prüft ihre Prüfsumme und packt sie ins Programm.
 - `python make_release.py` packt die Veröffentlichung (Windows-ZIP, Mac-ZIP, djay-Mapping).
@@ -142,6 +143,6 @@ Backups (`*.z2backup`) enthalten die Original-Firmware und dürfen **nicht** wei
 - `build_windows.ps1`, `build_mac.sh`, `.github/workflows/build.yml` bauen die Programme (ohne djay-Mapping).
 - `make_mac_app.py` baut unter Windows das Mac-ZIP mit eigenständiger App (Python-Bausteine aus `mac_vendor/`, per SHA-256 geprüft).
 
-## Veröffentlichung (Beta 3)
+## Veröffentlichung (Beta 4)
 `build_windows.ps1` → `dist_win/`, `python make_mac_app.py` → `dist_mac/`, dann `python make_release.py` → `release/`:
-Windows-ZIP und Mac-ZIP (je Installer + Anleitung Pad-Ebenen, **ohne** djay-Mapping) und `Z2-ReConnect-djay-Mapping-v8.zip` (Mapping, Belegungsbild, Ebenen-Anleitung, DVS-Hinweis).
+Windows-ZIP und Mac-ZIP (je Installer + Anleitung Pad-Ebenen, **ohne** djay-Mapping) und `Z2-ReConnect-djay-Mapping-v9.zip` (Mapping, Belegungsbild, Ebenen-Anleitung, DVS-Hinweis).

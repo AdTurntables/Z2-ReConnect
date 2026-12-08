@@ -11,7 +11,7 @@
 	<key>schemeVersion</key>
 	<integer>1</integer>
 	<key>version</key>
-	<integer>8</integer>
+	<integer>9</integer>
 	<key>audioConfiguration</key>
 	<dict>
 		<key>mixerMode</key>
@@ -103,6 +103,20 @@
 		</dict>
 		<dict>
 			<key>keyPath</key>
+			<string>application.automix</string>
+			<key>midiChannel</key>
+			<integer>0</integer>
+			<key>midiData</key>
+			<integer>38</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict/>
+			<key>modifier</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>keyPath</key>
 			<string>application.viewModeNext</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
@@ -110,6 +124,18 @@
 			<integer>39</integer>
 			<key>midiMessageType</key>
 			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>mixer.crossfadeFXTransition</string>
+			<key>midiChannel</key>
+			<integer>0</integer>
+			<key>midiData</key>
+			<integer>39</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>modifier</key>
+			<true/>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -122,6 +148,20 @@
 			<integer>1</integer>
 			<key>output</key>
 			<dict/>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>mixer.crossfadeFXToggle</string>
+			<key>midiChannel</key>
+			<integer>0</integer>
+			<key>midiData</key>
+			<integer>40</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict/>
+			<key>modifier</key>
+			<true/>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -152,46 +192,6 @@
 			<integer>83</integer>
 			<key>midiMessageType</key>
 			<integer>1</integer>
-		</dict>
-		<dict>
-			<key>keyPath</key>
-			<string>mixer.monitorLevel</string>
-			<key>midiChannel</key>
-			<integer>0</integer>
-			<key>midiData</key>
-			<integer>22</integer>
-			<key>midiMessageType</key>
-			<integer>3</integer>
-		</dict>
-		<dict>
-			<key>keyPath</key>
-			<string>mixer.monitorMix</string>
-			<key>midiChannel</key>
-			<integer>0</integer>
-			<key>midiData</key>
-			<integer>23</integer>
-			<key>midiMessageType</key>
-			<integer>3</integer>
-		</dict>
-		<dict>
-			<key>keyPath</key>
-			<string>mixer.masterLevel</string>
-			<key>midiChannel</key>
-			<integer>0</integer>
-			<key>midiData</key>
-			<integer>24</integer>
-			<key>midiMessageType</key>
-			<integer>3</integer>
-		</dict>
-		<dict>
-			<key>keyPath</key>
-			<string>mixer.boothLevel</string>
-			<key>midiChannel</key>
-			<integer>0</integer>
-			<key>midiData</key>
-			<integer>25</integer>
-			<key>midiMessageType</key>
-			<integer>3</integer>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -367,6 +367,18 @@
 		</dict>
 		<dict>
 			<key>keyPath</key>
+			<string>turntable1.filterFXSelectNext</string>
+			<key>midiChannel</key>
+			<integer>0</integer>
+			<key>midiData</key>
+			<integer>48</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>modifier</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>keyPath</key>
 			<string>turntable1.bpmSync</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
@@ -393,6 +405,29 @@
 		</dict>
 		<dict>
 			<key>keyPath</key>
+			<string>application.modifierValueToggle</string>
+			<key>midiChannel</key>
+			<integer>0</integer>
+			<key>midiData</key>
+			<integer>66</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>buttonMode</key>
+			<string>toggle</string>
+			<key>actionParameter</key>
+			<string>modifier4</string>
+			<key>actionParameter2</key>
+			<integer>1</integer>
+			<key>actionParameter3</key>
+			<integer>0</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>modifierState.modifier4</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>keyPath</key>
 			<string>turntable1.deckSlipToggle</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
@@ -400,8 +435,8 @@
 			<integer>66</integer>
 			<key>midiMessageType</key>
 			<integer>1</integer>
-			<key>output</key>
-			<dict/>
+			<key>modifier</key>
+			<true/>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -520,6 +555,25 @@
 			<integer>1</integer>
 			<key>output</key>
 			<dict/>
+			<key>condition</key>
+			<string>modifier4 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.scheduleCuePointCuePoint1</string>
+			<key>midiChannel</key>
+			<integer>0</integer>
+			<key>midiData</key>
+			<integer>62</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable1.cueOrJumpIfAlreadySet1</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier4 == 1</string>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -544,6 +598,25 @@
 			<integer>1</integer>
 			<key>output</key>
 			<dict/>
+			<key>condition</key>
+			<string>modifier4 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.scheduleCuePointCuePoint5</string>
+			<key>midiChannel</key>
+			<integer>3</integer>
+			<key>midiData</key>
+			<integer>62</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable1.cueOrJumpIfAlreadySet5</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier4 == 1</string>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -568,6 +641,84 @@
 			<integer>1</integer>
 			<key>output</key>
 			<dict/>
+			<key>condition</key>
+			<string>modifier4 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.unmixerFourTrackChannel4ScheduleActive</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>62</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable1.unmixerFourTrackChannel4Active</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier4 == 1</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.unmixerFourTrackChannel4SoloExclusive</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>62</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict/>
+			<key>modifier</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.jumpToPreviousSongSegment</string>
+			<key>midiChannel</key>
+			<integer>5</integer>
+			<key>midiData</key>
+			<integer>62</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict/>
+			<key>condition</key>
+			<string>modifier4 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.phraseAlignCuePointCuePoint1</string>
+			<key>midiChannel</key>
+			<integer>5</integer>
+			<key>midiData</key>
+			<integer>62</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable1.cueOrJumpIfAlreadySet1</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier4 == 1</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.skipBackwardSegment</string>
+			<key>midiChannel</key>
+			<integer>5</integer>
+			<key>midiData</key>
+			<integer>62</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict/>
+			<key>modifier</key>
+			<true/>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -580,6 +731,25 @@
 			<integer>1</integer>
 			<key>output</key>
 			<dict/>
+			<key>condition</key>
+			<string>modifier4 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.scheduleCuePointCuePoint2</string>
+			<key>midiChannel</key>
+			<integer>0</integer>
+			<key>midiData</key>
+			<integer>63</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable1.cueOrJumpIfAlreadySet2</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier4 == 1</string>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -604,6 +774,25 @@
 			<integer>1</integer>
 			<key>output</key>
 			<dict/>
+			<key>condition</key>
+			<string>modifier4 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.scheduleCuePointCuePoint6</string>
+			<key>midiChannel</key>
+			<integer>3</integer>
+			<key>midiData</key>
+			<integer>63</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable1.cueOrJumpIfAlreadySet6</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier4 == 1</string>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -628,6 +817,84 @@
 			<integer>1</integer>
 			<key>output</key>
 			<dict/>
+			<key>condition</key>
+			<string>modifier4 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.unmixerFourTrackChannel3ScheduleActive</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>63</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable1.unmixerFourTrackChannel3Active</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier4 == 1</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.unmixerFourTrackChannel3SoloExclusive</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>63</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict/>
+			<key>modifier</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.jumpToNextSongSegment</string>
+			<key>midiChannel</key>
+			<integer>5</integer>
+			<key>midiData</key>
+			<integer>63</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict/>
+			<key>condition</key>
+			<string>modifier4 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.phraseAlignCuePointCuePoint2</string>
+			<key>midiChannel</key>
+			<integer>5</integer>
+			<key>midiData</key>
+			<integer>63</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable1.cueOrJumpIfAlreadySet2</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier4 == 1</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.skipForwardSegment</string>
+			<key>midiChannel</key>
+			<integer>5</integer>
+			<key>midiData</key>
+			<integer>63</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict/>
+			<key>modifier</key>
+			<true/>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -640,6 +907,25 @@
 			<integer>1</integer>
 			<key>output</key>
 			<dict/>
+			<key>condition</key>
+			<string>modifier4 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.scheduleCuePointCuePoint3</string>
+			<key>midiChannel</key>
+			<integer>0</integer>
+			<key>midiData</key>
+			<integer>64</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable1.cueOrJumpIfAlreadySet3</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier4 == 1</string>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -664,6 +950,25 @@
 			<integer>1</integer>
 			<key>output</key>
 			<dict/>
+			<key>condition</key>
+			<string>modifier4 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.scheduleCuePointCuePoint7</string>
+			<key>midiChannel</key>
+			<integer>3</integer>
+			<key>midiData</key>
+			<integer>64</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable1.cueOrJumpIfAlreadySet7</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier4 == 1</string>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -688,6 +993,84 @@
 			<integer>1</integer>
 			<key>output</key>
 			<dict/>
+			<key>condition</key>
+			<string>modifier4 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.unmixerFourTrackChannel2ScheduleActive</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>64</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable1.unmixerFourTrackChannel2Active</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier4 == 1</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.unmixerFourTrackChannel2SoloExclusive</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>64</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict/>
+			<key>modifier</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.phraseSync</string>
+			<key>midiChannel</key>
+			<integer>5</integer>
+			<key>midiData</key>
+			<integer>64</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict/>
+			<key>condition</key>
+			<string>modifier4 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.phraseAlignCuePointCuePoint3</string>
+			<key>midiChannel</key>
+			<integer>5</integer>
+			<key>midiData</key>
+			<integer>64</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable1.cueOrJumpIfAlreadySet3</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier4 == 1</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.toggleMagicCuePoints</string>
+			<key>midiChannel</key>
+			<integer>5</integer>
+			<key>midiData</key>
+			<integer>64</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict/>
+			<key>modifier</key>
+			<true/>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -700,6 +1083,25 @@
 			<integer>1</integer>
 			<key>output</key>
 			<dict/>
+			<key>condition</key>
+			<string>modifier4 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.scheduleCuePointCuePoint4</string>
+			<key>midiChannel</key>
+			<integer>0</integer>
+			<key>midiData</key>
+			<integer>65</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable1.cueOrJumpIfAlreadySet4</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier4 == 1</string>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -724,6 +1126,25 @@
 			<integer>1</integer>
 			<key>output</key>
 			<dict/>
+			<key>condition</key>
+			<string>modifier4 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.scheduleCuePointCuePoint8</string>
+			<key>midiChannel</key>
+			<integer>3</integer>
+			<key>midiData</key>
+			<integer>65</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable1.cueOrJumpIfAlreadySet8</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier4 == 1</string>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -748,6 +1169,84 @@
 			<integer>1</integer>
 			<key>output</key>
 			<dict/>
+			<key>condition</key>
+			<string>modifier4 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.unmixerFourTrackChannel1ScheduleActive</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>65</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable1.unmixerFourTrackChannel1Active</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier4 == 1</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.unmixerFourTrackChannel1SoloExclusive</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>65</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict/>
+			<key>modifier</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.autoLoopSegmentBeatInterval</string>
+			<key>midiChannel</key>
+			<integer>5</integer>
+			<key>midiData</key>
+			<integer>65</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict/>
+			<key>condition</key>
+			<string>modifier4 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.phraseAlignCuePointCuePoint4</string>
+			<key>midiChannel</key>
+			<integer>5</integer>
+			<key>midiData</key>
+			<integer>65</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable1.cueOrJumpIfAlreadySet4</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier4 == 1</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable1.playPauseScheduled</string>
+			<key>midiChannel</key>
+			<integer>5</integer>
+			<key>midiData</key>
+			<integer>65</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict/>
+			<key>modifier</key>
+			<true/>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -871,6 +1370,18 @@
 		</dict>
 		<dict>
 			<key>keyPath</key>
+			<string>turntable2.filterFXSelectNext</string>
+			<key>midiChannel</key>
+			<integer>0</integer>
+			<key>midiData</key>
+			<integer>49</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>modifier</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>keyPath</key>
 			<string>turntable2.bpmSync</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
@@ -897,6 +1408,29 @@
 		</dict>
 		<dict>
 			<key>keyPath</key>
+			<string>application.modifierValueToggle</string>
+			<key>midiChannel</key>
+			<integer>0</integer>
+			<key>midiData</key>
+			<integer>75</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>buttonMode</key>
+			<string>toggle</string>
+			<key>actionParameter</key>
+			<string>modifier5</string>
+			<key>actionParameter2</key>
+			<integer>1</integer>
+			<key>actionParameter3</key>
+			<integer>0</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>modifierState.modifier5</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>keyPath</key>
 			<string>turntable2.deckSlipToggle</string>
 			<key>midiChannel</key>
 			<integer>0</integer>
@@ -904,8 +1438,8 @@
 			<integer>75</integer>
 			<key>midiMessageType</key>
 			<integer>1</integer>
-			<key>output</key>
-			<dict/>
+			<key>modifier</key>
+			<true/>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -1024,6 +1558,25 @@
 			<integer>1</integer>
 			<key>output</key>
 			<dict/>
+			<key>condition</key>
+			<string>modifier5 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.scheduleCuePointCuePoint1</string>
+			<key>midiChannel</key>
+			<integer>0</integer>
+			<key>midiData</key>
+			<integer>71</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable2.cueOrJumpIfAlreadySet1</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier5 == 1</string>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -1048,6 +1601,25 @@
 			<integer>1</integer>
 			<key>output</key>
 			<dict/>
+			<key>condition</key>
+			<string>modifier5 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.scheduleCuePointCuePoint5</string>
+			<key>midiChannel</key>
+			<integer>3</integer>
+			<key>midiData</key>
+			<integer>71</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable2.cueOrJumpIfAlreadySet5</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier5 == 1</string>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -1072,6 +1644,84 @@
 			<integer>1</integer>
 			<key>output</key>
 			<dict/>
+			<key>condition</key>
+			<string>modifier5 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.unmixerFourTrackChannel4ScheduleActive</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>71</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable2.unmixerFourTrackChannel4Active</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier5 == 1</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.unmixerFourTrackChannel4SoloExclusive</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>71</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict/>
+			<key>modifier</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.jumpToPreviousSongSegment</string>
+			<key>midiChannel</key>
+			<integer>5</integer>
+			<key>midiData</key>
+			<integer>71</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict/>
+			<key>condition</key>
+			<string>modifier5 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.phraseAlignCuePointCuePoint1</string>
+			<key>midiChannel</key>
+			<integer>5</integer>
+			<key>midiData</key>
+			<integer>71</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable2.cueOrJumpIfAlreadySet1</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier5 == 1</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.skipBackwardSegment</string>
+			<key>midiChannel</key>
+			<integer>5</integer>
+			<key>midiData</key>
+			<integer>71</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict/>
+			<key>modifier</key>
+			<true/>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -1084,6 +1734,25 @@
 			<integer>1</integer>
 			<key>output</key>
 			<dict/>
+			<key>condition</key>
+			<string>modifier5 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.scheduleCuePointCuePoint2</string>
+			<key>midiChannel</key>
+			<integer>0</integer>
+			<key>midiData</key>
+			<integer>72</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable2.cueOrJumpIfAlreadySet2</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier5 == 1</string>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -1108,6 +1777,25 @@
 			<integer>1</integer>
 			<key>output</key>
 			<dict/>
+			<key>condition</key>
+			<string>modifier5 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.scheduleCuePointCuePoint6</string>
+			<key>midiChannel</key>
+			<integer>3</integer>
+			<key>midiData</key>
+			<integer>72</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable2.cueOrJumpIfAlreadySet6</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier5 == 1</string>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -1132,6 +1820,84 @@
 			<integer>1</integer>
 			<key>output</key>
 			<dict/>
+			<key>condition</key>
+			<string>modifier5 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.unmixerFourTrackChannel3ScheduleActive</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>72</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable2.unmixerFourTrackChannel3Active</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier5 == 1</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.unmixerFourTrackChannel3SoloExclusive</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>72</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict/>
+			<key>modifier</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.jumpToNextSongSegment</string>
+			<key>midiChannel</key>
+			<integer>5</integer>
+			<key>midiData</key>
+			<integer>72</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict/>
+			<key>condition</key>
+			<string>modifier5 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.phraseAlignCuePointCuePoint2</string>
+			<key>midiChannel</key>
+			<integer>5</integer>
+			<key>midiData</key>
+			<integer>72</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable2.cueOrJumpIfAlreadySet2</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier5 == 1</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.skipForwardSegment</string>
+			<key>midiChannel</key>
+			<integer>5</integer>
+			<key>midiData</key>
+			<integer>72</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict/>
+			<key>modifier</key>
+			<true/>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -1144,6 +1910,25 @@
 			<integer>1</integer>
 			<key>output</key>
 			<dict/>
+			<key>condition</key>
+			<string>modifier5 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.scheduleCuePointCuePoint3</string>
+			<key>midiChannel</key>
+			<integer>0</integer>
+			<key>midiData</key>
+			<integer>73</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable2.cueOrJumpIfAlreadySet3</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier5 == 1</string>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -1168,6 +1953,25 @@
 			<integer>1</integer>
 			<key>output</key>
 			<dict/>
+			<key>condition</key>
+			<string>modifier5 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.scheduleCuePointCuePoint7</string>
+			<key>midiChannel</key>
+			<integer>3</integer>
+			<key>midiData</key>
+			<integer>73</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable2.cueOrJumpIfAlreadySet7</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier5 == 1</string>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -1192,6 +1996,84 @@
 			<integer>1</integer>
 			<key>output</key>
 			<dict/>
+			<key>condition</key>
+			<string>modifier5 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.unmixerFourTrackChannel2ScheduleActive</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>73</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable2.unmixerFourTrackChannel2Active</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier5 == 1</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.unmixerFourTrackChannel2SoloExclusive</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>73</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict/>
+			<key>modifier</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.phraseSync</string>
+			<key>midiChannel</key>
+			<integer>5</integer>
+			<key>midiData</key>
+			<integer>73</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict/>
+			<key>condition</key>
+			<string>modifier5 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.phraseAlignCuePointCuePoint3</string>
+			<key>midiChannel</key>
+			<integer>5</integer>
+			<key>midiData</key>
+			<integer>73</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable2.cueOrJumpIfAlreadySet3</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier5 == 1</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.toggleMagicCuePoints</string>
+			<key>midiChannel</key>
+			<integer>5</integer>
+			<key>midiData</key>
+			<integer>73</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict/>
+			<key>modifier</key>
+			<true/>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -1204,6 +2086,25 @@
 			<integer>1</integer>
 			<key>output</key>
 			<dict/>
+			<key>condition</key>
+			<string>modifier5 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.scheduleCuePointCuePoint4</string>
+			<key>midiChannel</key>
+			<integer>0</integer>
+			<key>midiData</key>
+			<integer>74</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable2.cueOrJumpIfAlreadySet4</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier5 == 1</string>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -1228,6 +2129,25 @@
 			<integer>1</integer>
 			<key>output</key>
 			<dict/>
+			<key>condition</key>
+			<string>modifier5 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.scheduleCuePointCuePoint8</string>
+			<key>midiChannel</key>
+			<integer>3</integer>
+			<key>midiData</key>
+			<integer>74</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable2.cueOrJumpIfAlreadySet8</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier5 == 1</string>
 		</dict>
 		<dict>
 			<key>keyPath</key>
@@ -1252,6 +2172,84 @@
 			<integer>1</integer>
 			<key>output</key>
 			<dict/>
+			<key>condition</key>
+			<string>modifier5 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.unmixerFourTrackChannel1ScheduleActive</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>74</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable2.unmixerFourTrackChannel1Active</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier5 == 1</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.unmixerFourTrackChannel1SoloExclusive</string>
+			<key>midiChannel</key>
+			<integer>4</integer>
+			<key>midiData</key>
+			<integer>74</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict/>
+			<key>modifier</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.autoLoopSegmentBeatInterval</string>
+			<key>midiChannel</key>
+			<integer>5</integer>
+			<key>midiData</key>
+			<integer>74</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict/>
+			<key>condition</key>
+			<string>modifier5 == 0</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.phraseAlignCuePointCuePoint4</string>
+			<key>midiChannel</key>
+			<integer>5</integer>
+			<key>midiData</key>
+			<integer>74</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict>
+				<key>keyPath</key>
+				<string>turntable2.cueOrJumpIfAlreadySet4</string>
+			</dict>
+			<key>condition</key>
+			<string>modifier5 == 1</string>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>turntable2.playPauseScheduled</string>
+			<key>midiChannel</key>
+			<integer>5</integer>
+			<key>midiData</key>
+			<integer>74</integer>
+			<key>midiMessageType</key>
+			<integer>1</integer>
+			<key>output</key>
+			<dict/>
+			<key>modifier</key>
+			<true/>
 		</dict>
 	</array>
 	<key>outputs</key>

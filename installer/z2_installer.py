@@ -20,9 +20,9 @@ import glob, hashlib, json, locale, os, struct, sys, time, zlib
 
 import z2_updater_fw, z2_macronix
 
-VERSION = "0.9.0 Beta 3"               # dritter oeffentlicher Testlauf
+VERSION = "0.9.0 Beta 4"               # vierter oeffentlicher Testlauf
 PRODUCT = "Z² Re:Connect"
-FW_VERSION = "0.9.0 Beta 3"            # Beta 2 + kalibrierte Regler- und Faderwerte (NIs Werks-Kalibrierung)
+FW_VERSION = "0.9.0 Beta 4"            # Beta 3 + Mic/AUX bleibt im Master (0xF1 Byte 2 = 0x40), Master-Pegelanzeige 12 dB spaeter
 FW_NAME = PRODUCT + " " + FW_VERSION   # Name der Firmware, die dieser Installer bringt
 NI42_SHA256 = "208c0767c06baa0b99bd0600ced536dbef336b0218af885cd58f71e228198b16"   # NI-Firmware 42 (Pruefsumme, keine Daten)
 VID, PID_RUN, PID_DFU = 0x17CC, 0x1130, 0x1132
@@ -46,9 +46,10 @@ BRIDGE_BCD_OLD = (0x0001,)             # bridge v1: recognised, never written or
 # --- Weg ohne NIs Updater-Programm (01.12.2026): Firmware 42 kommt aus der vom Nutzer selbst geladenen Datei von NIs
 # Device Updater 1.2.0 (z2_updater_fw.py, nur lokal gelesen), daraus entsteht Z2 Re:Connect, und die bekommt den Eintrag fuer den
 # Flash-Chip der spaeteren Platinen (Macronix MX25L8006E, z2_macronix.py). Die Bridge v2 schreibt das Ergebnis.
-VARIANT_SHA256 = "74e52eb5b36f8a8b79b1b4378c10f053adb0fb747833b92a493e91fd0ece4e0a"   # Beta 3 mit Macronix-Eintrag
-# fruehere Varianten (Beta 2, am Geraet erprobt 01.12.2026, Atmel-Chip): Update auf die Beta-3-Variante
-OLD_VARIANTS = {"a75fc8a589c21fdef567d17cb109c03e96cc7225aead558332d23aea25172d27"}
+VARIANT_SHA256 = "f1a1862e7d1282d3295894128d3ca18fb653a7e389adcd5bf9f46b413d174bb2"   # Beta 4 mit Macronix-Eintrag (am Geraet erprobt 08.12.2026)
+# fruehere Varianten (Beta 2 am Geraet erprobt 01.12.2026, Beta 3 03.12.2026): Update auf die Beta-4-Variante
+OLD_VARIANTS = {"a75fc8a589c21fdef567d17cb109c03e96cc7225aead558332d23aea25172d27",
+                "74e52eb5b36f8a8b79b1b4378c10f053adb0fb747833b92a493e91fd0ece4e0a"}
 UPDATER_ENV = "Z2_DEVICE_UPDATER"
 # Roh-Zugriff der Bridge v2 (firmware/newfw/bridge/dfu/rawcmd.h): UPLOAD-Bloecke
 RAW_INFO, RAW_ARM, RAW_CLOSE, RAW_BANK0, RAW_READ0, RAW_KILL0 = 0xC7B0, 0xC7B8, 0xC7BF, 0xC7C0, 0xD000, 0xE000
@@ -61,9 +62,10 @@ CHIP_SIZE = {0x1F4401: 0x80000, 0xC22014: 0x100000}
 # Macronix-Chips nicht (firmware/fw51/PORT_FW51.md).
 FW51_FACTORY_SHA256 = "e07d7c0d4f71835e27bdae760241ffcc7c1fddbc1f8bd4b4481bd15d5418ccbd"
 FW51_FACTORY_SIZE = 96100
-FW51_TARGET_SHA256 = "3caacea3366deb53991552f40be3aca88d731dbad0e81a35e9a2459d2f163169"   # Beta 3 fuer Werks-Firmware 51
-# fruehere Fassungen fuer 51 (Beta 2, am Geraet erprobt 02.12.2026): Update ueber den normalen DFU-Weg mit *.z2p51
-FW51_OLD_TARGETS = {"785967ed99bb12fba088c0b1cab9428fb50e44cc4f03410507b654f720eeded9"}
+FW51_TARGET_SHA256 = "61d85dd7fab5f85beebe2310a8a23cf51fae59e97a027f35821482921372eb58"   # Beta 4 fuer Werks-Firmware 51
+# fruehere Fassungen fuer 51 (Beta 2 am Geraet erprobt 02.12.2026, Beta 3): Update ueber den normalen DFU-Weg mit *.z2p51
+FW51_OLD_TARGETS = {"785967ed99bb12fba088c0b1cab9428fb50e44cc4f03410507b654f720eeded9",
+                    "3caacea3366deb53991552f40be3aca88d731dbad0e81a35e9a2459d2f163169"}
 FW51_PATCH_EXT = ".z2p51"
 FACTORY_BCD_FW51 = (0x0033,)
 FACTORY_BCD_OK = {0x001E: 30, 0x0033: 51}   # Werks-Firmware 30 und 51: an Geraeten erprobt (51 seit 2./3.12.2026)
@@ -166,9 +168,9 @@ T = {
                     "Writing the backup back failed as well. In that case the Z2 boots its factory firmware and "
                     "stays reachable over USB. Switch it off and on and repeat menu item 4.\nBackup: %s"),
     "done": ("\nFertig. Der Z2 läuft jetzt mit %s. Am iPad (und anderen Geräten mit USB-Audio/MIDI) erscheint er als Audio- und MIDI-Gerät.\n"
-             "Das passende djay-Mapping (Version 8) gibt es als eigenes Paket 'Z2-ReConnect-djay-Mapping'." % FW_NAME,
+             "Das passende djay-Mapping (Version 9, für djay 6) gibt es als eigenes Paket 'Z2-ReConnect-djay-Mapping'." % FW_NAME,
              "\nDone. The Z2 now runs %s. On an iPad (and other devices with USB audio/MIDI) it shows up as an audio and MIDI device.\n"
-             "The matching djay mapping (version 8) comes as a separate package, 'Z2-ReConnect-djay-Mapping'." % FW_NAME),
+             "The matching djay mapping (version 9, for djay 6) comes as a separate package, 'Z2-ReConnect-djay-Mapping'." % FW_NAME),
     "restored": ("\nFertig. Das Backup ist zurückgeschrieben und geprüft.", "\nDone. The backup is written back and verified."),
     "no_backups": ("Keine Backups in %s gefunden.", "No backups found in %s."),
     "pick_backup": ("Welches Backup zurückschreiben? Nummer (Enter = Abbruch): ", "Which backup to write back? Number (Enter = cancel): "),

@@ -9,6 +9,8 @@
 **Use the Native Instruments Traktor Kontrol Z2 without drivers on iPad and iPhone, and as a standard USB device
 probably also on Android, Mac and Linux: audio and USB-MIDI.**
 For example with djay Pro (4 decks, DVS), with four pad layers per deck, cue colours on the pads and level meters.
+**New: the Z2 now also controls the new features of djay 6** (Pre-Trigger, sections / TrackSense, Phrase Sync, Magic
+Cue Points, Crossfader FX) with the djay mapping version 9.
 
 | Device | Status |
 |---|---|
@@ -18,14 +20,17 @@ For example with djay Pro (4 decks, DVS), with four pad layers per deck, cue col
 
 *[Deutsche Version weiter unten](#deutsch)*
 
-![Four layers per pad row](grafik/z2_ebenen_en.png)
+![Now with djay 6: controls in djay](grafik/z2_djay_mapping_en.png)
 
-![Controls in djay](grafik/z2_djay_mapping_en.png)
+![Four layers per pad row plus FLUX](grafik/z2_ebenen_en.png)
+
+![Quick start in 3 steps](grafik/z2_schnellstart_en.png)
 
 > **Private hobby project with no commercial background. Not a product of Native Instruments or Algoriddim.
-> Use at your own risk, without any warranty.** Current version: **0.9.0 Beta 3**, a public test run.
-> New in Beta 3: faders and knobs use the Z2's factory calibration, so the crossfader reliably reaches its end values
-> on the far left and right. A Z2 running Beta 2 is simply updated with the new installer.
+> Use at your own risk, without any warranty.** Current version: **0.9.0 Beta 4**, a public test run.
+> New in Beta 4: the Mic/AUX input stays audible in the master while djay is running (until now it went silent until
+> the Z2 was restarted), and the master level meter only turns red close to clipping (until now about 12 dB too early).
+> A Z2 running Beta 2 or Beta 3 is simply updated with the new installer.
 
 ## Why this project?
 I'm not a programmer or an IT specialist. I've been a DJ for many years and always loved my DJ gear, and it made me sad
@@ -36,8 +41,8 @@ That's how the idea for the **Re:Connect project** came about: breathing new lif
 The Traktor Kontrol Z2 is the first device.
 
 ## Download
-Under **[Releases](../../releases)**: `Z2-ReConnect-0.9.0-beta3-Windows.zip` or `…-Mac.zip`, plus the djay mapping
-`Z2-ReConnect-djay-Mapping-v8.zip`. The installer finds out by itself which firmware your Z2 has (its check writes
+Under **[Releases](../../releases)**: `Z2-ReConnect-0.9.0-beta4-Windows.zip` or `…-Mac.zip`, plus the djay mapping
+`Z2-ReConnect-djay-Mapping-v9.zip`. The installer finds out by itself which firmware your Z2 has (its check writes
 nothing):
 
 | Firmware in the Z2 | Windows | Mac |
@@ -80,9 +85,9 @@ On the mixer, the two **TRAKTOR** buttons at the top (A and B) must be on, lit o
 **djay on a Mac (or PC) with NI's Z2 software installed**, e.g. because you still use Traktor there:
 - **The Z2 shows up twice as a MIDI device.** One is the USB-MIDI device of Z2-Re:Connect (built into the firmware,
   MIDI channel 1); the djay mapping belongs to this one. The other comes from NI's driver / Controller Editor on the
-  computer. In djay, use the mapping only on the Z2-Re:Connect device and switch the other one off. The right one: all
-  knobs and EQs work and the pads show the cue colours.
-- **Pads flash orange** when pressed: that is NI's Controller Editor switching the LEDs. Import the template from
+  computer. In djay, use the mapping only on "Traktor Kontrol Z2" and leave "Traktor Kontrol Z2 MIDI" without a
+  mapping. The right one: all knobs and EQs work and the pads show the cue colours.
+- **LEDs flash or light up orange**: that is NI's Controller Editor switching the LEDs. Import the template from
   [`djay/controller-editor/`](djay/controller-editor/), Traktor is not affected.
 - Without NI's Z2 software (or on iPad/iPhone) there is only one device and no LED conflict.
 
@@ -103,7 +108,7 @@ Please report every test, also a successful one, as an **[issue](../../issues)**
 | `installer/` | Installer (Python, window and text version), patch files, tests, build scripts |
 | `firmware/` | Source code of the new firmware parts, MIDI assignment ([`firmware/README.md`](firmware/README.md)) and technical notes ([`firmware/TECHNIK.md`](firmware/TECHNIK.md)), both in German |
 | `djay/` | djay mapping, the script that generates it, and the control list; `controller-editor/`: template against LED conflicts when NI's software is installed next to djay |
-| `grafik/` | Control overview images (German and English) |
+| `grafik/` | Images: controls, pad guide and quick start (German and English) |
 | `rescue/` | SPI programmer rescue for units hanging on the bridge |
 
 ## Legal: no NI firmware in this repository
@@ -125,6 +130,8 @@ Own code and own documents: [MIT](LICENSE).
 **Den Native Instruments Traktor Kontrol Z2 ohne Treiber am iPad und iPhone nutzen und als Standard-USB-Gerät
 wahrscheinlich auch an Android, Mac und Linux: Audio und USB-MIDI.**
 Zum Beispiel mit djay Pro (4 Decks, DVS), mit vier Pad-Ebenen pro Deck, Cue-Farben auf den Pads und Pegelanzeigen.
+**Neu: Der Z2 steuert jetzt auch die neuen Funktionen von djay 6** (Pre-Trigger, Abschnitte / TrackSense, Phrase Sync,
+Magic Cue Points, Crossfader FX) mit dem djay-Mapping Version 9.
 
 | Gerät | Stand |
 |---|---|
@@ -132,14 +139,17 @@ Zum Beispiel mit djay Pro (4 Decks, DVS), mit vier Pad-Ebenen pro Deck, Cue-Farb
 | Mac (djay Pro) | **funktioniert** (Rückmeldung eines Testers), egal ob die Firmware mit Windows oder Mac installiert wurde. Mit installierter NI-Software für den Z2: siehe Mac-Hinweise unten. |
 | Android, Linux | sollte gehen: Der Z2 meldet sich dann als Standard-USB-Gerät (USB Audio Class 2.0 + USB-MIDI). **Noch nicht getestet.** Bei manchen Android-Geräten kommt eventuell nur Stereo bei den Apps an; das Gerät muss USB-Host (OTG) können. Rückmeldungen erwünscht. |
 
-![Vier Ebenen pro Pad-Reihe](grafik/z2_ebenen.png)
+![Jetzt mit djay 6: Belegung in djay](grafik/z2_djay_mapping.png)
 
-![Belegung in djay](grafik/z2_djay_mapping.png)
+![Vier Ebenen pro Pad-Reihe plus FLUX](grafik/z2_ebenen.png)
+
+![Schnellstart in 3 Schritten](grafik/z2_schnellstart.png)
 
 > **Privates Hobby-Projekt ohne kommerziellen Hintergrund. Kein Produkt von Native Instruments oder Algoriddim.
-> Benutzung auf eigene Gefahr, ohne jede Gewähr.** Aktueller Stand: **0.9.0 Beta 3**, ein öffentlicher Testlauf.
-> Neu in Beta 3: Fader und Regler nutzen die Werks-Kalibrierung des Z2, der Crossfader erreicht ganz links und rechts
-> sicher die Endwerte. Ein Z2 mit Beta 2 wird mit dem neuen Installer einfach aktualisiert.
+> Benutzung auf eigene Gefahr, ohne jede Gewähr.** Aktueller Stand: **0.9.0 Beta 4**, ein öffentlicher Testlauf.
+> Neu in Beta 4: Der Mic/AUX-Eingang bleibt im Master hörbar, auch wenn djay läuft (bisher verstummte er bis zum
+> Neustart des Z2), und die Master-Pegelanzeige wird erst kurz vor der Übersteuerung rot (bisher etwa 12 dB zu früh).
+> Ein Z2 mit Beta 2 oder Beta 3 wird mit dem neuen Installer einfach aktualisiert.
 
 ## Warum dieses Projekt?
 Ich bin kein Programmierer und kein IT-Spezialist, sondern lege seit vielen Jahren als DJ auf. Meine DJ-Hardware fand ich
@@ -150,8 +160,8 @@ So ist die Idee zum **Re:Connect-Projekt** entstanden: alter DJ- und Musik-Hardw
 Der Traktor Kontrol Z2 ist das erste Gerät.
 
 ## Download
-Unter **[Releases](../../releases)**: `Z2-ReConnect-0.9.0-beta3-Windows.zip` oder `…-Mac.zip`, dazu das djay-Mapping
-`Z2-ReConnect-djay-Mapping-v8.zip`. Welche Firmware dein Z2 hat, erkennt der Installer selbst (seine Prüfung schreibt
+Unter **[Releases](../../releases)**: `Z2-ReConnect-0.9.0-beta4-Windows.zip` oder `…-Mac.zip`, dazu das djay-Mapping
+`Z2-ReConnect-djay-Mapping-v9.zip`. Welche Firmware dein Z2 hat, erkennt der Installer selbst (seine Prüfung schreibt
 nichts):
 
 | Firmware im Z2 | Windows | Mac |
@@ -195,9 +205,9 @@ DVS mit **REL / INTL** einschalten.
 **djay am Mac (oder PC) mit installierter NI-Software für den Z2**, z. B. weil dort noch Traktor läuft:
 - **Der Z2 erscheint zweimal als MIDI-Gerät.** Eines ist das USB-MIDI-Gerät von Z2-Re:Connect (in der Firmware,
   MIDI-Kanal 1); dafür ist das djay-Mapping. Das andere kommt von NIs Treiber / Controller Editor am Computer. In djay
-  das Mapping nur beim Z2-Re:Connect-Gerät nutzen und das andere ausschalten. Am richtigen funktionieren alle Regler
-  und EQs, und die Pads zeigen die Cue-Farben.
-- **Pads blinken beim Drücken orange:** Das ist NIs Controller Editor, der die LEDs schaltet. Die Vorlage aus
+  das Mapping nur bei „Traktor Kontrol Z2“ nutzen und „Traktor Kontrol Z2 MIDI“ ohne Mapping lassen. Am richtigen
+  funktionieren alle Regler und EQs, und die Pads zeigen die Cue-Farben.
+- **LEDs blinken oder leuchten orange:** Das ist NIs Controller Editor, der die LEDs schaltet. Die Vorlage aus
   [`djay/controller-editor/`](djay/controller-editor/) importieren; Traktor ist davon nicht betroffen.
 - Ohne NIs Z2-Software (und am iPad/iPhone) gibt es nur ein Gerät und keinen LED-Konflikt.
 
@@ -217,7 +227,7 @@ Bitte melde jeden Test, auch einen erfolgreichen, als **[Issue](../../issues)**:
 | `installer/` | Installer (Python, Fenster- und Textversion), Patch-Dateien, Tests, Build-Skripte |
 | `firmware/` | Quelltext der neuen Firmware-Teile, MIDI-Belegung ([`firmware/README.md`](firmware/README.md)) und Technik ([`firmware/TECHNIK.md`](firmware/TECHNIK.md)) |
 | `djay/` | djay-Mapping, das Skript, das es erzeugt, und die Belegungsliste; `controller-editor/`: Vorlage gegen LED-Konflikte, wenn neben djay NIs Software installiert ist |
-| `grafik/` | Belegungsbilder (deutsch und englisch) |
+| `grafik/` | Bilder: Belegung, Pad-Anleitung und Schnellstart (deutsch und englisch) |
 | `rescue/` | Rettung mit SPI-Programmer für Geräte, die auf der Bridge hängen |
 
 ## Rechtliches: keine NI-Firmware in diesem Repo

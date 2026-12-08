@@ -76,9 +76,9 @@ G = {
                   "The installation did not complete. See details below."),
     "done_title": ("Fertig", "Done"),
     "done_body": ("Der Z2 läuft jetzt mit %s.\n\nSchließe ihn ans iPad an (oder an ein anderes Gerät mit USB-Audio/MIDI): Er erscheint als Audio- und MIDI-Gerät. "
-                  "Das passende djay-Mapping (Version 8) gibt es als eigenes Paket „Z2-ReConnect-djay-Mapping“. Wie die Pad-Ebenen funktionieren, zeigt das Bild „Anleitung Pad-Ebenen“ neben diesem Programm.",
+                  "Das passende djay-Mapping (Version 9, für djay 6) gibt es als eigenes Paket „Z2-ReConnect-djay-Mapping“. Wie die Pad-Ebenen funktionieren, zeigt das Bild „Anleitung Pad-Ebenen“ neben diesem Programm.",
                   "The Z2 now runs %s.\n\nConnect it to your iPad (or another device with USB audio/MIDI): it shows up as an audio and MIDI device. "
-                  "The matching djay mapping (version 8) comes as a separate package, 'Z2-ReConnect-djay-Mapping'. The picture 'Guide pad layers' next to this program shows how the pad layers work."),
+                  "The matching djay mapping (version 9, for djay 6) comes as a separate package, 'Z2-ReConnect-djay-Mapping'. The picture 'Guide pad layers' next to this program shows how the pad layers work."),
     "done_backup": ("Backup der vorherigen Firmware:", "Backup of the previous firmware:"),
     "adv_title": ("Erweitert", "Advanced"),
     "adv_backup": ("Backup der aktuellen Firmware speichern", "Save a backup of the current firmware"),

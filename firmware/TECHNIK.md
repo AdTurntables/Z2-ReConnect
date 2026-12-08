@@ -41,6 +41,16 @@ Die Einstellungen (Datensätze mit Kennung 0x11300001) liegen hinter dem Suchfen
    `ldc r2,0`, je 2 Byte), dann liefert Kern 0 die Werte mit der Werks-Kalibrierung des Geräts (Minimum..Maximum auf den
    vollen Bereich, Mittelstellung mit kleiner Totzone). Vorher erreichten Fader, deren Endwerte nicht ganz bis 0 bzw.
    zum Maximum gehen, nie CC 0 oder 127 (tote Stellen am Crossfader). Der Baustein selbst ist unverändert.
+6. **Mic/AUX bleibt im Master (ab Beta 4):** Mit der LED-Übernahme schickt der Baustein Feature 0xF1 an den Z2. Byte 2
+   steuert das Audio-Routing; Bit 0x40 heißt „Mic/AUX intern in den Master mischen“. Bis Beta 3 war es 0, dann ging
+   Mic/AUX nur noch an den Computer (USB IN 1/2) und war am Master stumm, bis der Z2 vom Strom ging. Jetzt `F1 B3 40`.
+   Am Gerät nachgewiesen (Senden von `F1 B3 40` holt AUX sofort zurück); das Zurücklesen von 0xF1 zeigt Byte 2 nicht.
+   Damit der Baustein weiter genau bis zum bekannten freien Wort reicht, liegt vor dem Empfangspuffer ein Füller von
+   20 Byte (`gen_hooks.py`, `PAD`).
+7. **Master-Pegelanzeige (ab Beta 4, Kern 0):** NI hebt den Master-Pegel für die LED-Stufen um +9 dB an (Faktor 2,818
+   in 8.24 im Konstantenbereich von Kern 0, einmal geladen). Mit djay war die Anzeige bei MASTER auf 12 Uhr schon ab
+   etwa −18 dBFS rot und ab −12 dBFS ganz rot. Der Faktor ist jetzt 0,708 (−3 dB), die Anzeige also 12 dB später;
+   am Gerät mit Testtönen geprüft. Sonst ändert sich in Kern 0 nichts.
 
 ## Adressen (Kern 1)
 | Größe | Firmware 42 | Firmware 51 |
@@ -55,6 +65,7 @@ Die Einstellungen (Datensätze mit Kennung 0x11300001) liegen hinter dem Suchfen
 | Haken-Stellen | 0x12d5e, 0x12c6c, 0x12e62 | 0x12d6a, 0x12c78, 0x12e6e |
 | Interrupt-Stellen | 0x14dc2, 0x14e00 | 0x14e2e, 0x14e6c |
 | Kalibrierte Werte (Aufrufstellen) | 0x12aee, 0x12cd2 | 0x12afa, 0x12cde |
+| Master-Pegel-Faktor (Kern 0, Wort / Ladestelle) | 0x1c784 / 0x16e66 | 0x1c784 / 0x16e92 |
 
 Die Verschiebungen zwischen 42 und 51 sind nicht einheitlich; keine Adresse pauschal verschieben. In der 51 liegt der
 Baustein am Puffer-Anfang: NIs OUT-Interrupt schreibt bei einem vollen 512-Byte-Paket ein Wort hinter den

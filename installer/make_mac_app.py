@@ -1,8 +1,8 @@
 """Baut die eigenstaendige Mac-App (ohne Python- oder Internet-Voraussetzung) als ZIP – laeuft unter Windows.
 
-Ergebnis: dist_mac/Z2-ReConnect-0.9.0-beta3-Mac.zip mit
+Ergebnis: dist_mac/Z2-ReConnect-0.9.0-beta4-Mac.zip mit
   "Z2 ReConnect Installer.app"   – enthaelt Python 3.12 (Apple Silicon + Intel), tkinter, pyusb und libusb
-  Anleitung Pad-Ebenen (DE/EN)   – Bilder; das djay-Mapping ist ein eigenes Paket (make_release.py)
+  Schnellstart + Pad-Ebenen (DE/EN) – Bilder; das djay-Mapping ist ein eigenes Paket (make_release.py)
   LIES MICH - READ ME (Mac).txt
 
 Die Bausteine liegen in mac_vendor/ (werden bei Bedarf geladen und per SHA-256 geprueft):
@@ -14,7 +14,7 @@ import hashlib, io, os, struct, tarfile, urllib.request, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
-NAME = "Z2-ReConnect-0.9.0-beta3-Mac"
+NAME = "Z2-ReConnect-0.9.0-beta4-Mac"
 APP = NAME + "/Z2 ReConnect Installer.app/Contents"
 DATE = (2026, 12, 3, 0, 0, 0)
 PBS = "https://github.com/astral-sh/python-build-standalone/releases/download/20261110/"
@@ -35,7 +35,8 @@ VENDOR = {
 }
 ARCHS = {"arm64": ("py-aarch64.tar.gz", "libusb_package-1.0.30.1-py3-none-macosx_11_0_arm64.whl"),
          "x86_64": ("py-x86_64.tar.gz", "libusb_package-1.0.30.1-py3-none-macosx_10_9_x86_64.whl")}
-GUIDES = [("../grafik/z2_ebenen.png", "Anleitung Pad-Ebenen.png"), ("../grafik/z2_ebenen_en.png", "Guide pad layers.png")]
+GUIDES = [("../grafik/z2_schnellstart.png", "Schnellstart.png"), ("../grafik/z2_schnellstart_en.png", "Quick start.png"),
+          ("../grafik/z2_ebenen.png", "Anleitung Pad-Ebenen.png"), ("../grafik/z2_ebenen_en.png", "Guide pad layers.png")]
 APP_FILES = ["z2_installer.py", "z2_gui.py", "z2_updater_fw.py", "z2_macronix.py", "intro.frames"]
 
 # Teile der Python-Distribution, die der Installer nicht braucht
@@ -63,7 +64,7 @@ PLIST = """<?xml version="1.0" encoding="UTF-8"?>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>0.9.0</string>
-  <key>CFBundleVersion</key><string>0.9.0b3</string>
+  <key>CFBundleVersion</key><string>0.9.0b4</string>
   <key>LSMinimumSystemVersion</key><string>10.13</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSDocumentsFolderUsageDescription</key><string>Das Backup der Original-Firmware wird im Ordner Dokumente gespeichert. / The backup of the original firmware is saved in your Documents folder.</string>
@@ -71,12 +72,13 @@ PLIST = """<?xml version="1.0" encoding="UTF-8"?>
 </plist>
 """
 
-README = """Z² Re:Connect 0.9.0 Beta 3 – macOS
+README = """Z² Re:Connect 0.9.0 Beta 4 – macOS
 ==================================
 
 DEUTSCH
-Neu in Beta 3: Fader und Regler nutzen die Werks-Kalibrierung des Z2 (Crossfader erreicht wieder sicher die
-Endwerte). Ein Z2 mit Beta 2 wird einfach aktualisiert.
+Neu in Beta 4: Mic/AUX bleibt im Master hörbar, auch wenn djay läuft (bisher verstummte der AUX-Eingang bis
+zum Neustart des Z2). Die Master-Pegelanzeige zeigt erst kurz vor der Übersteuerung rot (bisher viel zu früh).
+Ein Z2 mit Beta 2 oder Beta 3 wird einfach aktualisiert.
 Alles ist enthalten – es muss nichts zusätzlich installiert oder heruntergeladen werden.
 1. ZIP entpacken, Z2 mit Netzteil per USB anschließen.
 2. "Z2 ReConnect Installer" doppelklicken (am besten vorher in den Ordner "Programme" ziehen).
@@ -86,7 +88,7 @@ Alles ist enthalten – es muss nichts zusätzlich installiert oder heruntergela
    - Ältere macOS-Versionen: Rechtsklick auf die App -> Öffnen -> Öffnen.
    Das ist nur beim ersten Start nötig.
 4. Fragt macOS nach Zugriff auf den Ordner "Dokumente": erlauben (dort landet das Backup).
-Das passende djay-Mapping (Version 8) gibt es als eigenes Paket "Z2-ReConnect-djay-Mapping".
+Das passende djay-Mapping (Version 9, für djay 6) gibt es als eigenes Paket "Z2-ReConnect-djay-Mapping".
 Die macOS-Version ist experimentell und noch ungetestet. Wenn möglich, bitte unter Windows installieren.
 Z2 mit Werks-Firmware 30 oder 51 (noch nie mit Firmware 42 aktualisiert): bitte den Windows-Installer
 benutzen, die Mac-App schreibt auf diesen Geräten nichts. Bei Werks-Firmware 51 NIE NIs Updater-Programm benutzen.
@@ -97,8 +99,9 @@ Mapping-Paket im Controller Editor importieren.
 Bei Problemen hilft die Protokolldatei: ~/Library/Logs/Z2-ReConnect-Installer.log
 
 ENGLISH
-New in Beta 3: faders and knobs use the Z2's factory calibration (the crossfader reliably reaches its end
-values again). A Z2 running Beta 2 is simply updated.
+New in Beta 4: Mic/AUX stays audible in the master while djay is running (until now the AUX input went silent
+until the Z2 was restarted). The master level meter only turns red close to clipping (until now far too early).
+A Z2 running Beta 2 or Beta 3 is simply updated.
 Everything is included – nothing else needs to be installed or downloaded.
 1. Unzip, connect the Z2 (with power supply) via USB.
 2. Double-click "Z2 ReConnect Installer" (ideally move it to "Applications" first).
@@ -108,7 +111,7 @@ Everything is included – nothing else needs to be installed or downloaded.
    - Older macOS: right-click the app -> Open -> Open.
    This is only needed the first time.
 4. If macOS asks for access to your "Documents" folder: allow it (the backup is saved there).
-The matching djay mapping (version 8) comes as a separate package, "Z2-ReConnect-djay-Mapping".
+The matching djay mapping (version 9, for djay 6) comes as a separate package, "Z2-ReConnect-djay-Mapping".
 The macOS version is experimental and not tested yet. If possible, install on Windows.
 Z2 with factory firmware 30 or 51 (never updated to firmware 42): please use the Windows installer;
 the Mac app writes nothing on these units. On factory firmware 51 NEVER use NI's updater program.

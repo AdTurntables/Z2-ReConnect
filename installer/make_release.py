@@ -1,8 +1,8 @@
-"""Packt die Veroeffentlichung 0.9.0 Beta 3 nach release/ (vorher build_windows.ps1 und make_mac_app.py ausfuehren):
+"""Packt die Veroeffentlichung 0.9.0 Beta 4 nach release/ (vorher build_windows.ps1 und make_mac_app.py ausfuehren):
 
-  Z2-ReConnect-0.9.0-beta3-Windows.zip   Installer-EXE (mit Bridge), Anleitung Pad-Ebenen (DE/EN), Kurzanleitung, Lizenzen
-  Z2-ReConnect-0.9.0-beta3-Mac.zip       Kopie aus dist_mac/ (App, Anleitung Pad-Ebenen, Kurzanleitung)
-  Z2-ReConnect-djay-Mapping-v8.zip       djay-Mapping, Belegungsbild (DE/EN), Anleitung Pad-Ebenen (DE/EN), Kurzanleitung
+  Z2-ReConnect-0.9.0-beta4-Windows.zip   Installer-EXE (mit Bridge), Schnellstart und Anleitung Pad-Ebenen (DE/EN), Kurzanleitung, Lizenzen
+  Z2-ReConnect-0.9.0-beta4-Mac.zip       Kopie aus dist_mac/ (App, Anleitung Pad-Ebenen, Kurzanleitung)
+  Z2-ReConnect-djay-Mapping-v9.zip       djay-Mapping, Belegungsbild (DE/EN), Schnellstart und Anleitung Pad-Ebenen (DE/EN), Kurzanleitung
 """
 import os, shutil, zipfile
 
@@ -12,12 +12,13 @@ G = "../grafik/"
 DATE = (2026, 12, 3, 0, 0, 0)
 OUT = "release"
 
-WIN_README = """Z² Re:Connect 0.9.0 Beta 3 – Windows
+WIN_README = """Z² Re:Connect 0.9.0 Beta 4 – Windows
 ====================================
 
 DEUTSCH
-Neu in Beta 3: Fader und Regler nutzen die Werks-Kalibrierung des Z2, der Crossfader erreicht ganz links und
-rechts wieder sicher die Endwerte. Ein Z2 mit Beta 2 wird einfach aktualisiert (gleicher Ablauf).
+Neu in Beta 4: Mic/AUX bleibt im Master hörbar, auch wenn djay läuft (bisher verstummte der AUX-Eingang bis
+zum Neustart des Z2). Die Master-Pegelanzeige zeigt erst kurz vor der Übersteuerung rot (bisher viel zu früh).
+Ein Z2 mit Beta 2 oder Beta 3 wird einfach aktualisiert (gleicher Ablauf).
 
 1. Z2 mit Netzteil per USB anschließen und einschalten. Der NI-Treiber für den Z2 muss installiert sein.
    NIs Device Updater und Traktor geschlossen lassen.
@@ -32,13 +33,14 @@ rechts wieder sicher die Endwerte. Ein Z2 mit Beta 2 wird einfach aktualisiert (
      1.7.0) herunterladen und die ZIP-Datei im Ordner Downloads lassen; der Installer liest daraus nur auf deinem
      Rechner die Firmware 42.
    Den Z2 während des Schreibens eingeschaltet und angeschlossen lassen.
-3. Das passende djay-Mapping (Version 8) gibt es als eigenes Paket "Z2-ReConnect-djay-Mapping".
-4. Wie die Pad-Ebenen funktionieren, zeigt "Anleitung Pad-Ebenen.png".
+3. Das passende djay-Mapping (Version 9) gibt es als eigenes Paket "Z2-ReConnect-djay-Mapping".
+4. "Schnellstart.png" zeigt alles in 3 Schritten, "Anleitung Pad-Ebenen.png" die Pads und FLUX.
 Falls etwas schiefgeht: https://github.com/AdTurntables/Z2-ReConnect (Rettung im Ordner rescue).
 
 ENGLISH
-New in Beta 3: faders and knobs use the Z2's factory calibration, the crossfader reliably reaches its end
-values on the far left and right again. A Z2 running Beta 2 is simply updated (same steps).
+New in Beta 4: Mic/AUX stays audible in the master while djay is running (until now the AUX input went silent
+until the Z2 was restarted). The master level meter only turns red close to clipping (until now far too early).
+A Z2 running Beta 2 or Beta 3 is simply updated (same steps).
 
 1. Connect the Z2 (with power supply) via USB and switch it on. The NI driver for the Z2 must be installed.
    Keep NI's Device Updater and Traktor closed.
@@ -52,15 +54,15 @@ values on the far left and right again. A Z2 running Beta 2 is simply updated (s
    - Factory firmware 30: also through the bridge. For this, download NI's "Device Updater" (1.2.0 or 1.7.0) and
      leave the ZIP file in your Downloads folder; the installer reads firmware 42 from it, on your computer only.
    Keep the Z2 switched on and connected while writing.
-3. The matching djay mapping (version 8) comes as a separate package, "Z2-ReConnect-djay-Mapping".
-4. "Guide pad layers.png" shows how the pad layers work.
+3. The matching djay mapping (version 9) comes as a separate package, "Z2-ReConnect-djay-Mapping".
+4. "Quick start.png" shows everything in 3 steps, "Guide pad layers.png" the pads and FLUX.
 If something goes wrong: https://github.com/AdTurntables/Z2-ReConnect (rescue folder).
 
 Private hobby project, not affiliated with Native Instruments or Algoriddim, no warranty. Use at your own risk.
 THIRD_PARTY_NOTICES.txt: licences of the XMOS libraries inside the bridge firmware.
 """
 
-DJAY_README = """Z² Re:Connect – djay Pro Mapping Version 8
+DJAY_README = """Z² Re:Connect – djay Pro Mapping Version 9
 ===========================================
 
 DEUTSCH
@@ -74,11 +76,15 @@ Braucht einen Z2 mit der Firmware Z² Re:Connect 0.9.0 Beta 2 oder neuer.
    - DVS-Eingang Deck 1: Traktor Kontrol Z2 Kanal 3-4, Deck 2: Traktor Kontrol Z2 Kanal 5-6
    Am Mischpult die beiden oberen TRAKTOR-Tasten (A und B) einschalten, sie leuchten dann orange.
    Danach DVS mit REL / INTL einschalten.
-3. Belegung: "Belegung djay.png". Pad-Ebenen: "Anleitung Pad-Ebenen.png".
-Neu in Version 8: Cue-Farben auf den Pads, Pegelanzeigen A/B für Deck 1/2.
-Am Computer mit installierter NI-Software für den Z2 erscheint der Z2 zweimal als MIDI-Gerät: das Mapping nur beim
-Z2-Re:Connect-Gerät nutzen (dort gehen alle Regler, die Pads zeigen die Cue-Farben), das andere ausschalten.
-Nur wenn am Computer neben djay NIs Z2-Software (Controller Editor) installiert ist und die Pads orange blinken:
+3. Schnellstart: "Schnellstart.png". Belegung: "Belegung djay.png". Pads und FLUX: "Anleitung Pad-Ebenen.png".
+Neu in Version 9 (braucht djay 6): FLUX schaltet je Deck eine Pre-Trigger-Ebene für die Pads (Pre-Trigger Cue,
+Neural-Mix-Spuren per Pre-Trigger, Pre-Align), Ebene 4 mit Abschnitten (TrackSense) und Phrase Sync, SHIFT+FLUX = Slip,
+SHIFT+SNAP Automix, SHIFT+QUANT Crossfader FX, SHIFT+SETTINGS Transition Now, SHIFT+REL/INTL Filter FX.
+PHONES, CUE MIX, MASTER und BOOTH regelt nur noch der Z2 selbst (vorher wurde doppelt geregelt).
+Mit djay 5 laufen die bisherigen Funktionen weiter, die neuen nicht. Version 8: Cue-Farben, Pegelanzeigen A/B.
+Am Computer mit installierter NI-Software für den Z2 erscheint der Z2 zweimal als MIDI-Gerät: das Mapping nur bei
+"Traktor Kontrol Z2" nutzen, nicht bei "Traktor Kontrol Z2 MIDI" (dort kein Mapping).
+Nur wenn am Computer neben djay NIs Z2-Software (Controller Editor) installiert ist und die LEDs orange blinken:
 "DJ Pro Clean Off.nckz2" im Controller Editor importieren (File -> Import...) und für den Z2 auswählen.
 
 ENGLISH
@@ -92,11 +98,15 @@ Needs a Z2 running the Z² Re:Connect firmware 0.9.0 Beta 2 or newer.
    - DVS input deck 1: Traktor Kontrol Z2 ch 3-4, deck 2: Traktor Kontrol Z2 ch 5-6
    On the mixer, switch on the two TRAKTOR buttons at the top (A and B); they then light orange.
    Then switch DVS on with REL / INTL.
-3. Controls: "Controls djay.png". Pad layers: "Guide pad layers.png".
-New in version 8: cue colours on the pads, level meters A/B for deck 1/2.
-On a computer with NI's Z2 software installed, the Z2 shows up twice as a MIDI device: use the mapping only on the
-Z2-Re:Connect device (all knobs work there, the pads show the cue colours) and switch the other one off.
-Only if NI's Z2 software (Controller Editor) is installed on the computer next to djay and the pads flash orange:
+3. Quick start: "Quick start.png". Controls: "Controls djay.png". Pads and FLUX: "Guide pad layers.png".
+New in version 9 (needs djay 6): FLUX switches a pre-trigger layer for the pads per deck (pre-trigger cue,
+Neural Mix stems via pre-trigger, pre-align), layer 4 with sections (TrackSense) and Phrase Sync, SHIFT+FLUX = slip,
+SHIFT+SNAP Automix, SHIFT+QUANT Crossfader FX, SHIFT+SETTINGS Transition Now, SHIFT+REL/INTL Filter FX.
+PHONES, CUE MIX, MASTER and BOOTH are now only controlled by the Z2 itself (before, they were controlled twice).
+With djay 5 the previous functions keep working, the new ones don't. Version 8: cue colours, level meters A/B.
+On a computer with NI's Z2 software installed, the Z2 shows up twice as a MIDI device: use the mapping only on
+"Traktor Kontrol Z2", not on "Traktor Kontrol Z2 MIDI" (no mapping there).
+Only if NI's Z2 software (Controller Editor) is installed on the computer next to djay and the LEDs flash orange:
 import "DJ Pro Clean Off.nckz2" in the Controller Editor (File -> Import...) and select it for the Z2.
 
 Unofficial community project, not affiliated with Native Instruments or Algoriddim, no warranty.
@@ -120,15 +130,16 @@ def pack(name, items):
 
 
 os.makedirs(OUT, exist_ok=True)
-GUIDES = [(G + "z2_ebenen.png", "Anleitung Pad-Ebenen.png"), (G + "z2_ebenen_en.png", "Guide pad layers.png")]
-pack("Z2-ReConnect-0.9.0-beta3-Windows",
+GUIDES = [(G + "z2_schnellstart.png", "Schnellstart.png"), (G + "z2_schnellstart_en.png", "Quick start.png"),
+          (G + "z2_ebenen.png", "Anleitung Pad-Ebenen.png"), (G + "z2_ebenen_en.png", "Guide pad layers.png")]
+pack("Z2-ReConnect-0.9.0-beta4-Windows",
      [("dist_win/Z2-ReConnect-Installer.exe", "Z2-ReConnect-Installer.exe")] + GUIDES +
      [(WIN_README.replace("\n", "\r\n").encode("utf-8-sig"), "LIES MICH - READ ME.txt"),
       ("../rescue/THIRD_PARTY_NOTICES.txt" if os.path.isfile("../rescue/THIRD_PARTY_NOTICES.txt")
        else "../Z2-ReConnect-GitHub/rescue/THIRD_PARTY_NOTICES.txt", "THIRD_PARTY_NOTICES.txt")])
-shutil.copyfile("dist_mac/Z2-ReConnect-0.9.0-beta3-Mac.zip", os.path.join(OUT, "Z2-ReConnect-0.9.0-beta3-Mac.zip"))
-print(os.path.join(OUT, "Z2-ReConnect-0.9.0-beta3-Mac.zip"), "kopiert")
-pack("Z2-ReConnect-djay-Mapping-v8",
+shutil.copyfile("dist_mac/Z2-ReConnect-0.9.0-beta4-Mac.zip", os.path.join(OUT, "Z2-ReConnect-0.9.0-beta4-Mac.zip"))
+print(os.path.join(OUT, "Z2-ReConnect-0.9.0-beta4-Mac.zip"), "kopiert")
+pack("Z2-ReConnect-djay-Mapping-v9",
      [("../djay/Traktor Kontrol Z2.djayMidiMapping", "Traktor Kontrol Z2.djayMidiMapping"),
       ("../djay/controller-editor/DJ Pro Clean Off.nckz2", "DJ Pro Clean Off.nckz2"),
       (G + "z2_djay_mapping.png", "Belegung djay.png"), (G + "z2_djay_mapping_en.png", "Controls djay.png")] + GUIDES +

@@ -1,5 +1,7 @@
 """Erzeugt das djay-Mapping fuer den Z2 mit Z2-Re:Connect.
-Belegung: djay/Belegung.md (djay mischt, 4 Decks, ohne Bedingungen).
+Belegung: djay/Belegung.md (djay mischt, 4 Decks). Ab Version 9 (djay 6): FLUX schaltet je Deck eine
+Pre-Trigger-Ebene ueber djay-Modifier (modifier4 / modifier5, Bedingungen im Mapping), dazu TrackSense-Abschnitte,
+Phrase Sync, Magic Cue Points, Crossfader FX, Filter FX und Automix.
 
   python make_mapping.py              -> Traktor Kontrol Z2.djayMidiMapping
   python make_mapping.py --cuepoint   -> farbtest/Traktor Kontrol Z2 (CuePoint).djayMidiMapping: gleiche Belegung,
@@ -8,11 +10,12 @@ Belegung: djay/Belegung.md (djay mischt, 4 Decks, ohne Bedingungen).
 import plistlib, os, sys
 CUEPOINT = "--cuepoint" in sys.argv
 C = []
-def note(kp, n, shift=False, led=True, out=None, midiChannel=0, **kw):
+def note(kp, n, shift=False, led=True, out=None, midiChannel=0, cond=None, **kw):
     d = dict(keyPath=kp, midiChannel=midiChannel, midiData=n, midiMessageType=1, **kw)
     if out is not None: d["output"] = out
     elif led: d["output"] = {}
     if shift: d["modifier"] = True
+    if cond: d["condition"] = cond
     C.append(d)
 def cc(kp, n, shift=False, **kw):
     d = dict(keyPath=kp, midiChannel=0, midiData=n, midiMessageType=3, **kw)
@@ -29,17 +32,19 @@ cc("musicLibrary.sourceRotary", 16, True, controlType="rotary")
 note("musicLibrary.toggleLibrarySource", 43, led=False)                 # BROWSE druecken
 note("musicLibrary.libraryBack", 43, True, led=False)
 note("musicLibrary.toggleLibraryVisible", 38)                           # SNAP
+note("application.automix", 38, True)                                   # SHIFT+SNAP: Automix an/aus
 note("application.viewModeNext", 39, led=False)                         # SETTINGS
+note("mixer.crossfadeFXTransition", 39, True, led=False)                # SHIFT+SETTINGS: Transition Now
 note("application.quantizeToggle", 40)                                  # QUANT
+note("mixer.crossfadeFXToggle", 40, True)                               # SHIFT+QUANT: Crossfader FX an/aus
 
 # Mixer (djay mischt)
 cc("mixer.crossfade", 114)
 cc("mixer.crossfadeStyle", 115)                                         # XF-Kurve
 note("mixer.midiHamsterSwitchToggle", 83, led=False)                    # XF-Reverse (LED kommt mit FW)
-cc("mixer.monitorLevel", 22)                                            # Kopfhoerer
-cc("mixer.monitorMix", 23)                                              # Cue Mix
-cc("mixer.masterLevel", 24)
-cc("mixer.boothLevel", 25)
+# PHONES (CC 22), CUE MIX (CC 23), MASTER (CC 24) und BOOTH (CC 25) regelt der Z2 selbst. Zusaetzlich auf djays
+# Regler gelegt wurde doppelt geregelt (am Geraet geprueft 08.12.2026: auf 12 Uhr stand djay schon auf Maximum,
+# zugedreht ging djay mit auf 0). Deshalb sind sie im Mapping nicht belegt.
 cc("microphone.level", 20)                                              # Mic/Aux Vol
 cc("microphone.echoDuration", 21)                                       # Mic/Aux Tone
 note("microphone.active", 52)                                           # MIC
@@ -56,8 +61,16 @@ for t, gain, hi, mid, low, flt, fader, cue, load, rel, sync, flux, loopb, loope,
     note("mixer.monitorActive%d" % t, cue); note("mixer.monitorActive%d" % (t + 2), cue, True)
     note("musicLibrary.load%d" % t, load, led=False); note("musicLibrary.load%d" % (t + 2), load, True, led=False)
     note(T + "toggleControlMode", rel)                                  # REL/INTL = DVS an/aus
+    note(T + "filterFXSelectNext", rel, True, led=False)                # SHIFT+REL/INTL: Filter FX weiter
     note(T + "bpmSync", sync); note(T + "turntableIsSyncMaster", sync, True)
-    note(T + "deckSlipToggle", flux)                                    # FLUX
+    # FLUX: Pre-Trigger-Ebene des Decks an/aus (kurz = umschalten, halten = nur solange gedrueckt).
+    # Der Modifier (Deck 1: modifier4, Deck 2: modifier5) lebt in djay; die Pads fragen sie per Bedingung ab. Slip liegt auf SHIFT+FLUX.
+    FX = "modifier%d" % (t + 3)
+    # buttonMode "toggle": djay rastet den Wert bei jedem Druck um (ohne: nur solange gedrueckt). Die FLUX-LED zeigt den Modifier.
+    note("application.modifierValueToggle", flux, out=dict(keyPath="modifierState." + FX), buttonMode="toggle",
+         actionParameter=FX, actionParameter2=1, actionParameter3=0)
+    note(T + "deckSlipToggle", flux, True, led=False)                    # LED gehoert der Pre-Trigger-Ebene
+    ON, OFF = FX + " == 1", FX + " == 0"
     note(T + "autoLoopOnOff", loopb); note(T + "reloop", loopb, True, led=False)
     cc(T + "autoLoopDurationRotary", loope, controlType="rotary")
     cc(T + "autoLoopMoveRotary", loope, True, controlType="rotary")
@@ -69,15 +82,29 @@ for t, gain, hi, mid, low, flt, fader, cue, load, rel, sync, flux, loopb, loope,
     # Die LED-Rueckmeldung kommt als gleiche Note auf gleichem Kanal zurueck (output {}); die Firmware
     # merkt sie sich je Ebene und zeigt sie in der Ebenenfarbe (1 blau, 2 lila, 3 gelb, 4 weiss).
     # Cue 1-8 = cueOrJumpIfAlreadySet1..8 ("Start CUE" ist ein eigener Punkt und wird nicht benutzt).
+    # Mit FLUX (Variable an) liegen auf denselben Pads die Pre-Trigger-Funktionen von djay 6: sie wirken am Ende
+    # des laufenden Abschnitts (TrackSense). SHIFT ist unabhaengig von FLUX.
+    # Ihre LEDs zeigen weiter den Cue bzw. die Spur (output keyPath), sonst leuchten alle Pads voll.
+    SEC = ("jumpToPreviousSongSegment", "jumpToNextSongSegment", "phraseSync", "autoLoopSegmentBeatInterval")
+    SEC_SHIFT = ("skipBackwardSegment", "skipForwardSegment", "toggleMagicCuePoints", "playPauseScheduled")
     for i in range(4):
         CUE = T + ("cueOrJumpIfAlreadySetCuePoint%d" if CUEPOINT else "cueOrJumpIfAlreadySet%d")
-        note(CUE % (1 + i), pad0 + i)                                             # Ebene 1: Cue 1-4
+        note(CUE % (1 + i), pad0 + i, cond=OFF)                                   # Ebene 1: Cue 1-4
+        note(T + "scheduleCuePointCuePoint%d" % (1 + i), pad0 + i, cond=ON, out=dict(keyPath=CUE % (1 + i)))      #   mit FLUX: Pre-Trigger Cue 1-4
         note(T + "clearCuePoint%d" % (1 + i), pad0 + i, True, led=False)
-        note(CUE % (5 + i), pad0 + i, midiChannel=3)                              # Ebene 2: Cue 5-8
+        note(CUE % (5 + i), pad0 + i, midiChannel=3, cond=OFF)                    # Ebene 2: Cue 5-8
+        note(T + "scheduleCuePointCuePoint%d" % (5 + i), pad0 + i, midiChannel=3, cond=ON, out=dict(keyPath=CUE % (5 + i)))
         note(T + "clearCuePoint%d" % (5 + i), pad0 + i, True, led=False, midiChannel=3)
         # Ebene 3: Neural Mix, Pad 1 Vocals, 2 Melodie (Harmonic), 3 Bass, 4 Drums
-        note(T + "unmixerFourTrackChannel%dActive" % (4 - i), pad0 + i, midiChannel=4)
-        # Ebene 4 (Kanal 6): frei
+        st = 4 - i
+        note(T + "unmixerFourTrackChannel%dActive" % st, pad0 + i, midiChannel=4, cond=OFF)
+        note(T + "unmixerFourTrackChannel%dScheduleActive" % st, pad0 + i, midiChannel=4, cond=ON,
+             out=dict(keyPath=T + "unmixerFourTrackChannel%dActive" % st))
+        note(T + "unmixerFourTrackChannel%dSoloExclusive" % st, pad0 + i, True, midiChannel=4)
+        # Ebene 4 (Kanal 6): TrackSense-Abschnitte; mit FLUX: Pre-Align Cue 1-4
+        note(T + SEC[i], pad0 + i, midiChannel=5, cond=OFF)
+        note(T + "phraseAlignCuePointCuePoint%d" % (1 + i), pad0 + i, midiChannel=5, cond=ON, out=dict(keyPath=CUE % (1 + i)))
+        note(T + SEC_SHIFT[i], pad0 + i, True, midiChannel=5)
 
 # Cue-Farben (Firmware Stand 5): djay schickt fuer einen gesetzten Cue den Wert padColorsActive[Farbe],
 # sonst padColorOff. Die Firmware liest Velocity 1-16 als Palettenfarbe (voll), 17-32 als dieselbe Farbe gedimmt:
@@ -97,7 +124,7 @@ OUTPUTS = [dict(controlType="control", keyPath="turntable%d.monoMeter" % (1 + i)
 
 m = dict(USBID=(0x17CC << 16) | 0x1130, endpointName="Traktor Kontrol Z2",
          uuid="7A2C0D5E-5B1F-4E0A-9C1D-2F6B8E3A41A3" if CUEPOINT else "7A2C0D5E-5B1F-4E0A-9C1D-2F6B8E3A41A2",
-         schemeVersion=1, version=8,
+         schemeVersion=1, version=9,
          audioConfiguration=dict(mixerMode=1, externalModeTurntableOutputChannels=[0, 2],
                                  inputTurntableChannelOffsets=[0, 2]),
          controls=C, outputs=OUTPUTS, userInfo=USER_INFO)
