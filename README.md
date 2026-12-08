@@ -13,7 +13,7 @@ For example with djay Pro (4 decks, DVS), with four pad layers per deck, cue col
 | Device | Status |
 |---|---|
 | iPad, iPhone (djay Pro) | **tested** |
-| Mac (djay Pro) | **works** (reported by a tester). With NI's Z2 software installed, see the Mac notes below. |
+| Mac (djay Pro) | **works** (reported by a tester), no matter whether the firmware was installed with Windows or Mac. With NI's Z2 software installed, see the Mac notes below. |
 | Android, Linux | should work: the Z2 then reports itself as a standard USB device (USB Audio Class 2.0 + USB-MIDI). **Not tested yet.** On some Android devices only stereo may reach the apps; the device must support USB host (OTG). Feedback welcome. |
 
 *[Deutsche Version weiter unten](#deutsch)*
@@ -46,6 +46,12 @@ nothing):
 | **51** (factory firmware of the later board "REV 8") | proven on several units | not possible, please use Windows |
 | **30** (factory firmware of early units) | proven; needs the file of NI's Device Updater (1.2.0 or 1.7.0) in your Downloads folder | not possible, please use Windows |
 | other | refused, nothing is written | refused |
+
+> [!NOTE]
+> **This table is only about the installer, i.e. the computer you install with, not about where the Z2 works
+> afterwards.** The firmware is stored in the Z2 itself. A Z2 installed with Windows works on a Mac, iPad and iPhone
+> exactly the same as one installed with the Mac installer. If your Z2 has firmware 51 or 30 and you only use a Mac,
+> borrow a Windows PC once for the installation, then use the Z2 on your Mac.
 
 On factory firmware 51 and 30 the installer first writes a small **bridge firmware** (own code) into the update slot and
 then Z2-Re:Connect through it. The factory firmware is never touched. On 51 it builds Z2-Re:Connect from the factory
@@ -123,7 +129,7 @@ Zum Beispiel mit djay Pro (4 Decks, DVS), mit vier Pad-Ebenen pro Deck, Cue-Farb
 | Gerät | Stand |
 |---|---|
 | iPad, iPhone (djay Pro) | **getestet** |
-| Mac (djay Pro) | **funktioniert** (Rückmeldung eines Testers). Mit installierter NI-Software für den Z2: siehe Mac-Hinweise unten. |
+| Mac (djay Pro) | **funktioniert** (Rückmeldung eines Testers), egal ob die Firmware mit Windows oder Mac installiert wurde. Mit installierter NI-Software für den Z2: siehe Mac-Hinweise unten. |
 | Android, Linux | sollte gehen: Der Z2 meldet sich dann als Standard-USB-Gerät (USB Audio Class 2.0 + USB-MIDI). **Noch nicht getestet.** Bei manchen Android-Geräten kommt eventuell nur Stereo bei den Apps an; das Gerät muss USB-Host (OTG) können. Rückmeldungen erwünscht. |
 
 ![Vier Ebenen pro Pad-Reihe](grafik/z2_ebenen.png)
@@ -154,6 +160,12 @@ nichts):
 | **51** (Werks-Firmware der neueren Platine „REV 8“) | an mehreren Geräten erprobt | nicht möglich, bitte Windows benutzen |
 | **30** (Werks-Firmware früher Geräte) | erprobt; braucht die Datei von NIs Device Updater (1.2.0 oder 1.7.0) im Ordner Downloads | nicht möglich, bitte Windows benutzen |
 | andere | wird abgelehnt, es wird nichts geschrieben | wird abgelehnt |
+
+> [!NOTE]
+> **Diese Tabelle betrifft nur den Installer, also den Rechner, mit dem du installierst, und nicht, wo der Z2 danach
+> läuft.** Die Firmware steckt im Z2 selbst. Ein mit Windows installierter Z2 funktioniert am Mac, iPad und iPhone genauso
+> wie einer, der mit dem Mac-Installer installiert wurde. Hat dein Z2 Firmware 51 oder 30 und du nutzt nur einen Mac,
+> leih dir für die Installation einmal einen Windows-PC und nutze den Z2 danach an deinem Mac.
 
 Bei Werks-Firmware 51 und 30 schreibt der Installer zuerst eine kleine **Bridge-Firmware** (eigener Code) in den
 Update-Platz und darüber dann Z2-Re:Connect. Die Werks-Firmware wird nie angefasst. Bei 51 baut er Z2-Re:Connect aus
