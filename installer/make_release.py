@@ -77,7 +77,7 @@ Braucht einen Z2 mit der Firmware Z² Re:Connect 0.9.0 Beta 2 oder neuer.
    Am Mischpult die beiden oberen TRAKTOR-Tasten (A und B) einschalten, sie leuchten dann orange.
    Danach DVS mit REL / INTL einschalten.
 3. Schnellstart: "Schnellstart.png". Belegung: "Belegung djay.png". Pads und FLUX: "Anleitung Pad-Ebenen.png".
-Neu in Version 9 (braucht djay 6): FLUX schaltet je Deck eine Pre-Trigger-Ebene für die Pads (Pre-Trigger Cue,
+Neu in Version 9 (braucht djay 6): FLUX gehalten schaltet je Deck eine Pre-Trigger-Ebene für die Pads (Pre-Trigger Cue,
 Neural-Mix-Spuren per Pre-Trigger, Pre-Align), Ebene 4 mit Abschnitten (TrackSense) und Phrase Sync, SHIFT+FLUX = Slip,
 SHIFT+SNAP Automix, SHIFT+QUANT Crossfader FX, SHIFT+SETTINGS Transition Now, SHIFT+REL/INTL Filter FX.
 PHONES, CUE MIX, MASTER und BOOTH regelt nur noch der Z2 selbst (vorher wurde doppelt geregelt).
@@ -99,7 +99,7 @@ Needs a Z2 running the Z² Re:Connect firmware 0.9.0 Beta 2 or newer.
    On the mixer, switch on the two TRAKTOR buttons at the top (A and B); they then light orange.
    Then switch DVS on with REL / INTL.
 3. Quick start: "Quick start.png". Controls: "Controls djay.png". Pads and FLUX: "Guide pad layers.png".
-New in version 9 (needs djay 6): FLUX switches a pre-trigger layer for the pads per deck (pre-trigger cue,
+New in version 9 (needs djay 6): holding FLUX switches a pre-trigger layer for the pads per deck (pre-trigger cue,
 Neural Mix stems via pre-trigger, pre-align), layer 4 with sections (TrackSense) and Phrase Sync, SHIFT+FLUX = slip,
 SHIFT+SNAP Automix, SHIFT+QUANT Crossfader FX, SHIFT+SETTINGS Transition Now, SHIFT+REL/INTL Filter FX.
 PHONES, CUE MIX, MASTER and BOOTH are now only controlled by the Z2 itself (before, they were controlled twice).

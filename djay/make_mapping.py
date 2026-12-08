@@ -1,5 +1,5 @@
 """Erzeugt das djay-Mapping fuer den Z2 mit Z2-Re:Connect.
-Belegung: djay/Belegung.md (djay mischt, 4 Decks). Ab Version 9 (djay 6): FLUX schaltet je Deck eine
+Belegung: djay/Belegung.md (djay mischt, 4 Decks). Ab Version 9 (djay 6): FLUX (gehalten) schaltet je Deck eine
 Pre-Trigger-Ebene ueber djay-Modifier (modifier4 / modifier5, Bedingungen im Mapping), dazu TrackSense-Abschnitte,
 Phrase Sync, Magic Cue Points, Crossfader FX, Filter FX und Automix.
 
@@ -63,11 +63,12 @@ for t, gain, hi, mid, low, flt, fader, cue, load, rel, sync, flux, loopb, loope,
     note(T + "toggleControlMode", rel)                                  # REL/INTL = DVS an/aus
     note(T + "filterFXSelectNext", rel, True, led=False)                # SHIFT+REL/INTL: Filter FX weiter
     note(T + "bpmSync", sync); note(T + "turntableIsSyncMaster", sync, True)
-    # FLUX: Pre-Trigger-Ebene des Decks an/aus (kurz = umschalten, halten = nur solange gedrueckt).
+    # FLUX: Pre-Trigger-Ebene des Decks, solange FLUX gehalten wird (wie SHIFT). Beim Loslassen sind die Pads wieder
+    # normale Cues. Einrasten (buttonMode "toggle") war unuebersichtlich, Rueckmeldung eines Testers 08.12.2026.
     # Der Modifier (Deck 1: modifier4, Deck 2: modifier5) lebt in djay; die Pads fragen sie per Bedingung ab. Slip liegt auf SHIFT+FLUX.
     FX = "modifier%d" % (t + 3)
-    # buttonMode "toggle": djay rastet den Wert bei jedem Druck um (ohne: nur solange gedrueckt). Die FLUX-LED zeigt den Modifier.
-    note("application.modifierValueToggle", flux, out=dict(keyPath="modifierState." + FX), buttonMode="toggle",
+    # Ohne buttonMode setzt djay den Wert beim Druecken auf 1 und beim Loslassen auf 0. Die FLUX-LED zeigt den Modifier.
+    note("application.modifierValueToggle", flux, out=dict(keyPath="modifierState." + FX),
          actionParameter=FX, actionParameter2=1, actionParameter3=0)
     note(T + "deckSlipToggle", flux, True, led=False)                    # LED gehoert der Pre-Trigger-Ebene
     ON, OFF = FX + " == 1", FX + " == 0"

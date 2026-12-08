@@ -412,8 +412,6 @@
 			<integer>66</integer>
 			<key>midiMessageType</key>
 			<integer>1</integer>
-			<key>buttonMode</key>
-			<string>toggle</string>
 			<key>actionParameter</key>
 			<string>modifier4</string>
 			<key>actionParameter2</key>
@@ -1415,8 +1413,6 @@
 			<integer>75</integer>
 			<key>midiMessageType</key>
 			<integer>1</integer>
-			<key>buttonMode</key>
-			<string>toggle</string>
 			<key>actionParameter</key>
 			<string>modifier5</string>
 			<key>actionParameter2</key>

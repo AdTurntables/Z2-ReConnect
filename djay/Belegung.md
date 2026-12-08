@@ -54,7 +54,7 @@ mit REL / INTL einschalten.
 |---|---|---|---|
 | REL/INTL A / B | Note 48 / 49 | Deck 1 / 2: DVS an/aus (Steuermodus) | nächster Filter FX |
 | SYNC A / B | Note 50 / 51 | Deck 1 / 2: Sync | Sync-Master |
-| FLUX A / B | Note 66 / 75 | Deck 1 / 2: Pre-Trigger-Ebene an/aus (FLUX leuchtet = an) | Slip-Modus |
+| FLUX A / B | Note 66 / 75 | Deck 1 / 2: FLUX halten = Pre-Trigger-Ebene (leuchtet, solange gedrückt) | Slip-Modus |
 | LOOP A / B drehen | CC 17 / 18 (rel.) | Deck 1 / 2: Loop-Länge | Loop verschieben |
 | LOOP A / B drücken | Note 58 / 81 | Deck 1 / 2: Auto-Loop an/aus | Reloop |
 
@@ -75,7 +75,7 @@ mit REL / INTL einschalten.
 | Pads links | Note 62–65 | |
 | Pads rechts | Note 71–74 | |
 
-| Ebene | DECK A/B | DECK C/D | Pads 1–4 | mit FLUX (leuchtet) | mit SHIFT |
+| Ebene | DECK A/B | DECK C/D | Pads 1–4 | FLUX gehalten | mit SHIFT |
 |---|---|---|---|---|---|
 | 1 | aus | aus | Cue-Punkte 1–4 (Kanal 1) | Pre-Trigger Cue 1–4 | Cue löschen |
 | 2 | an | aus | Cue-Punkte 5–8 (Kanal 4) | Pre-Trigger Cue 5–8 | Cue löschen |
@@ -84,7 +84,8 @@ mit REL / INTL einschalten.
 
 Die Ebenen schaltet die Firmware selbst. Pad-Farbe je Ebene: 1 blau, 2 lila, 3 gelb, 4 weiß.
 
-**FLUX** schaltet für sein Deck eine zweite Belegung der Pads ein (djay-Modifier 4 für Deck 1, 5 für Deck 2). Pre-Trigger
+**FLUX halten** schaltet für sein Deck eine zweite Belegung der Pads ein (djay-Modifier 4 für Deck 1, 5 für Deck 2), wie
+SHIFT: FLUX gedrückt halten, Pad drücken, loslassen. Danach sind die Pads wieder normale Cues. Pre-Trigger
 und Pre-Align führen die Aktion nicht sofort aus, sondern am Ende des laufenden Abschnitts bzw. passend zur Phrase
 (TrackSense in djay 6). Die Pads zeigen dabei weiter die Cue-Farben. SHIFT wirkt unabhängig von FLUX.
 
