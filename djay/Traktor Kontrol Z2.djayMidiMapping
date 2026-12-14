@@ -11,7 +11,7 @@
 	<key>schemeVersion</key>
 	<integer>1</integer>
 	<key>version</key>
-	<integer>9</integer>
+	<integer>10</integer>
 	<key>audioConfiguration</key>
 	<dict>
 		<key>mixerMode</key>
@@ -192,6 +192,16 @@
 			<integer>83</integer>
 			<key>midiMessageType</key>
 			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>keyPath</key>
+			<string>mixer.monitorMix</string>
+			<key>midiChannel</key>
+			<integer>0</integer>
+			<key>midiData</key>
+			<integer>23</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
 		</dict>
 		<dict>
 			<key>keyPath</key>

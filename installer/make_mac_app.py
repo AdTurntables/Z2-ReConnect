@@ -1,6 +1,6 @@
 """Baut die eigenstaendige Mac-App (ohne Python- oder Internet-Voraussetzung) als ZIP – laeuft unter Windows.
 
-Ergebnis: dist_mac/Z2-ReConnect-0.9.0-beta4-Mac.zip mit
+Ergebnis: dist_mac/Z2-ReConnect-0.9.0-beta5-Mac.zip mit
   "Z2 ReConnect Installer.app"   – enthaelt Python 3.12 (Apple Silicon + Intel), tkinter, pyusb und libusb
   Schnellstart + Pad-Ebenen (DE/EN) – Bilder; das djay-Mapping ist ein eigenes Paket (make_release.py)
   LIES MICH - READ ME (Mac).txt
@@ -14,7 +14,7 @@ import hashlib, io, os, struct, tarfile, urllib.request, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
-NAME = "Z2-ReConnect-0.9.0-beta4-Mac"
+NAME = "Z2-ReConnect-0.9.0-beta5-Mac"
 APP = NAME + "/Z2 ReConnect Installer.app/Contents"
 DATE = (2026, 12, 3, 0, 0, 0)
 PBS = "https://github.com/astral-sh/python-build-standalone/releases/download/20261110/"
@@ -72,13 +72,14 @@ PLIST = """<?xml version="1.0" encoding="UTF-8"?>
 </plist>
 """
 
-README = """Z² Re:Connect 0.9.0 Beta 4 – macOS
+README = """Z² Re:Connect 0.9.0 Beta 5 – macOS
 ==================================
 
 DEUTSCH
-Neu in Beta 4: Mic/AUX bleibt im Master hörbar, auch wenn djay läuft (bisher verstummte der AUX-Eingang bis
-zum Neustart des Z2). Die Master-Pegelanzeige zeigt erst kurz vor der Übersteuerung rot (bisher viel zu früh).
-Ein Z2 mit Beta 2 oder Beta 3 wird einfach aktualisiert.
+Neu in Beta 5: Kopfhörer im DVS-Betrieb. Ist eine TRAKTOR-Taste an, gibt der Z2 nur noch djays Kopfhörersignal aus
+und mischt den Master nicht mehr selbst dazu (bisher war der Master doppelt im Kopfhörer und schon auf 12 Uhr sehr
+laut). CUE MIX steuert dann djays Kopfhörer-Mix (djay-Mapping Version 10).
+Ein Z2 mit Beta 2, 3 oder 4 wird einfach aktualisiert.
 Alles ist enthalten – es muss nichts zusätzlich installiert oder heruntergeladen werden.
 1. ZIP entpacken, Z2 mit Netzteil per USB anschließen.
 2. "Z2 ReConnect Installer" doppelklicken (am besten vorher in den Ordner "Programme" ziehen).
@@ -88,7 +89,7 @@ Alles ist enthalten – es muss nichts zusätzlich installiert oder heruntergela
    - Ältere macOS-Versionen: Rechtsklick auf die App -> Öffnen -> Öffnen.
    Das ist nur beim ersten Start nötig.
 4. Fragt macOS nach Zugriff auf den Ordner "Dokumente": erlauben (dort landet das Backup).
-Das passende djay-Mapping (Version 9, für djay 6) gibt es als eigenes Paket "Z2-ReConnect-djay-Mapping".
+Das passende djay-Mapping (Version 10, für djay 6) gibt es als eigenes Paket "Z2-ReConnect-djay-Mapping".
 Die macOS-Version ist experimentell und noch ungetestet. Wenn möglich, bitte unter Windows installieren.
 Z2 mit Werks-Firmware 30 oder 51 (noch nie mit Firmware 42 aktualisiert): bitte den Windows-Installer
 benutzen, die Mac-App schreibt auf diesen Geräten nichts. Bei Werks-Firmware 51 NIE NIs Updater-Programm benutzen.
@@ -99,9 +100,10 @@ Mapping-Paket im Controller Editor importieren.
 Bei Problemen hilft die Protokolldatei: ~/Library/Logs/Z2-ReConnect-Installer.log
 
 ENGLISH
-New in Beta 4: Mic/AUX stays audible in the master while djay is running (until now the AUX input went silent
-until the Z2 was restarted). The master level meter only turns red close to clipping (until now far too early).
-A Z2 running Beta 2 or Beta 3 is simply updated.
+New in Beta 5: headphones in DVS mode. While a TRAKTOR button is on, the Z2 only outputs djay's headphone signal
+and no longer adds the master itself (until now the master was in the headphones twice and very loud at 12 o'clock).
+CUE MIX then controls djay's headphone mix (djay mapping version 10).
+A Z2 running Beta 2, 3 or 4 is simply updated.
 Everything is included – nothing else needs to be installed or downloaded.
 1. Unzip, connect the Z2 (with power supply) via USB.
 2. Double-click "Z2 ReConnect Installer" (ideally move it to "Applications" first).
@@ -111,7 +113,7 @@ Everything is included – nothing else needs to be installed or downloaded.
    - Older macOS: right-click the app -> Open -> Open.
    This is only needed the first time.
 4. If macOS asks for access to your "Documents" folder: allow it (the backup is saved there).
-The matching djay mapping (version 9, for djay 6) comes as a separate package, "Z2-ReConnect-djay-Mapping".
+The matching djay mapping (version 10, for djay 6) comes as a separate package, "Z2-ReConnect-djay-Mapping".
 The macOS version is experimental and not tested yet. If possible, install on Windows.
 Z2 with factory firmware 30 or 51 (never updated to firmware 42): please use the Windows installer;
 the Mac app writes nothing on these units. On factory firmware 51 NEVER use NI's updater program.

@@ -50,7 +50,16 @@ Die Einstellungen (Datensätze mit Kennung 0x11300001) liegen hinter dem Suchfen
 7. **Master-Pegelanzeige (ab Beta 4, Kern 0):** NI hebt den Master-Pegel für die LED-Stufen um +9 dB an (Faktor 2,818
    in 8.24 im Konstantenbereich von Kern 0, einmal geladen). Mit djay war die Anzeige bei MASTER auf 12 Uhr schon ab
    etwa −18 dBFS rot und ab −12 dBFS ganz rot. Der Faktor ist jetzt 0,708 (−3 dB), die Anzeige also 12 dB später;
-   am Gerät mit Testtönen geprüft. Sonst ändert sich in Kern 0 nichts.
+   am Gerät mit Testtönen geprüft.
+8. **Kopfhörer im DVS-Betrieb (ab Beta 5, Kern 0):** NIs Cue-Mix (`cuexf`) ist kein echtes Überblenden: Zwischen etwa
+   12 % und 88 % des Reglerwegs liegen Cue-Bus (USB 3/4 + Cue-Sends) und Main-Bus (mit USB 1/2, +5 dB) beide voll am
+   Kopfhörer. Weil djay seinen Master-Anteil schon auf USB 3/4 mischt, war der Master doppelt im Kopfhörer. Der Aufruf
+   von NIs Crossfade im Mixer-Prozess (42: 0x1743a, 51: 0x17466) zeigt jetzt auf eine eigene Routine von 32 Byte in
+   einer Lücke aus Füllbytes (42: 0x1a308, 51: 0x1a334, Quelle `firmware/tile0_cue/cue_cave.S`). Sie liest, ob eine
+   TRAKTOR-Taste ihren Kanal stumm schaltet (`out_gain` gain2 = 0 bei Mixer+0x78 / +0x300, von NIs Code gepflegt).
+   Wenn ja, kopiert sie den Cue-Bus unverändert in den Kopfhörerweg; wenn nein, springt sie in NIs Crossfade wie
+   bisher. Im Simulator gegen NIs Funktion geprüft (beide Tasten aus: bitgleich), am Gerät erprobt (Macronix-Variante).
+   Sonst ändert sich in Kern 0 nichts; das Abbild behält seine Größe.
 
 ## Adressen (Kern 1)
 | Größe | Firmware 42 | Firmware 51 |

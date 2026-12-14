@@ -42,9 +42,12 @@ note("mixer.crossfadeFXToggle", 40, True)                               # SHIFT+
 cc("mixer.crossfade", 114)
 cc("mixer.crossfadeStyle", 115)                                         # XF-Kurve
 note("mixer.midiHamsterSwitchToggle", 83, led=False)                    # XF-Reverse (LED kommt mit FW)
-# PHONES (CC 22), CUE MIX (CC 23), MASTER (CC 24) und BOOTH (CC 25) regelt der Z2 selbst. Zusaetzlich auf djays
-# Regler gelegt wurde doppelt geregelt (am Geraet geprueft 08.12.2026: auf 12 Uhr stand djay schon auf Maximum,
-# zugedreht ging djay mit auf 0). Deshalb sind sie im Mapping nicht belegt.
+# PHONES (CC 22), MASTER (CC 24) und BOOTH (CC 25) regelt der Z2 selbst. Zusaetzlich auf djays Regler gelegt wurde
+# doppelt geregelt (am Geraet geprueft 08.12.2026), deshalb sind sie nicht belegt.
+# CUE MIX (CC 23), ab Version 10: steuert djays Kopfhoerer-Mix. Das braucht die Firmware ab 0.9.0 Beta 5: Dort gibt
+# der Z2 bei eingeschalteter TRAKTOR-Taste nur djays Kopfhoerersignal (USB 3/4) aus und mischt selbst nichts dazu.
+# Mit aelterer Firmware mischt der Z2 den Master zusaetzlich dazu (dann Mapping Version 9 nehmen).
+cc("mixer.monitorMix", 23)                                              # Cue Mix -> djays Kopfhoerer-Mix
 cc("microphone.level", 20)                                              # Mic/Aux Vol
 cc("microphone.echoDuration", 21)                                       # Mic/Aux Tone
 note("microphone.active", 52)                                           # MIC
@@ -125,7 +128,7 @@ OUTPUTS = [dict(controlType="control", keyPath="turntable%d.monoMeter" % (1 + i)
 
 m = dict(USBID=(0x17CC << 16) | 0x1130, endpointName="Traktor Kontrol Z2",
          uuid="7A2C0D5E-5B1F-4E0A-9C1D-2F6B8E3A41A3" if CUEPOINT else "7A2C0D5E-5B1F-4E0A-9C1D-2F6B8E3A41A2",
-         schemeVersion=1, version=9,
+         schemeVersion=1, version=10,
          audioConfiguration=dict(mixerMode=1, externalModeTurntableOutputChannels=[0, 2],
                                  inputTurntableChannelOffsets=[0, 2]),
          controls=C, outputs=OUTPUTS, userInfo=USER_INFO)

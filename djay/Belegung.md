@@ -1,6 +1,7 @@
 # Z2-Belegung in djay (iPad, 4 Decks, djay mischt)
 
-Belegung des djay-Mappings (Version 9). MIDI-Kanal 1, wenn nicht anders angegeben. Version 9 braucht **djay 6**:
+Belegung des djay-Mappings (Version 10). MIDI-Kanal 1, wenn nicht anders angegeben. Version 10 braucht die Firmware
+**0.9.0 Beta 5 oder neuer** (wegen CUE MIX, siehe unten) und **djay 6**:
 Pre-Trigger, Pre-Align, Abschnitte (TrackSense), Crossfader FX und Filter FX gibt es erst dort. Die Nummern stimmen mit der Tabelle in [`firmware/README.md`](../firmware/README.md) überein.
 
 ## Audio-Einstellungen in djay (nötig für DVS)
@@ -30,7 +31,7 @@ mit REL / INTL einschalten.
 | XF-Reverse | Note 83 | Hamster-Schalter umschalten | |
 | CUE A / B | Note 46 / 47 | Deck 1 / 2: Vorhören | Deck 3 / 4: Vorhören |
 | Kopfhörer | CC 22 | nicht belegt: regelt der Z2 selbst | |
-| Cue Mix | CC 23 | nicht belegt: regelt der Z2 selbst | |
+| Cue Mix | CC 23 | djays Kopfhörer-Mix (Cue / Master) | |
 | Master | CC 24 | nicht belegt: regelt der Z2 selbst | |
 | Booth | CC 25 | nicht belegt: regelt der Z2 selbst | |
 | Mic/Aux Vol | CC 20 | Mikrofon: Lautstärke | |
@@ -89,9 +90,15 @@ SHIFT: FLUX gedrückt halten, Pad drücken, loslassen. Danach sind die Pads wied
 und Pre-Align führen die Aktion nicht sofort aus, sondern am Ende des laufenden Abschnitts bzw. passend zur Phrase
 (TrackSense in djay 6). Die Pads zeigen dabei weiter die Cue-Farben. SHIFT wirkt unabhängig von FLUX.
 
-**Kopfhörer, Cue Mix, Master und Booth** regelt der Z2 selbst. Bis Version 8 lagen sie zusätzlich auf djays Reglern
-und wurden dadurch doppelt geregelt (bei 12 Uhr stand djay schon auf Maximum). Ab Version 9 sind sie nicht belegt; djays
+**Kopfhörer, Master und Booth** regelt der Z2 selbst. Bis Version 8 lagen sie zusätzlich auf djays Reglern
+und wurden dadurch doppelt geregelt (bei 12 Uhr stand djay schon auf Maximum). Seit Version 9 sind sie nicht belegt; djays
 eigene Regler bleiben, wo du sie hinstellst.
+
+**Cue Mix** steuert seit Version 10 djays Kopfhörer-Mix. Dazu gehört die Firmware ab Beta 5: Ist mindestens eine
+TRAKTOR-Taste an (DVS), gibt der Z2 nur djays Kopfhörersignal aus und mischt selbst keinen Master dazu. djay bestimmt
+dann den Kopfhörer allein, auch mit der Pre-Cueing-Option „Auto Select“. Sind beide TRAKTOR-Tasten aus (echtes Vinyl),
+mischt der Z2 wie ab Werk Cue und Master. Mit älterer Firmware (Beta 2 bis 4) bitte Mapping Version 9 nehmen, sonst ist
+der Master doppelt im Kopfhörer.
 
 **LEDs blinken orange oder leuchten alle orange?** Dann schaltet NIs Controller Editor die LEDs mit (nur wenn NIs
 Z2-Software auf demselben Computer installiert ist). Abhilfe: die Vorlage aus [`controller-editor/`](controller-editor/)

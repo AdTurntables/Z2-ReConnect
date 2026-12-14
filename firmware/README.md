@@ -5,8 +5,8 @@ Firmware 51). Er ersetzt die nie benutzte Netzwerk-Schnittstelle durch **USB-MID
 der Tasten, Regler und Encoder in MIDI übersetzt und LEDs per MIDI schaltet. Audio, der eingebaute Mixer und HID für
 Traktor am Computer bleiben unverändert.
 
-Stand 0.9.0 Beta 4: USB-MIDI, Pad-Ebenen, Cue-Farben, Pegelanzeigen A/B und Neuverbinden am iPad mit djay getestet
-(auf Basis Firmware 42). Seit Beta 3 kommen die Regler- und Faderwerte kalibriert aus NIs Bedienfeld; seit Beta 4 bleibt Mic/AUX im Master und die Master-Pegelanzeige ist 12 dB später rot (siehe TECHNIK.md). Technik, Adressen und bekannte Grenzen: [`TECHNIK.md`](TECHNIK.md).
+Stand 0.9.0 Beta 5: USB-MIDI, Pad-Ebenen, Cue-Farben, Pegelanzeigen A/B und Neuverbinden am iPad mit djay getestet
+(auf Basis Firmware 42). Seit Beta 3 kommen die Regler- und Faderwerte kalibriert aus NIs Bedienfeld; seit Beta 4 bleibt Mic/AUX im Master und die Master-Pegelanzeige ist 12 dB später rot; seit Beta 5 gibt der Z2 bei eingeschalteter TRAKTOR-Taste nur USB 3/4 auf den Kopfhörer (siehe TECHNIK.md). Technik, Adressen und bekannte Grenzen: [`TECHNIK.md`](TECHNIK.md).
 
 ## MIDI-Belegung (MIDI-Kanal 1)
 **Vom Z2 zur App**

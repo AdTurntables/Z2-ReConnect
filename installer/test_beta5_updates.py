@@ -1,20 +1,21 @@
-"""Beta 4: update paths from Beta 2 and Beta 3 against a simulated Z2 (normal DFU path, no hardware). Own code.
+"""Beta 5: update paths from Beta 2, 3 and 4 against a simulated Z2 (normal DFU path, no hardware). Own code.
 
-  python test_beta4_updates.py <b2_42> <b2_variant> <b2_fw51> <b3_42> <b3_variant> <b3_fw51> <b4_42> <b4_variant> <b4_fw51>
+  python test_beta5_updates.py <b2_42> <b2_variant> <b2_fw51> <b3_42> <b3_variant> <b3_fw51> <b4_42> <b4_variant> <b4_fw51>
+                               <b5_42> <b5_variant> <b5_fw51>
 
 All images are Z2-Re:Connect builds (NI-based, local only, never published). Checks:
-  * every Beta 2 and Beta 3 family updates to the Beta 4 image of the SAME family (42 -> 42, variant -> variant, 51 -> 51)
-  * Beta 4 images are recognised as installed
+  * every Beta 2, 3 and 4 family updates to the Beta 5 image of the SAME family (42 -> 42, variant -> variant, 51 -> 51)
+  * Beta 5 images are recognised as installed
   * a firmware-51 Beta 2/3 unit is never offered a 42-based image, and without the *.z2p51 update file nothing is written
 """
 import hashlib, os, sys, tempfile
 import z2_installer as zi
 
-B2_42, B2_VAR, B2_51, B3_42, B3_VAR, B3_51, B4_42, B4_VAR, B4_51 = (open(p, "rb").read() for p in sys.argv[1:10])
+B2_42, B2_VAR, B2_51, B3_42, B3_VAR, B3_51, B4_42, B4_VAR, B4_51, B5_42, B5_VAR, B5_51 = (open(p, "rb").read() for p in sys.argv[1:13])
 sha = lambda b: hashlib.sha256(b).hexdigest()
-assert sha(B4_42) == zi.find_patches()[0][0]["target_sha256"]
-assert sha(B4_VAR) == zi.VARIANT_SHA256 and sha(B4_51) == zi.FW51_TARGET_SHA256
-assert all(sha(x) in zi.OLD_VARIANTS for x in (B2_VAR, B3_VAR)) and all(sha(x) in zi.FW51_OLD_TARGETS for x in (B2_51, B3_51))
+assert sha(B5_42) == zi.find_patches()[0][0]["target_sha256"]
+assert sha(B5_VAR) == zi.VARIANT_SHA256 and sha(B5_51) == zi.FW51_TARGET_SHA256
+assert all(sha(x) in zi.OLD_VARIANTS for x in (B2_VAR, B3_VAR, B4_VAR)) and all(sha(x) in zi.FW51_OLD_TARGETS for x in (B2_51, B3_51, B4_51))
 
 
 class Fake:
@@ -54,26 +55,27 @@ def run(name, flash, args, answers, rc_want, flash_want, writes_want):
 
 
 YES = ["I UNDERSTAND", "YES"]
-for old, b42, bvar, b51 in (("Beta 2", B2_42, B2_VAR, B2_51), ("Beta 3", B3_42, B3_VAR, B3_51)):
-    run("%s (42) -> Beta 4 (42)" % old, b42, ["install"], YES, 0, B4_42, 1)
-    run("%s variant (Macronix entry) -> Beta 4 variant" % old, bvar, ["install"], YES, 0, B4_VAR, 1)
-    run("%s for factory 51 -> Beta 4 for factory 51 (never the 42 image)" % old, b51, ["install"], YES, 0, B4_51, 1)
-for nm, img in (("42", B4_42), ("variant", B4_VAR), ("51", B4_51)):
-    run("Beta 4 (%s) already installed -> nothing to do" % nm, img, ["install"], YES, 0, img, 0)
-run("Beta 3 for 51, user says no -> nothing written", B3_51, ["install"], ["I UNDERSTAND", "NO"], 1, B3_51, 0)
+for old, b42, bvar, b51 in (("Beta 2", B2_42, B2_VAR, B2_51), ("Beta 3", B3_42, B3_VAR, B3_51), ("Beta 4", B4_42, B4_VAR, B4_51)):
+    run("%s (42) -> Beta 5 (42)" % old, b42, ["install"], YES, 0, B5_42, 1)
+    run("%s variant (Macronix entry) -> Beta 5 variant" % old, bvar, ["install"], YES, 0, B5_VAR, 1)
+    run("%s for factory 51 -> Beta 5 for factory 51 (never the 42 image)" % old, b51, ["install"], YES, 0, B5_51, 1)
+for nm, img in (("42", B5_42), ("variant", B5_VAR), ("51", B5_51)):
+    run("Beta 5 (%s) already installed -> nothing to do" % nm, img, ["install"], YES, 0, img, 0)
+run("Beta 4 for 51, user says no -> nothing written", B4_51, ["install"], ["I UNDERSTAND", "NO"], 1, B4_51, 0)
 
-# without the 51 update files: a 51 Beta 2/3 is not updatable, nothing written, never a 42 image
+# without the 51 update files: a 51 Beta 2/3/4 is not updatable, nothing written, never a 42 image
 saved = zi.find_fw51_updates
 zi.find_fw51_updates = lambda: []
-for old, b51 in (("Beta 2", B2_51), ("Beta 3", B3_51)):
+for old, b51 in (("Beta 2", B2_51), ("Beta 3", B3_51), ("Beta 4", B4_51)):
     run("%s for 51 WITHOUT the update file -> refused, nothing written" % old, b51, ["install"], YES, 1, b51, 0)
 zi.find_fw51_updates = saved
 
 # family rules directly on build()
-inst = zi.Installer.__new__(zi.Installer); inst.patches = zi.find_patches(); inst.target_sha = sha(B4_42)
+inst = zi.Installer.__new__(zi.Installer); inst.patches = zi.find_patches(); inst.target_sha = sha(B5_42)
 ok = all(sha(inst.build(src) or b"") == sha(want) for src, want in
-         ((B2_51, B4_51), (B3_51, B4_51), (B2_VAR, B4_VAR), (B3_VAR, B4_VAR), (B2_42, B4_42), (B3_42, B4_42)))
-ok = ok and inst.classify(B2_51) == "older" and inst.classify(B3_51) == "older"      and all(inst.classify(x) == "target" for x in (B4_42, B4_VAR, B4_51))
+         ((B2_51, B5_51), (B3_51, B5_51), (B4_51, B5_51), (B2_VAR, B5_VAR), (B3_VAR, B5_VAR), (B4_VAR, B5_VAR),
+          (B2_42, B5_42), (B3_42, B5_42), (B4_42, B5_42)))
+ok = ok and all(inst.classify(x) == "older" for x in (B2_51, B3_51, B4_51))      and all(inst.classify(x) == "target" for x in (B5_42, B5_VAR, B5_51))
 print("=== build()/classify() family rules:", ok); res.append(ok)
 ok = all(h["source_sha256"] in zi.FW51_OLD_TARGETS for h, _ in zi.find_fw51_updates()) and      all(h["source_sha256"] not in zi.FW51_OLD_TARGETS for h, _ in zi.find_patches())
 print("=== 51 and 42 patch sets are disjoint:", ok); res.append(ok)

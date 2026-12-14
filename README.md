@@ -10,7 +10,7 @@
 probably also on Android, Mac and Linux: audio and USB-MIDI.**
 For example with djay Pro (4 decks, DVS), with four pad layers per deck, cue colours on the pads and level meters.
 **New: the Z2 now also controls the new features of djay 6** (Pre-Trigger, sections / TrackSense, Phrase Sync, Magic
-Cue Points, Crossfader FX) with the djay mapping version 9.
+Cue Points, Crossfader FX) with the djay mapping version 10.
 
 | Device | Status |
 |---|---|
@@ -27,10 +27,11 @@ Cue Points, Crossfader FX) with the djay mapping version 9.
 ![Quick start in 3 steps](grafik/z2_schnellstart_en.png)
 
 > **Private hobby project with no commercial background. Not a product of Native Instruments or Algoriddim.
-> Use at your own risk, without any warranty.** Current version: **0.9.0 Beta 4**, a public test run.
-> New in Beta 4: the Mic/AUX input stays audible in the master while djay is running (until now it went silent until
-> the Z2 was restarted), and the master level meter only turns red close to clipping (until now about 12 dB too early).
-> A Z2 running Beta 2 or Beta 3 is simply updated with the new installer.
+> Use at your own risk, without any warranty.** Current version: **0.9.0 Beta 5**, a public test run.
+> New in Beta 5: headphones in DVS mode. While a TRAKTOR button is on, the Z2 only outputs djay's headphone signal and
+> no longer adds the master itself (until now the master was in the headphones twice and very loud at 12 o'clock).
+> CUE MIX then controls djay's headphone mix (mapping version 10, needs Beta 5).
+> A Z2 running Beta 2, 3 or 4 is simply updated with the new installer.
 
 ## Why this project?
 I'm not a programmer or an IT specialist. I've been a DJ for many years and always loved my DJ gear, and it made me sad
@@ -41,8 +42,8 @@ That's how the idea for the **Re:Connect project** came about: breathing new lif
 The Traktor Kontrol Z2 is the first device.
 
 ## Download
-Under **[Releases](../../releases)**: `Z2-ReConnect-0.9.0-beta4-Windows.zip` or `…-Mac.zip`, plus the djay mapping
-`Z2-ReConnect-djay-Mapping-v9.zip`. The installer finds out by itself which firmware your Z2 has (its check writes
+Under **[Releases](../../releases)**: `Z2-ReConnect-0.9.0-beta5-Windows.zip` or `…-Mac.zip`, plus the djay mapping
+`Z2-ReConnect-djay-Mapping-v10.zip`. The installer finds out by itself which firmware your Z2 has (its check writes
 nothing):
 
 | Firmware in the Z2 | Windows | Mac |
@@ -131,7 +132,7 @@ Own code and own documents: [MIT](LICENSE).
 wahrscheinlich auch an Android, Mac und Linux: Audio und USB-MIDI.**
 Zum Beispiel mit djay Pro (4 Decks, DVS), mit vier Pad-Ebenen pro Deck, Cue-Farben auf den Pads und Pegelanzeigen.
 **Neu: Der Z2 steuert jetzt auch die neuen Funktionen von djay 6** (Pre-Trigger, Abschnitte / TrackSense, Phrase Sync,
-Magic Cue Points, Crossfader FX) mit dem djay-Mapping Version 9.
+Magic Cue Points, Crossfader FX) mit dem djay-Mapping Version 10.
 
 | Gerät | Stand |
 |---|---|
@@ -146,10 +147,11 @@ Magic Cue Points, Crossfader FX) mit dem djay-Mapping Version 9.
 ![Schnellstart in 3 Schritten](grafik/z2_schnellstart.png)
 
 > **Privates Hobby-Projekt ohne kommerziellen Hintergrund. Kein Produkt von Native Instruments oder Algoriddim.
-> Benutzung auf eigene Gefahr, ohne jede Gewähr.** Aktueller Stand: **0.9.0 Beta 4**, ein öffentlicher Testlauf.
-> Neu in Beta 4: Der Mic/AUX-Eingang bleibt im Master hörbar, auch wenn djay läuft (bisher verstummte er bis zum
-> Neustart des Z2), und die Master-Pegelanzeige wird erst kurz vor der Übersteuerung rot (bisher etwa 12 dB zu früh).
-> Ein Z2 mit Beta 2 oder Beta 3 wird mit dem neuen Installer einfach aktualisiert.
+> Benutzung auf eigene Gefahr, ohne jede Gewähr.** Aktueller Stand: **0.9.0 Beta 5**, ein öffentlicher Testlauf.
+> Neu in Beta 5: Kopfhörer im DVS-Betrieb. Ist eine TRAKTOR-Taste an, gibt der Z2 nur noch djays Kopfhörersignal aus und
+> mischt den Master nicht mehr selbst dazu (bisher war der Master doppelt im Kopfhörer und schon auf 12 Uhr sehr laut).
+> CUE MIX steuert dann djays Kopfhörer-Mix (Mapping Version 10, braucht Beta 5).
+> Ein Z2 mit Beta 2, 3 oder 4 wird mit dem neuen Installer einfach aktualisiert.
 
 ## Warum dieses Projekt?
 Ich bin kein Programmierer und kein IT-Spezialist, sondern lege seit vielen Jahren als DJ auf. Meine DJ-Hardware fand ich
@@ -160,8 +162,8 @@ So ist die Idee zum **Re:Connect-Projekt** entstanden: alter DJ- und Musik-Hardw
 Der Traktor Kontrol Z2 ist das erste Gerät.
 
 ## Download
-Unter **[Releases](../../releases)**: `Z2-ReConnect-0.9.0-beta4-Windows.zip` oder `…-Mac.zip`, dazu das djay-Mapping
-`Z2-ReConnect-djay-Mapping-v9.zip`. Welche Firmware dein Z2 hat, erkennt der Installer selbst (seine Prüfung schreibt
+Unter **[Releases](../../releases)**: `Z2-ReConnect-0.9.0-beta5-Windows.zip` oder `…-Mac.zip`, dazu das djay-Mapping
+`Z2-ReConnect-djay-Mapping-v10.zip`. Welche Firmware dein Z2 hat, erkennt der Installer selbst (seine Prüfung schreibt
 nichts):
 
 | Firmware im Z2 | Windows | Mac |
