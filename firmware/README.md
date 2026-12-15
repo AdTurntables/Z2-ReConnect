@@ -52,4 +52,5 @@ Stand 0.9.0 Beta 5: USB-MIDI, Pad-Ebenen, Cue-Farben, Pegelanzeigen A/B und Neuv
 - Firmware-Modul: `stage2/` (`midi_glue.c`, `gen_hooks.py` → `hooks.S` / `hooks_fw51.S`). Simulator-Test: `stage2/sim_test.c`.
 - Patch, Abbild bauen und Flashen: Die Entwickler-Werkzeuge dafür sind bewusst **nicht** Teil dieses Repos, weil sie
   ohne die Sicherheitsprüfungen des Installers auf den Z2 schreiben.
-- **Installieren und zurück zur Original-Firmware:** nur mit dem Installer (`installer/`), der immer ein Backup anlegt.
+- **Installieren und zurück zur Original-Firmware:** nur mit dem Installer (`installer/`). Zurück geht es mit
+  dem Backup der NI-Firmware 42; für Geräte mit Werks-Firmware 30 oder 51 gibt es noch keinen Rückweg.

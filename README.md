@@ -100,9 +100,14 @@ On the mixer, the two **TRAKTOR** buttons at the top (A and B) must be on, lit o
 **Requirements:** Z2 on its power supply, plugged directly into the computer via USB (no hub), Traktor closed. On
 Windows, the NI driver for the Z2 must be installed.
 
-The installer reads the firmware from your Z2 first, **always makes a backup** and only writes if the firmware matches
-the expected version exactly. With the backup you can go back to the original firmware at any time. Start it with
-`--lang en` or pick English on the first page.
+The installer checks the firmware in your Z2 first and only writes if it matches the expected version exactly. Start it
+with `--lang en` or pick English on the first page.
+
+**Going back to the original firmware:**
+- **Z2 with NI firmware 42:** the installer makes a backup before the first install. With it you can go back to the
+  original firmware. Keep that file.
+- **Z2 with factory firmware 30 or 51:** the installer has **no way back to the original firmware yet** and cannot make a
+  backup of it. The factory firmware itself stays untouched in the Z2.
 
 Please report every test, also a successful one, as an **[issue](../../issues)**: operating system, device
 (iPad/iPhone/Android …), app, what happened. After an install through the bridge please attach `Z2-ReConnect-Bridge-Protokoll.txt` and
@@ -226,8 +231,13 @@ DVS mit **REL / INTL** einschalten.
 **Voraussetzungen:** Z2 am Netzteil, per USB direkt am Rechner (kein Hub), Traktor geschlossen. Unter Windows muss der
 NI-Treiber für den Z2 installiert sein.
 
-Der Installer liest zuerst die Firmware aus deinem Z2, **legt immer ein Backup an** und schreibt nur, wenn die
-Firmware exakt der erwarteten Version entspricht. Mit dem Backup kommst du jederzeit zur Original-Firmware zurück.
+Der Installer prüft zuerst die Firmware in deinem Z2 und schreibt nur, wenn sie exakt der erwarteten Version entspricht.
+
+**Zurück zur Original-Firmware:**
+- **Z2 mit NI-Firmware 42:** Der Installer legt vor der ersten Installation ein Backup an. Damit kommst du zur
+  Original-Firmware zurück. Bewahre die Datei auf.
+- **Z2 mit Werks-Firmware 30 oder 51:** Der Installer hat **noch keinen Rückweg zur Original-Firmware** und kann davon kein
+  Backup anlegen. Die Werks-Firmware selbst bleibt unverändert im Z2.
 
 Bitte melde jeden Test, auch einen erfolgreichen, als **[Issue](../../issues)**: Betriebssystem, Gerät
 (iPad/iPhone/Android …), App, was passiert ist. Nach einer Installation über die Bridge bitte `Z2-ReConnect-Bridge-Protokoll.txt` und
