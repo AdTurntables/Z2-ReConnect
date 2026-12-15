@@ -20,6 +20,11 @@ Cue Points, Crossfader FX) with the djay mapping version 10.
 
 *[Deutsche Version weiter unten](#deutsch)*
 
+## Is this for you?
+> **Happy with your Z2 in Traktor? Then simply leave it as it is and don't install this firmware.**
+> The main goal of this project is using the Z2 with **iOS (iPad / iPhone) and djay**. Everything else, including
+> Traktor on the computer, comes second.
+
 ![Now with djay 6: controls in djay](grafik/z2_djay_mapping_en.png)
 
 ![Four layers per pad row plus FLUX](grafik/z2_ebenen_en.png)
@@ -139,6 +144,11 @@ Magic Cue Points, Crossfader FX) mit dem djay-Mapping Version 10.
 | iPad, iPhone (djay Pro) | **getestet** |
 | Mac (djay Pro) | **funktioniert** (Rückmeldung eines Testers), egal ob die Firmware mit Windows oder Mac installiert wurde. Mit installierter NI-Software für den Z2: siehe Mac-Hinweise unten. |
 | Android, Linux | sollte gehen: Der Z2 meldet sich dann als Standard-USB-Gerät (USB Audio Class 2.0 + USB-MIDI). **Noch nicht getestet.** Bei manchen Android-Geräten kommt eventuell nur Stereo bei den Apps an; das Gerät muss USB-Host (OTG) können. Rückmeldungen erwünscht. |
+
+## Ist das etwas für dich?
+> **Du bist mit deinem Z2 und Traktor zufrieden? Dann lass ihn einfach so, wie er ist, und installiere diese Firmware nicht.**
+> Hauptziel dieses Projekts ist es, den Z2 mit **iOS (iPad / iPhone) und djay** zu benutzen. Alles andere, auch Traktor
+> am Computer, ist zweitrangig.
 
 ![Jetzt mit djay 6: Belegung in djay](grafik/z2_djay_mapping.png)
 
