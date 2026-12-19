@@ -32,21 +32,31 @@ int main(void)
     CHECK(z2m_num_buttons == 48);
     CHECK(z2m_button_note(4, 0x40) == 50);    /* SYNC A */
 
-    /* analog: first report sends all 26 */
+    /* analog: first report sends all 26 (calibrated: v=0 -> CC 0) */
     n = z2m_panel_in(&s, r2, sizeof r2, o, 64);
     CHECK(n == 26 && o[0].b[1] == 0xB0 && o[0].b[2] == 20 && o[0].b[3] == 0);
-    /* small jitter below hysteresis -> nothing */
-    set_ana(r2, 24, 33); n = z2m_panel_in(&s, r2, sizeof r2, o, 64);
-    CHECK(n == 1); /* 33>>5 = 1, diff 33 >= hyst */
-    set_ana(r2, 24, 64); n = z2m_panel_in(&s, r2, sizeof r2, o, 64);
-    CHECK(n == 1 && o[0].b[3] == 2);
-    set_ana(r2, 24, 63); n = z2m_panel_in(&s, r2, sizeof r2, o, 64);
-    CHECK(n == 0);                       /* 1-unit jitter across a step boundary is ignored */
+    /* calibrated scaling: a value inside the bottom dead band stays 0 -> nothing sent */
+    set_ana(r2, 24, 100); n = z2m_panel_in(&s, r2, sizeof r2, o, 64);
+    CHECK(n == 0);                       /* 100 <= Z2_ADC_LO (127) -> 0, unchanged from prime */
+    /* step up to CC 2 */
+    set_ana(r2, 24, 188); n = z2m_panel_in(&s, r2, sizeof r2, o, 64);
+    CHECK(n == 1 && o[0].b[3] == 2);     /* (188-127)*127/3841 = 2 */
+    /* 1-unit jitter back across the 2->1 boundary is ignored (diff < hyst) */
+    set_ana(r2, 24, 187); n = z2m_panel_in(&s, r2, sizeof r2, o, 64);
+    CHECK(n == 0);
     set_ana(r2, 24, 0); n = z2m_panel_in(&s, r2, sizeof r2, o, 64);
     CHECK(n == 1 && o[0].b[3] == 0);     /* extremes always get through */
-    /* full scale reaches 127 */
-    set_ana(r2, 22, 4095); n = z2m_panel_in(&s, r2, sizeof r2, o, 64);
+    /* FADER A (CC 112): the observed hardware top bin now reaches 127 (was 124) */
+    set_ana(r2, 22, 3968); n = z2m_panel_in(&s, r2, sizeof r2, o, 64);
     CHECK(n == 1 && o[0].b[2] == 112 && o[0].b[3] == 127);
+    set_ana(r2, 22, 4095); n = z2m_panel_in(&s, r2, sizeof r2, o, 64);
+    CHECK(n == 0);                       /* above the window still clamps to 127 */
+    /* the observed hardware bottom bin now reaches 0 (was 3) */
+    set_ana(r2, 22, 127); n = z2m_panel_in(&s, r2, sizeof r2, o, 64);
+    CHECK(n == 1 && o[0].b[2] == 112 && o[0].b[3] == 0);
+    /* centre of travel stays centred */
+    set_ana(r2, 22, 2048); n = z2m_panel_in(&s, r2, sizeof r2, o, 64);
+    CHECK(n == 1 && o[0].b[3] == 63);
 
     /* LED feedback: note 50 (SYNC A) -> led80[0x14] */
     uint8_t m1[4] = {0x09, 0x90, 50, 100}; s.led_dirty = 0; z2m_midi_in(&s, m1);
